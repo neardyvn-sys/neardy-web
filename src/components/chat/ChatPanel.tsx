@@ -1168,7 +1168,7 @@ export default function ChatPanel({
       },
     ]);
 
-    let targetConvId = currConversationId;
+    const targetConvId = currConversationId;
     if (!targetConvId) {
       void ensureConversation().then((id) => {
         if (id) {
@@ -2095,7 +2095,7 @@ export default function ChatPanel({
         isMatched={isMatched}
         messages={messages}
         onStartCall={(callType) => {
-          let targetConvId = currConversationId;
+          const targetConvId = currConversationId;
           if (!targetConvId) {
             void ensureConversation().then((id) => {
               if (!id) {

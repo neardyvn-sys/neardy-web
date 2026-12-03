@@ -1,6 +1,6 @@
 # Neardy Web
 
-Next.js UI ported from Figma Make design (dark / purple theme).
+Next.js UI for Neardy.
 
 ## Dev
 
@@ -12,4 +12,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Auth is mocked via `localStorage` — login/register goes to `/nearby`.
+Set local API/WS in `.env.local`:
+
+```bash
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8080
+NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8080
+```
+
+## Production deploy
+
+See [../docs/deploy-vps.md](../docs/deploy-vps.md).
