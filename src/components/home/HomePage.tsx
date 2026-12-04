@@ -7,7 +7,7 @@ import { FEATURES } from "@/lib/constants";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       <AmbientBackground />
 
       <nav className="relative z-10 flex items-center justify-between px-6 py-5 max-w-4xl mx-auto w-full">
@@ -16,14 +16,14 @@ export default function HomePage() {
           <Link
             href="/login"
             className="text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
-            style={{ color: "#a0a8c8" }}
+            style={{ color: "var(--neardy-fg-secondary)" }}
           >
             Đăng nhập
           </Link>
           <Link
             href="/register"
             className="text-sm font-semibold px-5 py-2 rounded-xl transition-all"
-            style={{ backgroundColor: "#6c63ff", color: "#fff" }}
+            style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
           >
             Thử ngay
           </Link>
@@ -44,10 +44,10 @@ export default function HomePage() {
             />
           ))}
           {[
-            { top: "20%", left: "68%", color: "#6c63ff" },
-            { top: "58%", left: "75%", color: "#00e5ff" },
+            { top: "20%", left: "68%", color: "var(--neardy-primary)" },
+            { top: "58%", left: "75%", color: "var(--neardy-accent)" },
             { top: "72%", left: "38%", color: "#a78bfa" },
-            { top: "30%", left: "22%", color: "#00e5ff" },
+            { top: "30%", left: "22%", color: "var(--neardy-accent)" },
           ].map((dot, i) => (
             <div
               key={i}
@@ -62,7 +62,7 @@ export default function HomePage() {
           ))}
           <div
             className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: "#6c63ff" }}
+            style={{ backgroundColor: "var(--neardy-primary)" }}
           >
             <svg width="14" height="14" fill="white" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
@@ -74,7 +74,7 @@ export default function HomePage() {
           Khám phá người{" "}
           <span
             style={{
-              background: "linear-gradient(135deg, #6c63ff, #00e5ff)",
+              background: "linear-gradient(135deg, var(--neardy-primary), var(--neardy-accent))",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -82,7 +82,7 @@ export default function HomePage() {
             xung quanh bạn
           </span>
         </h1>
-        <p className="text-base max-w-sm mb-10" style={{ color: "#a0a8c8" }}>
+        <p className="text-base max-w-sm mb-10" style={{ color: "var(--neardy-fg-secondary)" }}>
           Neardy dùng GPS để tìm những người đang ở gần bạn nhất — kết nối thật, gặp gỡ thật.
         </p>
 
@@ -91,7 +91,7 @@ export default function HomePage() {
             href="/register"
             className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold text-sm transition-all"
             style={{
-              background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+              background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
               color: "#fff",
               boxShadow: "0 8px 32px rgba(108,99,255,0.35)",
             }}
@@ -101,7 +101,7 @@ export default function HomePage() {
           <Link
             href="/login"
             className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold text-sm transition-all"
-            style={{ backgroundColor: "#111320", color: "#a0a8c8", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", color: "var(--neardy-fg-secondary)", border: "1px solid var(--neardy-border)" }}
           >
             Đã có tài khoản
           </Link>
@@ -114,13 +114,13 @@ export default function HomePage() {
             <div
               key={f.title}
               className="rounded-2xl p-5"
-              style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+              style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
             >
               <span className="text-2xl mb-3 block">{f.icon}</span>
-              <h3 className="font-bold text-sm mb-1" style={{ color: "#e8eaf2" }}>
+              <h3 className="font-bold text-sm mb-1" style={{ color: "var(--neardy-fg)" }}>
                 {f.title}
               </h3>
-              <p className="text-xs leading-relaxed" style={{ color: "#6b74a0" }}>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--neardy-muted)" }}>
                 {f.desc}
               </p>
             </div>

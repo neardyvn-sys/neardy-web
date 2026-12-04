@@ -1,21 +1,67 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
+/* Semantic palette — dark default, light via [data-theme="light"] */
+:root,
+[data-theme="dark"] {
+  --neardy-bg: #0a0c14;
+  --neardy-bg-elevated: #0d0f1a;
+  --neardy-card: #111320;
+  --neardy-card-2: #161929;
+  --neardy-secondary: #1a1d2e;
+  --neardy-border: #1e2240;
+  --neardy-fg: #e8eaf2;
+  --neardy-fg-secondary: #a0a8c8;
+  --neardy-muted: #6b74a0;
+  --neardy-muted-2: #3a4060;
+  --neardy-primary: #6c63ff;
+  --neardy-primary-soft: #9b94ff;
+  --neardy-accent: #00e5ff;
+  --neardy-overlay: rgba(0, 0, 0, 0.55);
+  --neardy-header-fade: linear-gradient(to bottom, #0a0c14 85%, transparent);
+  --neardy-skeleton-a: #1a1d2e;
+  --neardy-skeleton-b: #22273d;
+  --neardy-card-hover: #161929;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --neardy-bg: #f3f5fb;
+  --neardy-bg-elevated: #ffffff;
+  --neardy-card: #ffffff;
+  --neardy-card-2: #eef1f8;
+  --neardy-secondary: #e6eaf5;
+  --neardy-border: #d5dbea;
+  --neardy-fg: #12141f;
+  --neardy-fg-secondary: #4a5168;
+  --neardy-muted: #6b738f;
+  --neardy-muted-2: #8b93ad;
+  --neardy-primary: #5b54e8;
+  --neardy-primary-soft: #6c63ff;
+  --neardy-accent: #0891b2;
+  --neardy-overlay: rgba(18, 20, 31, 0.4);
+  --neardy-header-fade: linear-gradient(to bottom, #f3f5fb 85%, transparent);
+  --neardy-skeleton-a: #e6eaf5;
+  --neardy-skeleton-b: #d5dbea;
+  --neardy-card-hover: #eef1f8;
+  color-scheme: light;
+}
+
 @theme inline {
-  --color-background: #0a0c14;
-  --color-foreground: #e8eaf2;
-  --color-card: #111320;
-  --color-card-foreground: #e8eaf2;
-  --color-primary: #6c63ff;
+  --color-background: var(--neardy-bg);
+  --color-foreground: var(--neardy-fg);
+  --color-card: var(--neardy-card);
+  --color-card-foreground: var(--neardy-fg);
+  --color-primary: var(--neardy-primary);
   --color-primary-foreground: #ffffff;
-  --color-secondary: #1a1d2e;
-  --color-secondary-foreground: #a0a8c8;
-  --color-muted: #1a1d2e;
-  --color-muted-foreground: #6b74a0;
-  --color-accent: #00e5ff;
-  --color-accent-foreground: #0a0c14;
-  --color-border: #1e2240;
-  --color-ring: #6c63ff;
+  --color-secondary: var(--neardy-secondary);
+  --color-secondary-foreground: var(--neardy-fg-secondary);
+  --color-muted: var(--neardy-secondary);
+  --color-muted-foreground: var(--neardy-muted);
+  --color-accent: var(--neardy-accent);
+  --color-accent-foreground: var(--neardy-bg);
+  --color-border: var(--neardy-border);
+  --color-ring: var(--neardy-primary);
   --radius: 1rem;
   --font-sans: "Nunito", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -30,8 +76,8 @@
 
 body {
   font-family: "Nunito", sans-serif;
-  background-color: #0a0c14;
-  color: #e8eaf2;
+  background-color: var(--neardy-bg);
+  color: var(--neardy-fg);
 }
 
 @keyframes ping-slow {
@@ -121,11 +167,16 @@ body {
 }
 .card-hover:hover {
   transform: translateY(-2px);
-  background-color: #161929;
+  background-color: var(--neardy-card-hover);
   box-shadow: 0 8px 32px rgba(108, 99, 255, 0.15);
 }
 .skeleton {
-  background: linear-gradient(90deg, #1a1d2e 25%, #22273d 50%, #1a1d2e 75%);
+  background: linear-gradient(
+    90deg,
+    var(--neardy-skeleton-a) 25%,
+    var(--neardy-skeleton-b) 50%,
+    var(--neardy-skeleton-a) 75%
+  );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }

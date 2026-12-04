@@ -149,19 +149,19 @@ export default function EditPostPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Top Header */}
       <div
         className="flex items-center justify-between px-4 py-4 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240", backgroundColor: "#0d0f1a" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-bg-elevated)" }}
       >
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => router.back()} style={{ color: "#6b74a0" }}>
+          <button type="button" onClick={() => router.back()} style={{ color: "var(--neardy-muted)" }}>
             <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path d="M19 12H5M12 5l-7 7 7 7" />
             </svg>
           </button>
-          <span className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+          <span className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
             Chỉnh sửa bài viết
           </span>
         </div>
@@ -170,8 +170,8 @@ export default function EditPostPage({
           disabled={saving || loading}
           className="px-4 py-1.5 rounded-xl text-xs font-bold transition-all"
           style={{
-            background: saving ? "#1a1d2e" : "linear-gradient(135deg, #6c63ff, #5b54e8)",
-            color: saving ? "#3a4060" : "#fff",
+            background: saving ? "var(--neardy-secondary)" : "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
+            color: saving ? "var(--neardy-muted-2)" : "#fff",
           }}
         >
           {saving ? "Đang lưu..." : "Lưu"}
@@ -195,26 +195,26 @@ export default function EditPostPage({
               </p>
             )}
 
-            <div className="rounded-2xl p-4 space-y-4" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
+            <div className="rounded-2xl p-4 space-y-4" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
               <textarea
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder="Bạn đang nghĩ gì?"
                 rows={5}
                 className="w-full bg-transparent outline-none text-sm resize-none"
-                style={{ color: "#e8eaf2" }}
+                style={{ color: "var(--neardy-fg)" }}
               />
 
               {/* Media Grid */}
               {mediaList.length > 0 && (
-                <div className="grid grid-cols-2 gap-2 pt-2" style={{ borderTop: "1px solid #1e2240" }}>
+                <div className="grid grid-cols-2 gap-2 pt-2" style={{ borderTop: "1px solid var(--neardy-border)" }}>
                   {mediaList.map((item) => {
                     const src = item.isExisting ? item.url : item.previewUrl;
                     return (
                       <div
                         key={item.id}
                         className="relative overflow-hidden rounded-xl aspect-square"
-                        style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                        style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
                       >
                         {item.type === "video" ? (
                           <video src={src} className="h-full w-full object-cover" muted playsInline />
@@ -225,7 +225,7 @@ export default function EditPostPage({
 
                         <span
                           className="absolute left-2 bottom-2 text-[10px] font-bold px-2 py-0.5 rounded-md"
-                          style={{ backgroundColor: "rgba(0,0,0,0.65)", color: "#e8eaf2" }}
+                          style={{ backgroundColor: "rgba(0,0,0,0.65)", color: "var(--neardy-fg)" }}
                         >
                           {item.type === "video" ? "Video" : "Ảnh"}
                         </span>
@@ -247,7 +247,7 @@ export default function EditPostPage({
               )}
 
               {/* Add Media Buttons */}
-              <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid #1e2240" }}>
+              <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid var(--neardy-border)" }}>
                 <input
                   ref={imageInputRef}
                   type="file"
@@ -276,7 +276,7 @@ export default function EditPostPage({
                   onClick={() => imageInputRef.current?.click()}
                   disabled={saving || mediaList.length >= MAX_MEDIA}
                   className="flex-1 py-2 rounded-xl flex items-center justify-center gap-2 text-xs font-bold"
-                  style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+                  style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
                 >
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -291,7 +291,7 @@ export default function EditPostPage({
                   onClick={() => videoInputRef.current?.click()}
                   disabled={saving || mediaList.length >= MAX_MEDIA}
                   className="flex-1 py-2 rounded-xl flex items-center justify-center gap-2 text-xs font-bold"
-                  style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+                  style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
                 >
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <polygon points="23 7 16 12 23 17 23 7" />

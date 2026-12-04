@@ -72,9 +72,9 @@ export default function MatchesRow({ onMatchCountChange }: MatchesRowProps) {
 
   return (
     <>
-      <div className="w-full px-4 py-2 flex flex-col gap-1.5 border-b border-[#1e2240]/40">
+      <div className="w-full px-4 py-2 flex flex-col gap-1.5 border-b border-[var(--neardy-border)]/40">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#ff4b72] to-[#6c63ff]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#ff4b72] to-[var(--neardy-primary)]">
             Tương hợp mới ({matches.length})
           </span>
 
@@ -95,8 +95,8 @@ export default function MatchesRow({ onMatchCountChange }: MatchesRowProps) {
             title={`Trò chuyện với ${item.display_name}`}
           >
             {/* Avatar with gradient ring */}
-            <div className="relative p-[2px] rounded-full bg-gradient-to-tr from-[#ff4b72] via-[#a855f7] to-[#00e5ff] shadow-md group-hover:shadow-[#ff4b72]/30 transition-all">
-              <div className="w-13 h-13 rounded-full overflow-hidden bg-[#111320] border-2 border-[#0a0c14] flex items-center justify-center">
+            <div className="relative p-[2px] rounded-full bg-gradient-to-tr from-[#ff4b72] via-[#a855f7] to-[var(--neardy-accent)] shadow-md group-hover:shadow-[#ff4b72]/30 transition-all">
+              <div className="w-13 h-13 rounded-full overflow-hidden bg-[var(--neardy-card)] border-2 border-[var(--neardy-bg)] flex items-center justify-center">
                 {item.primary_photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -116,7 +116,7 @@ export default function MatchesRow({ onMatchCountChange }: MatchesRowProps) {
 
               {/* Online Indicator */}
               {item.online && (
-                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-[#0a0c14] shadow-sm" />
+                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-[var(--neardy-bg)] shadow-sm" />
               )}
 
               {/* Unread badge */}

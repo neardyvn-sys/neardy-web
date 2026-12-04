@@ -86,9 +86,9 @@ export default function ContactsList() {
     <div className="px-4 pb-4">
       <div
         className="flex items-center gap-3 px-4 py-3 rounded-2xl mb-3 relative"
-        style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+        style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
       >
-        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="#6b74a0" strokeWidth={2} className="shrink-0">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="var(--neardy-muted)" strokeWidth={2} className="shrink-0">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.35-4.35" />
         </svg>
@@ -98,7 +98,7 @@ export default function ContactsList() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="bg-transparent outline-none text-sm w-full"
-          style={{ color: "#e8eaf2" }}
+          style={{ color: "var(--neardy-fg)" }}
         />
         {search.length > 0 && (
           <button
@@ -116,12 +116,12 @@ export default function ContactsList() {
       </div>
 
       {/* Friend invites */}
-      <div className="mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+      <div className="mb-5 rounded-2xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
         <button
           type="button"
           onClick={() => setInviteOpen((v) => !v)}
           className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
-          style={{ backgroundColor: "#111320" }}
+          style={{ backgroundColor: "var(--neardy-card)" }}
         >
           <span
             className="w-9 h-9 rounded-xl flex items-center justify-center text-base"
@@ -130,17 +130,17 @@ export default function ContactsList() {
             ✉️
           </span>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold" style={{ color: "#e8eaf2" }}>
+            <p className="text-sm font-bold" style={{ color: "var(--neardy-fg)" }}>
               Lời mời kết bạn
             </p>
-            <p className="text-xs" style={{ color: "#6b74a0" }}>
+            <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
               {received.length} nhận · {sent.length} gửi
             </p>
           </div>
           {(received.length > 0 || sent.length > 0) && (
             <span
               className="px-2 py-0.5 rounded-full text-xs font-bold"
-              style={{ backgroundColor: "#6c63ff", color: "#fff" }}
+              style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
             >
               {received.length + sent.length}
             </span>
@@ -150,7 +150,7 @@ export default function ContactsList() {
             height="14"
             fill="none"
             viewBox="0 0 24 24"
-            stroke="#3a4060"
+            stroke="var(--neardy-muted-2)"
             strokeWidth={2}
             style={{ transform: inviteOpen ? "rotate(90deg)" : "none", transition: "transform 0.15s" }}
           >
@@ -159,7 +159,7 @@ export default function ContactsList() {
         </button>
 
         {inviteOpen && (
-          <div style={{ backgroundColor: "#0d0f1a", borderTop: "1px solid #1e2240" }}>
+          <div style={{ backgroundColor: "var(--neardy-bg-elevated)", borderTop: "1px solid var(--neardy-border)" }}>
             <div className="flex gap-1 p-2">
               {(
                 [
@@ -174,8 +174,8 @@ export default function ContactsList() {
                   className="flex-1 py-2 rounded-xl text-xs font-semibold transition-all"
                   style={
                     inviteTab === t.id
-                      ? { backgroundColor: "#6c63ff", color: "#fff" }
-                      : { backgroundColor: "#111320", color: "#6b74a0" }
+                      ? { backgroundColor: "var(--neardy-primary)", color: "#fff" }
+                      : { backgroundColor: "var(--neardy-card)", color: "var(--neardy-muted)" }
                   }
                 >
                   {t.label} {t.count}
@@ -192,7 +192,7 @@ export default function ContactsList() {
                 </div>
               ) : inviteList.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className="text-xs" style={{ color: "#3a4060" }}>
+                  <p className="text-xs" style={{ color: "var(--neardy-muted-2)" }}>
                     {inviteTab === "received" ? "Chưa có lời mời nào" : "Bạn chưa gửi lời mời nào"}
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export default function ContactsList() {
                   <div
                     key={item.id}
                     className="flex items-start gap-3 px-3 py-3 rounded-xl"
-                    style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                    style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                   >
                     <button
                       type="button"
@@ -216,10 +216,10 @@ export default function ContactsList() {
                       />
                     </button>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold truncate" style={{ color: "#e8eaf2" }}>
+                      <p className="text-sm font-bold truncate" style={{ color: "var(--neardy-fg)" }}>
                         {item.display_name}
                       </p>
-                      <p className="text-xs mt-0.5 line-clamp-2" style={{ color: "#6b74a0" }}>
+                      <p className="text-xs mt-0.5 line-clamp-2" style={{ color: "var(--neardy-muted)" }}>
                         {item.message || "Muốn kết bạn với bạn"}
                       </p>
                       {inviteTab === "received" ? (
@@ -229,7 +229,7 @@ export default function ContactsList() {
                             disabled={busyId === item.id}
                             onClick={() => void accept(item.id, item.user_id)}
                             className="px-3 py-1.5 rounded-lg text-xs font-bold"
-                            style={{ background: "linear-gradient(135deg, #6c63ff, #5b54e8)", color: "#fff" }}
+                            style={{ background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)", color: "#fff" }}
                           >
                             {busyId === item.id ? "…" : "Đồng ý"}
                           </button>
@@ -238,14 +238,14 @@ export default function ContactsList() {
                             disabled={busyId === item.id}
                             onClick={() => void reject(item.id)}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold"
-                            style={{ backgroundColor: "#1a1d2e", color: "#6b74a0" }}
+                            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)" }}
                           >
                             Từ chối
                           </button>
                         </div>
                       ) : (
                         <div className="flex gap-2 mt-2">
-                          <span className="text-xs px-2 py-1 rounded-lg" style={{ backgroundColor: "#1a1d2e", color: "#9b94ff" }}>
+                          <span className="text-xs px-2 py-1 rounded-lg" style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-primary-soft)" }}>
                             Đang chờ
                           </span>
                           <button
@@ -253,7 +253,7 @@ export default function ContactsList() {
                             disabled={busyId === item.id}
                             onClick={() => void cancel(item.id)}
                             className="px-3 py-1.5 rounded-lg text-xs font-semibold"
-                            style={{ backgroundColor: "#1a1d2e", color: "#6b74a0" }}
+                            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)" }}
                           >
                             Thu hồi
                           </button>
@@ -268,7 +268,7 @@ export default function ContactsList() {
         )}
       </div>
 
-      <p className="text-xs mb-3 px-1" style={{ color: "#6b74a0" }}>
+      <p className="text-xs mb-3 px-1" style={{ color: "var(--neardy-muted)" }}>
         Bạn bè ({friends.size})
       </p>
       <div className="space-y-2">
@@ -277,7 +277,7 @@ export default function ContactsList() {
             key={m.userId}
             onClick={() => router.push(`/messages/${m.userId}`)}
             className="flex items-center gap-3 px-3 py-3 rounded-2xl cursor-pointer transition-all hover:bg-[#15182a]"
-            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
           >
             <div className="relative flex-shrink-0">
               <Avatar
@@ -291,7 +291,7 @@ export default function ContactsList() {
             <div className="flex-1 min-w-0">
               <span
                 className="font-bold text-sm text-left truncate block"
-                style={{ color: "#e8eaf2" }}
+                style={{ color: "var(--neardy-fg)" }}
               >
                 {m.displayName}
               </span>
@@ -315,7 +315,7 @@ export default function ContactsList() {
                   });
                 }}
                 className="w-8 h-8 rounded-xl flex items-center justify-center transition-all hover:opacity-80 active:scale-95 disabled:opacity-40"
-                style={{ backgroundColor: "rgba(108,99,255,0.15)", color: "#9b94ff" }}
+                style={{ backgroundColor: "rgba(108,99,255,0.15)", color: "var(--neardy-primary-soft)" }}
                 title="Gọi thoại"
                 aria-label="Gọi thoại"
               >
@@ -342,7 +342,7 @@ export default function ContactsList() {
                   });
                 }}
                 className="w-8 h-8 rounded-xl flex items-center justify-center transition-all hover:opacity-80 active:scale-95 disabled:opacity-40"
-                style={{ backgroundColor: "rgba(0,229,255,0.15)", color: "#00e5ff" }}
+                style={{ backgroundColor: "rgba(0,229,255,0.15)", color: "var(--neardy-accent)" }}
                 title="Gọi video"
                 aria-label="Gọi video"
               >
@@ -357,22 +357,22 @@ export default function ContactsList() {
         {list.length === 0 && (
           <div
             className="text-center py-12 px-4 rounded-2xl border"
-            style={{ backgroundColor: "#111320", borderColor: "#1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", borderColor: "var(--neardy-border)" }}
           >
             {search.trim() ? (
               <>
                 <div
                   className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center text-xl"
-                  style={{ backgroundColor: "rgba(108, 99, 255, 0.15)", color: "#9b94ff" }}
+                  style={{ backgroundColor: "rgba(108, 99, 255, 0.15)", color: "var(--neardy-primary-soft)" }}
                 >
                   🔍
                 </div>
-                <p className="text-sm font-bold" style={{ color: "#e8eaf2" }}>
+                <p className="text-sm font-bold" style={{ color: "var(--neardy-fg)" }}>
                   Không tìm thấy kết quả
                 </p>
-                <p className="text-xs mt-1" style={{ color: "#6b74a0" }}>
+                <p className="text-xs mt-1" style={{ color: "var(--neardy-muted)" }}>
                   Không có bạn bè nào khớp với từ khóa{" "}
-                  <span className="font-semibold" style={{ color: "#9b94ff" }}>
+                  <span className="font-semibold" style={{ color: "var(--neardy-primary-soft)" }}>
                     &ldquo;{search}&rdquo;
                   </span>
                 </p>
@@ -381,14 +381,14 @@ export default function ContactsList() {
               <>
                 <div
                   className="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center text-xl"
-                  style={{ backgroundColor: "rgba(0, 229, 255, 0.15)", color: "#00e5ff" }}
+                  style={{ backgroundColor: "rgba(0, 229, 255, 0.15)", color: "var(--neardy-accent)" }}
                 >
                   👥
                 </div>
-                <p className="text-sm font-bold" style={{ color: "#e8eaf2" }}>
+                <p className="text-sm font-bold" style={{ color: "var(--neardy-fg)" }}>
                   Chưa có bạn bè nào
                 </p>
-                <p className="text-xs mt-1" style={{ color: "#6b74a0" }}>
+                <p className="text-xs mt-1" style={{ color: "var(--neardy-muted)" }}>
                   Hãy kết nối và kết bạn thêm với những người xung quanh nhé!
                 </p>
               </>

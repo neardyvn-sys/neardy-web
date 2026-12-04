@@ -81,9 +81,9 @@ function CommentRow({
       <div className="flex-1 min-w-0">
         <div
           className="rounded-2xl px-3 py-2"
-          style={{ backgroundColor: "#161929", border: "1px solid #1e2240" }}
+          style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)" }}
         >
-          <p className="text-xs font-bold mb-0.5" style={{ color: "#e8eaf2" }}>
+          <p className="text-xs font-bold mb-0.5" style={{ color: "var(--neardy-fg)" }}>
             {comment.displayName}
           </p>
           {comment.body ? (
@@ -97,7 +97,7 @@ function CommentRow({
               target="_blank"
               rel="noreferrer"
               className="mt-2 block overflow-hidden rounded-xl"
-              style={{ border: "1px solid #1e2240" }}
+              style={{ border: "1px solid var(--neardy-border)" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={comment.mediaUrl} alt="" className="max-h-48 w-full object-cover" />
@@ -105,14 +105,14 @@ function CommentRow({
           ) : null}
         </div>
         <div className="flex items-center gap-3 mt-1 px-1">
-          <span className="text-[10px]" style={{ color: "#3a4060" }}>
+          <span className="text-[10px]" style={{ color: "var(--neardy-muted-2)" }}>
             {timeAgo(comment.createdAt)}
           </span>
           <button
             type="button"
             onClick={() => onLike(comment.id)}
             className="text-[10px] font-semibold"
-            style={{ color: comment.likedByMe ? "#f472b6" : "#6b74a0" }}
+            style={{ color: comment.likedByMe ? "#f472b6" : "var(--neardy-muted)" }}
           >
             Thích{comment.likeCount > 0 ? ` · ${comment.likeCount}` : ""}
           </button>
@@ -121,7 +121,7 @@ function CommentRow({
               type="button"
               onClick={() => onReply(comment)}
               className="text-[10px] font-semibold"
-              style={{ color: "#6b74a0" }}
+              style={{ color: "var(--neardy-muted)" }}
             >
               Trả lời
             </button>
@@ -290,8 +290,8 @@ export default function CommentSheet({
       <div
         className="w-full max-w-md flex flex-col slide-up"
         style={{
-          backgroundColor: "#111320",
-          border: "1px solid #1e2240",
+          backgroundColor: "var(--neardy-card)",
+          border: "1px solid var(--neardy-border)",
           borderBottom: "none",
           borderTopLeftRadius: 24,
           borderTopRightRadius: 24,
@@ -305,16 +305,16 @@ export default function CommentSheet({
         </div>
 
         <div className="flex items-center justify-between px-5 pb-3 flex-shrink-0">
-          <h3 className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+          <h3 className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
             Bình luận
             {totalCount > 0 ? (
-              <span className="font-semibold" style={{ color: "#6b74a0" }}>
+              <span className="font-semibold" style={{ color: "var(--neardy-muted)" }}>
                 {" "}
                 · {totalCount}
               </span>
             ) : null}
           </h3>
-          <button type="button" onClick={onClose} style={{ color: "#6b74a0" }} aria-label="Đóng">
+          <button type="button" onClick={onClose} style={{ color: "var(--neardy-muted)" }} aria-label="Đóng">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
@@ -324,16 +324,16 @@ export default function CommentSheet({
 
         <div ref={listRef} className="flex-1 overflow-y-auto px-5 space-y-4 min-h-[180px]">
           {loading && (
-            <div className="py-10 text-center text-xs" style={{ color: "#6b74a0" }}>
+            <div className="py-10 text-center text-xs" style={{ color: "var(--neardy-muted)" }}>
               Đang tải…
             </div>
           )}
           {!loading && comments.length === 0 && (
             <div className="py-10 text-center">
-              <p className="text-sm font-semibold" style={{ color: "#6b74a0" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--neardy-muted)" }}>
                 Chưa có bình luận
               </p>
-              <p className="text-xs mt-1" style={{ color: "#3a4060" }}>
+              <p className="text-xs mt-1" style={{ color: "var(--neardy-muted-2)" }}>
                 Hãy là người đầu tiên bình luận
               </p>
             </div>
@@ -369,17 +369,17 @@ export default function CommentSheet({
             className="mx-4 mt-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2"
             style={{ backgroundColor: "rgba(108,99,255,0.1)", border: "1px solid rgba(108,99,255,0.2)" }}
           >
-            <p className="text-xs truncate" style={{ color: "#9b94ff" }}>
+            <p className="text-xs truncate" style={{ color: "var(--neardy-primary-soft)" }}>
               Đang trả lời <span className="font-bold">{replyTo.displayName}</span>
             </p>
-            <button type="button" onClick={() => setReplyTo(null)} className="text-xs font-semibold" style={{ color: "#6b74a0" }}>
+            <button type="button" onClick={() => setReplyTo(null)} className="text-xs font-semibold" style={{ color: "var(--neardy-muted)" }}>
               Hủy
             </button>
           </div>
         )}
 
         {imagePreview && (
-          <div className="mx-4 mt-2 relative w-20 h-20 rounded-xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+          <div className="mx-4 mt-2 relative w-20 h-20 rounded-xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={imagePreview} alt="" className="w-full h-full object-cover" />
             <button
@@ -395,7 +395,7 @@ export default function CommentSheet({
 
         <div
           className="flex-shrink-0 flex items-center gap-2 px-4 py-3 mt-2"
-          style={{ borderTop: "1px solid #1e2240" }}
+          style={{ borderTop: "1px solid var(--neardy-border)" }}
         >
           <input
             ref={imageInputRef}
@@ -416,7 +416,7 @@ export default function CommentSheet({
             onClick={() => imageInputRef.current?.click()}
             disabled={sending}
             className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
             title="Đính kèm ảnh"
           >
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -434,7 +434,7 @@ export default function CommentSheet({
             placeholder={replyTo ? `Trả lời ${replyTo.displayName}…` : "Viết bình luận…"}
             disabled={sending}
             className="flex-1 bg-transparent outline-none text-sm px-3 py-2.5 rounded-2xl"
-            style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240", color: "#e8eaf2" }}
+            style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)", color: "var(--neardy-fg)" }}
           />
           <button
             type="button"
@@ -444,10 +444,10 @@ export default function CommentSheet({
             style={
               canSend
                 ? {
-                    background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                    background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                     color: "#fff",
                   }
-                : { backgroundColor: "#1a1d2e", color: "#3a4060" }
+                : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted-2)" }
             }
           >
             {sending ? "…" : "Gửi"}

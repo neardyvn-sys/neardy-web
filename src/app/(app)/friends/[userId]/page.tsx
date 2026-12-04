@@ -53,14 +53,14 @@ export default function FriendRequestPage() {
 
   if (friends.has(userId)) {
     return (
-      <div className="min-h-screen px-4 py-8 max-w-md mx-auto" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
-        <p className="text-sm mb-4" style={{ color: "#6b74a0" }}>
+      <div className="min-h-screen px-4 py-8 max-w-md mx-auto" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
+        <p className="text-sm mb-4" style={{ color: "var(--neardy-muted)" }}>
           Bạn đã kết nối với {name || "người này"}.
         </p>
         <button
           onClick={() => router.push(`/messages/${userId}`)}
           className="w-full py-3 rounded-2xl text-sm font-bold"
-          style={{ background: "linear-gradient(135deg, #6c63ff, #5b54e8)", color: "#fff" }}
+          style={{ background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)", color: "#fff" }}
         >
           Nhắn tin
         </button>
@@ -90,22 +90,22 @@ export default function FriendRequestPage() {
 
   if (sentOk) {
     return (
-      <div className="min-h-screen px-5 py-10 max-w-md mx-auto flex flex-col items-center text-center" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+      <div className="min-h-screen px-5 py-10 max-w-md mx-auto flex flex-col items-center text-center" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
         <div className="w-16 h-16 rounded-2xl mb-4 flex items-center justify-center" style={{ backgroundColor: "rgba(108,99,255,0.15)" }}>
           <span className="text-2xl">✉️</span>
         </div>
         <h2 className="text-lg font-extrabold mb-2">Đã gửi lời mời</h2>
-        <p className="text-sm mb-8" style={{ color: "#6b74a0" }}>
+        <p className="text-sm mb-8" style={{ color: "var(--neardy-muted)" }}>
           Đợi {name || "họ"} chấp nhận. Bạn có thể xem lại trong Danh bạ → Lời mời kết bạn → Đã gửi.
         </p>
         <button
           onClick={() => router.push("/contacts")}
           className="w-full py-3 rounded-2xl text-sm font-bold mb-3"
-          style={{ background: "linear-gradient(135deg, #6c63ff, #5b54e8)", color: "#fff" }}
+          style={{ background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)", color: "#fff" }}
         >
           Xem lời mời đã gửi
         </button>
-        <button onClick={() => router.push("/nearby")} className="text-sm" style={{ color: "#6b74a0" }}>
+        <button onClick={() => router.push("/nearby")} className="text-sm" style={{ color: "var(--neardy-muted)" }}>
           Về Gần đây
         </button>
       </div>
@@ -113,12 +113,12 @@ export default function FriendRequestPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       <div
         className="flex items-center gap-3 px-4 py-3 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240", backgroundColor: "#0d0f1a" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-bg-elevated)" }}
       >
-        <button onClick={() => router.back()} className="p-1.5 rounded-xl" style={{ color: "#6b74a0" }}>
+        <button onClick={() => router.back()} className="p-1.5 rounded-xl" style={{ color: "var(--neardy-muted)" }}>
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
@@ -130,12 +130,12 @@ export default function FriendRequestPage() {
         <div className="flex flex-col items-center text-center mb-8">
           <Avatar initials={avatar} userId={userId} size="xl" photoUrl={photo} online />
           <h1 className="mt-4 text-xl font-extrabold">{name || "…"}</h1>
-          <p className="text-xs mt-1" style={{ color: "#6b74a0" }}>
+          <p className="text-xs mt-1" style={{ color: "var(--neardy-muted)" }}>
             Gửi lời mời kết bạn
           </p>
         </div>
 
-        <label className="block text-xs font-semibold mb-2" style={{ color: "#a0a8c8" }}>
+        <label className="block text-xs font-semibold mb-2" style={{ color: "var(--neardy-fg-secondary)" }}>
           Lời kết bạn
         </label>
         <textarea
@@ -145,22 +145,22 @@ export default function FriendRequestPage() {
           maxLength={200}
           className="w-full rounded-2xl px-4 py-3 text-sm outline-none resize-none mb-2"
           style={{
-            backgroundColor: "#111320",
-            border: "1px solid #1e2240",
-            color: "#e8eaf2",
+            backgroundColor: "var(--neardy-card)",
+            border: "1px solid var(--neardy-border)",
+            color: "var(--neardy-fg)",
           }}
         />
-        <p className="text-xs mb-6 text-right" style={{ color: "#3a4060" }}>
+        <p className="text-xs mb-6 text-right" style={{ color: "var(--neardy-muted-2)" }}>
           {message.length}/200
         </p>
 
         <div
           className="flex items-center gap-3 rounded-2xl px-4 py-3.5 mb-8"
-          style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+          style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
         >
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold">Chặn người này xem hoạt động của tôi</p>
-            <p className="text-xs mt-0.5" style={{ color: "#6b74a0" }}>
+            <p className="text-xs mt-0.5" style={{ color: "var(--neardy-muted)" }}>
               Họ sẽ không thấy nhật ký / trạng thái của bạn
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function FriendRequestPage() {
             aria-checked={hideActivity}
             onClick={() => setHideActivity((v) => !v)}
             className="relative w-12 h-7 rounded-full flex-shrink-0 transition-colors"
-            style={{ backgroundColor: hideActivity ? "#6c63ff" : "#1a1d2e" }}
+            style={{ backgroundColor: hideActivity ? "var(--neardy-primary)" : "var(--neardy-secondary)" }}
           >
             <span
               className="absolute top-1 w-5 h-5 rounded-full bg-white transition-all"
@@ -192,9 +192,9 @@ export default function FriendRequestPage() {
           className="w-full py-3.5 rounded-2xl text-sm font-bold transition-all"
           style={
             sending || !message.trim()
-              ? { backgroundColor: "#1a1d2e", color: "#3a4060" }
+              ? { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted-2)" }
               : {
-                  background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                  background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                   color: "#fff",
                   boxShadow: "0 8px 24px rgba(108,99,255,0.35)",
                 }

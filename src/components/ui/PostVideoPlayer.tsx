@@ -228,7 +228,7 @@ export default function PostVideoPlayer({
               className="h-full rounded-full transition-all"
               style={{
                 width: `${progress}%`,
-                background: "linear-gradient(90deg, #6c63ff 0%, #8b5cf6 100%)",
+                background: "linear-gradient(90deg, var(--neardy-primary) 0%, #8b5cf6 100%)",
               }}
             />
           </div>

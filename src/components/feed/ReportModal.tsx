@@ -84,13 +84,13 @@ export default function ReportModal({
     >
       <div
         className="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150"
-        style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+        style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "#1e2240" }}>
+        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "var(--neardy-border)" }}>
           <div className="flex items-center gap-2">
             <span className="text-lg">⚠️</span>
-            <h3 className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+            <h3 className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
               Lý do báo xấu
             </h3>
           </div>
@@ -98,7 +98,7 @@ export default function ReportModal({
             type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-colors"
-            style={{ backgroundColor: "#1a1d2e" }}
+            style={{ backgroundColor: "var(--neardy-secondary)" }}
           >
             ✕
           </button>
@@ -119,8 +119,8 @@ export default function ReportModal({
                   onClick={() => setSelectedReason(r.id)}
                   className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left transition-all"
                   style={{
-                    backgroundColor: checked ? "rgba(108,99,255,0.12)" : "#161929",
-                    border: checked ? "1.5px solid #6c63ff" : "1px solid #232747",
+                    backgroundColor: checked ? "rgba(108,99,255,0.12)" : "var(--neardy-card-2)",
+                    border: checked ? "1.5px solid var(--neardy-primary)" : "1px solid #232747",
                   }}
                 >
                   <span className="text-base shrink-0">{r.icon}</span>
@@ -130,8 +130,8 @@ export default function ReportModal({
                   <span
                     className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
                     style={{
-                      border: checked ? "2px solid #6c63ff" : "2px solid #3a4060",
-                      backgroundColor: checked ? "#6c63ff" : "transparent",
+                      border: checked ? "2px solid var(--neardy-primary)" : "2px solid var(--neardy-muted-2)",
+                      backgroundColor: checked ? "var(--neardy-primary)" : "transparent",
                     }}
                   >
                     {checked && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -156,9 +156,9 @@ export default function ReportModal({
                 placeholder="Nhập lý do vi phạm cụ thể..."
                 className="w-full p-3 rounded-2xl text-xs outline-none transition-colors resize-none"
                 style={{
-                  backgroundColor: "#0d0f1a",
+                  backgroundColor: "var(--neardy-bg-elevated)",
                   border: "1px solid #282d4d",
-                  color: "#e8eaf2",
+                  color: "var(--neardy-fg)",
                 }}
               />
             </div>
@@ -175,7 +175,7 @@ export default function ReportModal({
               type="button"
               onClick={onClose}
               className="flex-1 py-3 rounded-2xl text-xs font-bold transition-colors"
-              style={{ backgroundColor: "#1a1d2e", color: "#8a94b8" }}
+              style={{ backgroundColor: "var(--neardy-secondary)", color: "#8a94b8" }}
             >
               Hủy
             </button>

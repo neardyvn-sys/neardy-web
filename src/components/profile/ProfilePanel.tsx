@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/providers/AppProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { feedApi, meApi, visitsApi } from "@/lib/api";
 import {
   loadNotificationPrefs,
@@ -49,11 +50,12 @@ const SETTINGS = [
     sub: "Công khai",
     href: "/profile/privacy",
   },
-  { icon: "🎨", label: "Giao diện", sub: "Tối" },
+  { icon: "🎨", label: "Giao diện", action: "theme" as const },
 ] as const;
 
 export default function ProfilePanel() {
   const { user, friends, logout, permissionState, locationSharing } = useApp();
+  const { label: themeSub, toggleTheme } = useTheme();
   const router = useRouter();
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [postCount, setPostCount] = useState(0);
@@ -100,7 +102,8 @@ export default function ProfilePanel() {
     if (item.label === "Quyền vị trí") return { ...item, sub: locationSub };
     if (item.label === "Thông báo") return { ...item, sub: notifSub };
     if (item.label === "Quyền riêng tư") return { ...item, sub: privacySub };
-    return item;
+    if (item.label === "Giao diện") return { ...item, sub: themeSub };
+    return { ...item, sub: "sub" in item ? item.sub : "" };
   });
 
   return (
@@ -110,7 +113,7 @@ export default function ProfilePanel() {
         type="button"
         onClick={() => router.push("/wall/me")}
         className="w-full text-left mb-5 rounded-2xl card-hover relative"
-        style={{ border: "1px solid #1e2240", backgroundColor: "#111320" }}
+        style={{ border: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-card)" }}
       >
         <div
           className="h-20 rounded-t-2xl overflow-hidden"
@@ -131,33 +134,33 @@ export default function ProfilePanel() {
               src={photoUrl}
               alt=""
               className="w-14 h-14 rounded-xl object-cover flex-shrink-0"
-              style={{ border: "3px solid #111320" }}
+              style={{ border: "3px solid var(--neardy-card)" }}
             />
           ) : (
             <div
               className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center text-lg font-extrabold text-white flex-shrink-0"
-              style={{ border: "3px solid #111320" }}
+              style={{ border: "3px solid var(--neardy-card)" }}
             >
               {user.avatar}
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="font-extrabold text-base truncate" style={{ color: "#e8eaf2" }}>
+            <p className="font-extrabold text-base truncate" style={{ color: "var(--neardy-fg)" }}>
               {user.name}
             </p>
-            <p className="text-xs truncate" style={{ color: "#6b74a0" }}>
+            <p className="text-xs truncate" style={{ color: "var(--neardy-muted)" }}>
               {user.email}
             </p>
             <span
               className="text-xs mt-0.5 px-2 py-0.5 rounded-full inline-block"
-              style={{ backgroundColor: "rgba(0,229,255,0.1)", color: "#00e5ff" }}
+              style={{ backgroundColor: "rgba(0,229,255,0.1)", color: "var(--neardy-accent)" }}
             >
               🟢 Đang online
             </span>
           </div>
           <span
             className="flex-shrink-0 text-xs px-2 py-1 rounded-lg font-semibold"
-            style={{ backgroundColor: "rgba(108,99,255,0.2)", color: "#9b94ff" }}
+            style={{ backgroundColor: "rgba(108,99,255,0.2)", color: "var(--neardy-primary-soft)" }}
           >
             Xem tường →
           </span>
@@ -166,22 +169,22 @@ export default function ProfilePanel() {
 
       <div
         className="grid grid-cols-3 gap-px rounded-2xl overflow-hidden mb-5"
-        style={{ backgroundColor: "#1e2240" }}
+        style={{ backgroundColor: "var(--neardy-border)" }}
       >
-        <div className="flex flex-col items-center py-3.5" style={{ backgroundColor: "#111320" }}>
-          <span className="text-base font-extrabold" style={{ color: "#e8eaf2" }}>
+        <div className="flex flex-col items-center py-3.5" style={{ backgroundColor: "var(--neardy-card)" }}>
+          <span className="text-base font-extrabold" style={{ color: "var(--neardy-fg)" }}>
             {friends.size}
           </span>
-          <span className="text-xs" style={{ color: "#6b74a0" }}>
+          <span className="text-xs" style={{ color: "var(--neardy-muted)" }}>
             Bạn bè
           </span>
         </div>
 
-        <div className="flex flex-col items-center py-3.5" style={{ backgroundColor: "#111320" }}>
-          <span className="text-base font-extrabold" style={{ color: "#e8eaf2" }}>
+        <div className="flex flex-col items-center py-3.5" style={{ backgroundColor: "var(--neardy-card)" }}>
+          <span className="text-base font-extrabold" style={{ color: "var(--neardy-fg)" }}>
             {postCount}
           </span>
-          <span className="text-xs" style={{ color: "#6b74a0" }}>
+          <span className="text-xs" style={{ color: "var(--neardy-muted)" }}>
             Bài viết
           </span>
         </div>
@@ -189,42 +192,67 @@ export default function ProfilePanel() {
         <button
           type="button"
           onClick={() => setShowVisitors(true)}
-          className="flex flex-col items-center py-3.5 hover:bg-[#191c30] transition-colors cursor-pointer"
-          style={{ backgroundColor: "#111320" }}
+          className="flex flex-col items-center py-3.5 hover:opacity-90 transition-colors cursor-pointer"
+          style={{ backgroundColor: "var(--neardy-card)" }}
         >
-          <span className="text-base font-extrabold text-[#00e5ff]">
+          <span className="text-base font-extrabold" style={{ color: "var(--neardy-accent)" }}>
             {visitorCount}
           </span>
-          <span className="text-xs flex items-center gap-1" style={{ color: "#6b74a0" }}>
+          <span className="text-xs flex items-center gap-1" style={{ color: "var(--neardy-muted)" }}>
             Lượt ghé thăm
           </span>
         </button>
       </div>
 
-      <div className="rounded-2xl overflow-hidden mb-3" style={{ border: "1px solid #1e2240" }}>
+      <div className="rounded-2xl overflow-hidden mb-3" style={{ border: "1px solid var(--neardy-border)" }}>
         {settings.map((item, i, arr) => (
           <button
             key={item.label}
             type="button"
-            onClick={"href" in item && item.href ? () => router.push(item.href) : undefined}
+            onClick={() => {
+              if ("action" in item && item.action === "theme") {
+                toggleTheme();
+                return;
+              }
+              if ("href" in item && item.href) router.push(item.href);
+            }}
             className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
             style={{
-              backgroundColor: "#111320",
-              borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none",
+              backgroundColor: "var(--neardy-card)",
+              borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none",
             }}
           >
             <span className="text-base">{item.icon}</span>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
                 {item.label}
               </p>
-              <p className="text-xs truncate" style={{ color: "#6b74a0" }}>
+              <p className="text-xs truncate" style={{ color: "var(--neardy-muted)" }}>
                 {item.sub}
               </p>
             </div>
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#3a4060" strokeWidth={2}>
-              <path d="M9 18l6-6-6-6" />
-            </svg>
+            {"action" in item && item.action === "theme" ? (
+              <span
+                className="text-[10px] font-bold px-2 py-1 rounded-lg flex-shrink-0"
+                style={{
+                  backgroundColor: "rgba(108,99,255,0.15)",
+                  color: "var(--neardy-primary-soft)",
+                }}
+              >
+                Đổi
+              </span>
+            ) : (
+              <svg
+                width="14"
+                height="14"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="var(--neardy-muted-2)"
+                strokeWidth={2}
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            )}
           </button>
         ))}
       </div>

@@ -859,14 +859,14 @@ export function CallProvider({ children }: { children: ReactNode }) {
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[90] max-w-sm w-[calc(100%-2rem)]">
           <div
             className="rounded-2xl px-4 py-3 text-sm flex items-start gap-3 shadow-lg"
-            style={{ backgroundColor: "#161929", border: "1px solid #1e2240", color: "#e8eaf2" }}
+            style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)", color: "var(--neardy-fg)" }}
           >
             <span className="flex-1">{notice}</span>
             <button
               type="button"
               onClick={() => setNotice(null)}
               className="text-xs flex-shrink-0"
-              style={{ color: "#6b74a0" }}
+              style={{ color: "var(--neardy-muted)" }}
             >
               Đóng
             </button>

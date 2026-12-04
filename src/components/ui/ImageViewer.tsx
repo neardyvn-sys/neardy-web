@@ -312,7 +312,7 @@ export default function ImageViewer({
                   onClick={() => setIndex(i)}
                   className={`relative rounded-md overflow-hidden transition-all flex-shrink-0 cursor-pointer ${
                     active
-                      ? "w-9 h-9 ring-2 ring-[#6c63ff] scale-105 opacity-100"
+                      ? "w-9 h-9 ring-2 ring-[var(--neardy-primary)] scale-105 opacity-100"
                       : "w-7 h-7 opacity-50 hover:opacity-90"
                   }`}
                   aria-label={`Chuyển tới ảnh ${i + 1}`}

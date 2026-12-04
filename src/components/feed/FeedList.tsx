@@ -62,7 +62,7 @@ function PostMediaGrid({
             className={`overflow-hidden rounded-xl ${spanFull ? "col-span-2" : ""} ${
               onMediaClick ? "cursor-pointer" : ""
             }`}
-            style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
             onClick={(e) => {
               if (item.type !== "video" && onMediaClick) {
                 e.stopPropagation();
@@ -321,14 +321,14 @@ export default function FeedList() {
 
   return (
     <div className="px-4 pb-4 space-y-3">
-      <div className="rounded-2xl p-4" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Bạn đang nghĩ gì?"
           rows={3}
           className="w-full bg-transparent outline-none text-sm resize-none mb-3"
-          style={{ color: "#e8eaf2" }}
+          style={{ color: "var(--neardy-fg)" }}
         />
 
         {pending.length > 0 && (
@@ -337,7 +337,7 @@ export default function FeedList() {
               <div
                 key={item.id}
                 className="relative overflow-hidden rounded-xl aspect-square"
-                style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
               >
                 {item.kind === "video" ? (
                   <video src={item.previewUrl} className="h-full w-full object-cover" muted playsInline />
@@ -347,7 +347,7 @@ export default function FeedList() {
                 )}
                 <span
                   className="absolute left-1.5 bottom-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md"
-                  style={{ backgroundColor: "rgba(0,0,0,0.55)", color: "#e8eaf2" }}
+                  style={{ backgroundColor: "rgba(0,0,0,0.55)", color: "var(--neardy-fg)" }}
                 >
                   {item.kind === "video" ? "Video" : "Ảnh"}
                 </span>
@@ -401,7 +401,7 @@ export default function FeedList() {
             onClick={() => imageInputRef.current?.click()}
             disabled={posting || pending.length >= MAX_MEDIA}
             className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
             title="Thêm ảnh"
           >
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -415,7 +415,7 @@ export default function FeedList() {
             onClick={() => videoInputRef.current?.click()}
             disabled={posting || pending.length >= MAX_MEDIA}
             className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
             title="Thêm video"
           >
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -424,7 +424,7 @@ export default function FeedList() {
             </svg>
           </button>
 
-          <span className="text-xs flex-1" style={{ color: "#3a4060" }}>
+          <span className="text-xs flex-1" style={{ color: "var(--neardy-muted-2)" }}>
             {pending.length > 0 ? `${pending.length}/${MAX_MEDIA} media` : "Ảnh / video (nhiều)"}
           </span>
 
@@ -433,8 +433,8 @@ export default function FeedList() {
             disabled={!canSubmit}
             className="px-4 py-2 rounded-xl text-xs font-bold"
             style={{
-              background: canSubmit ? "linear-gradient(135deg, #6c63ff, #5b54e8)" : "#1a1d2e",
-              color: canSubmit ? "#fff" : "#3a4060",
+              background: canSubmit ? "linear-gradient(135deg, var(--neardy-primary), #5b54e8)" : "var(--neardy-secondary)",
+              color: canSubmit ? "#fff" : "var(--neardy-muted-2)",
             }}
           >
             {posting ? "Đang đăng…" : "Đăng"}
@@ -450,7 +450,7 @@ export default function FeedList() {
           <article
             key={post.id}
             className="rounded-2xl relative"
-            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
           >
             <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
               <button onClick={() => router.push(`/wall/${post.userId}`)}>
@@ -465,11 +465,11 @@ export default function FeedList() {
                 <button
                   onClick={() => router.push(`/wall/${post.userId}`)}
                   className="text-xs font-bold hover:underline text-left"
-                  style={{ color: "#e8eaf2" }}
+                  style={{ color: "var(--neardy-fg)" }}
                 >
                   {post.displayName}
                 </button>
-                <p className="text-xs" style={{ color: "#3a4060" }}>
+                <p className="text-xs" style={{ color: "var(--neardy-muted-2)" }}>
                   {timeAgo(post.createdAt)}
                 </p>
               </div>
@@ -481,7 +481,7 @@ export default function FeedList() {
                     e.stopPropagation();
                     setActiveMenuId((cur) => (cur === post.id ? null : post.id));
                   }}
-                  className="p-1.5 rounded-xl hover:bg-[#1a1d2e] text-xs font-bold transition-all text-slate-400"
+                  className="p-1.5 rounded-xl hover:bg-[var(--neardy-secondary)] text-xs font-bold transition-all text-slate-400"
                 >
                   •••
                 </button>
@@ -571,11 +571,11 @@ export default function FeedList() {
               />
             </div>
 
-            <div className="flex items-center gap-4 px-4 py-3" style={{ borderTop: "1px solid #1e2240" }}>
+            <div className="flex items-center gap-4 px-4 py-3" style={{ borderTop: "1px solid var(--neardy-border)" }}>
               <button
                 onClick={() => void toggleLike(post.id)}
                 className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: post.likedByMe ? "#f472b6" : "#6b74a0" }}
+                style={{ color: post.likedByMe ? "#f472b6" : "var(--neardy-muted)" }}
               >
                 ♥ {post.likeCount}
               </button>
@@ -586,7 +586,7 @@ export default function FeedList() {
                   setCommentPostId(post.id);
                 }}
                 className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: "#6b74a0" }}
+                style={{ color: "var(--neardy-muted)" }}
               >
                 💬 {post.commentCount}
               </button>
@@ -598,7 +598,7 @@ export default function FeedList() {
       {!loading && posts.length === 0 && (
         <div className="text-center py-16">
           <p className="text-4xl mb-3">📝</p>
-          <p className="text-sm font-semibold" style={{ color: "#6b74a0" }}>
+          <p className="text-sm font-semibold" style={{ color: "var(--neardy-muted)" }}>
             Chưa có bài viết — hãy đăng bài đầu tiên
           </p>
         </div>

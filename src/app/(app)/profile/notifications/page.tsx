@@ -60,7 +60,7 @@ function Toggle({
       onClick={() => onChange(!on)}
       className="relative w-11 h-6 rounded-full flex-shrink-0 transition-colors"
       style={{
-        backgroundColor: on ? "#6c63ff" : "#2e3454",
+        backgroundColor: on ? "var(--neardy-primary)" : "#2e3454",
         opacity: disabled ? 0.45 : 1,
       }}
     >
@@ -157,33 +157,33 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       <div
         className="flex items-center gap-3 px-4 py-4 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)" }}
       >
-        <button type="button" onClick={() => router.push("/profile")} style={{ color: "#6b74a0" }}>
+        <button type="button" onClick={() => router.push("/profile")} style={{ color: "var(--neardy-muted)" }}>
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
         </button>
-        <span className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+        <span className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
           Thông báo
         </span>
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-w-md mx-auto w-full">
-        <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+        <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
           <div
             className="flex items-center gap-3 px-4 py-4"
-            style={{ backgroundColor: "#111320" }}
+            style={{ backgroundColor: "var(--neardy-card)" }}
           >
             <span className="text-lg w-7 text-center">🔔</span>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
                 Bật tất cả
               </p>
-              <p className="text-xs" style={{ color: "#6b74a0" }}>
+              <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                 Nhận thông báo từ Neardy
               </p>
             </div>
@@ -204,16 +204,16 @@ export default function NotificationsPage() {
         {permission === "granted" ? (
           <p
             className="text-xs rounded-xl px-3 py-2.5"
-            style={{ backgroundColor: "rgba(0,229,255,0.08)", color: "#00e5ff" }}
+            style={{ backgroundColor: "rgba(0,229,255,0.08)", color: "var(--neardy-accent)" }}
           >
             Đã cho phép thông báo trên trình duyệt này.
           </p>
         ) : null}
 
-        <p className="text-xs font-bold px-1 mb-1 mt-2" style={{ color: "#6b74a0" }}>
+        <p className="text-xs font-bold px-1 mb-1 mt-2" style={{ color: "var(--neardy-muted)" }}>
           LOẠI THÔNG BÁO
         </p>
-        <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+        <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
           {GROUPS.map((item, i) => {
             const on = prefs.all && prefs[item.key];
             return (
@@ -221,17 +221,17 @@ export default function NotificationsPage() {
                 key={item.key}
                 className="flex items-center gap-3 px-4 py-4"
                 style={{
-                  backgroundColor: "#111320",
-                  borderBottom: i < GROUPS.length - 1 ? "1px solid #1e2240" : "none",
+                  backgroundColor: "var(--neardy-card)",
+                  borderBottom: i < GROUPS.length - 1 ? "1px solid var(--neardy-border)" : "none",
                   opacity: prefs.all ? 1 : 0.55,
                 }}
               >
                 <span className="text-lg w-7 text-center">{item.icon}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+                  <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
                     {item.label}
                   </p>
-                  <p className="text-xs" style={{ color: "#6b74a0" }}>
+                  <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                     {item.sub}
                   </p>
                 </div>
@@ -245,7 +245,7 @@ export default function NotificationsPage() {
           })}
         </div>
 
-        <p className="text-xs px-1 leading-relaxed" style={{ color: "#3a4060" }}>
+        <p className="text-xs px-1 leading-relaxed" style={{ color: "var(--neardy-muted-2)" }}>
           Cài đặt được lưu trên thiết bị này. Push server sẽ dùng các tùy chọn này khi gửi thông báo.
         </p>
       </div>

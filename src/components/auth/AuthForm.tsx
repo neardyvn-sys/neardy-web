@@ -234,7 +234,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             setInfo("");
           }}
           className="flex items-center gap-1.5 mb-6 text-sm hover:text-white transition-colors"
-          style={{ color: "#6b74a0" }}
+          style={{ color: "var(--neardy-muted)" }}
         >
           <BackIcon />
           Quay lại đăng nhập
@@ -250,15 +250,15 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               border: "1px solid rgba(108,99,255,0.3)",
             }}
           >
-            <MailIcon size={24} color="#6c63ff" />
+            <MailIcon size={24} color="var(--neardy-primary)" />
           </div>
-          <h2 className="text-2xl font-extrabold" style={{ color: "#e8eaf2" }}>
+          <h2 className="text-2xl font-extrabold" style={{ color: "var(--neardy-fg)" }}>
             Xác thực email
           </h2>
-          <p className="text-sm mt-1" style={{ color: "#a0a8c8" }}>
+          <p className="text-sm mt-1" style={{ color: "var(--neardy-fg-secondary)" }}>
             Mã OTP 6 số đã được gửi tới:
           </p>
-          <p className="text-sm font-bold mt-0.5" style={{ color: "#9b94ff" }}>
+          <p className="text-sm font-bold mt-0.5" style={{ color: "var(--neardy-primary-soft)" }}>
             {email}
           </p>
         </div>
@@ -295,7 +295,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                 setError("");
               }}
               className="w-full bg-transparent outline-none text-lg font-mono tracking-widest text-center"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
               autoFocus
             />
           </Field>
@@ -307,9 +307,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             style={{
               background:
                 loading || otpCode.length !== 6
-                  ? "#1a1d2e"
-                  : "linear-gradient(135deg, #6c63ff, #5b54e8)",
-              color: loading || otpCode.length !== 6 ? "#6b74a0" : "#fff",
+                  ? "var(--neardy-secondary)"
+                  : "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
+              color: loading || otpCode.length !== 6 ? "var(--neardy-muted)" : "#fff",
               boxShadow:
                 loading || otpCode.length !== 6
                   ? "none"
@@ -321,7 +321,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         </form>
 
         <div className="text-center mt-6">
-          <p className="text-xs" style={{ color: "#6b74a0" }}>
+          <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
             Không nhận được mã?{" "}
             {cooldown > 0 ? (
               <span className="font-semibold" style={{ color: "#a5b4fc" }}>
@@ -333,7 +333,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                 onClick={handleResend}
                 disabled={loading}
                 className="font-semibold hover:underline"
-                style={{ color: "#9b94ff" }}
+                style={{ color: "var(--neardy-primary-soft)" }}
               >
                 Gửi lại mã OTP
               </button>
@@ -356,7 +356,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             setInfo("");
           }}
           className="flex items-center gap-1.5 mb-6 text-sm hover:text-white transition-colors"
-          style={{ color: "#6b74a0" }}
+          style={{ color: "var(--neardy-muted)" }}
         >
           <BackIcon />
           Quay lại đăng nhập
@@ -365,10 +365,10 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <Logo size="md" />
 
         <div className="mt-6 mb-6">
-          <h2 className="text-2xl font-extrabold" style={{ color: "#e8eaf2" }}>
+          <h2 className="text-2xl font-extrabold" style={{ color: "var(--neardy-fg)" }}>
             Quên mật khẩu?
           </h2>
-          <p className="text-sm mt-1" style={{ color: "#6b74a0" }}>
+          <p className="text-sm mt-1" style={{ color: "var(--neardy-muted)" }}>
             Nhập email của bạn — chúng tôi sẽ gửi mã OTP để bạn đặt lại mật khẩu mới.
           </p>
         </div>
@@ -390,7 +390,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-transparent outline-none text-sm"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
               autoFocus
             />
           </Field>
@@ -402,9 +402,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             style={{
               background:
                 loading || !email.trim()
-                  ? "#1a1d2e"
-                  : "linear-gradient(135deg, #6c63ff, #5b54e8)",
-              color: loading || !email.trim() ? "#6b74a0" : "#fff",
+                  ? "var(--neardy-secondary)"
+                  : "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
+              color: loading || !email.trim() ? "var(--neardy-muted)" : "#fff",
               boxShadow:
                 loading || !email.trim() ? "none" : "0 8px 24px rgba(108,99,255,0.3)",
             }}
@@ -428,7 +428,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             setInfo("");
           }}
           className="flex items-center gap-1.5 mb-6 text-sm hover:text-white transition-colors"
-          style={{ color: "#6b74a0" }}
+          style={{ color: "var(--neardy-muted)" }}
         >
           <BackIcon />
           Quay lại đổi email
@@ -437,10 +437,10 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <Logo size="md" />
 
         <div className="mt-6 mb-6">
-          <h2 className="text-2xl font-extrabold" style={{ color: "#e8eaf2" }}>
+          <h2 className="text-2xl font-extrabold" style={{ color: "var(--neardy-fg)" }}>
             Đặt lại mật khẩu
           </h2>
-          <p className="text-sm mt-1" style={{ color: "#a0a8c8" }}>
+          <p className="text-sm mt-1" style={{ color: "var(--neardy-fg-secondary)" }}>
             Nhập mã OTP 6 số đã gửi tới <span className="font-bold text-white">{email}</span>
           </p>
         </div>
@@ -477,7 +477,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                 setError("");
               }}
               className="w-full bg-transparent outline-none text-base font-mono tracking-widest text-center"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
               autoFocus
             />
           </Field>
@@ -489,7 +489,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               <button
                 type="button"
                 onClick={() => setShowNewPass(!showNewPass)}
-                style={{ color: "#6b74a0" }}
+                style={{ color: "var(--neardy-muted)" }}
               >
                 {showNewPass ? <EyeOffIcon /> : <EyeIcon />}
               </button>
@@ -501,7 +501,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               className="w-full bg-transparent outline-none text-sm"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
             />
           </Field>
 
@@ -512,7 +512,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="w-full bg-transparent outline-none text-sm"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
             />
           </Field>
 
@@ -523,9 +523,9 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             style={{
               background:
                 loading || otpCode.length !== 6 || !newPassword
-                  ? "#1a1d2e"
-                  : "linear-gradient(135deg, #6c63ff, #5b54e8)",
-              color: loading || otpCode.length !== 6 || !newPassword ? "#6b74a0" : "#fff",
+                  ? "var(--neardy-secondary)"
+                  : "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
+              color: loading || otpCode.length !== 6 || !newPassword ? "var(--neardy-muted)" : "#fff",
               boxShadow:
                 loading || otpCode.length !== 6 || !newPassword
                   ? "none"
@@ -537,7 +537,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         </form>
 
         <div className="text-center mt-6">
-          <p className="text-xs" style={{ color: "#6b74a0" }}>
+          <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
             Không nhận được mã?{" "}
             {cooldown > 0 ? (
               <span className="font-semibold" style={{ color: "#a5b4fc" }}>
@@ -549,7 +549,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                 onClick={handleForgot}
                 disabled={loading}
                 className="font-semibold hover:underline"
-                style={{ color: "#9b94ff" }}
+                style={{ color: "var(--neardy-primary-soft)" }}
               >
                 Gửi lại mã OTP
               </button>
@@ -568,16 +568,16 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       <Link
         href="/"
         className="flex items-center gap-1.5 mb-8 text-sm hover:text-white transition-colors"
-        style={{ color: "#6b74a0" }}
+        style={{ color: "var(--neardy-muted)" }}
       >
         <BackIcon />
         Trang chủ
       </Link>
       <Logo size="md" />
-      <h2 className="mt-6 mb-1 text-2xl font-extrabold" style={{ color: "#e8eaf2" }}>
+      <h2 className="mt-6 mb-1 text-2xl font-extrabold" style={{ color: "var(--neardy-fg)" }}>
         {isLogin ? "Chào mừng trở lại" : "Tạo tài khoản mới"}
       </h2>
-      <p className="text-sm mb-8" style={{ color: "#6b74a0" }}>
+      <p className="text-sm mb-8" style={{ color: "var(--neardy-muted)" }}>
         {isLogin ? "Đăng nhập để khám phá người xung quanh" : "Chỉ mất 30 giây để bắt đầu"}
       </p>
 
@@ -608,7 +608,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full bg-transparent outline-none text-sm"
-              style={{ color: "#e8eaf2" }}
+              style={{ color: "var(--neardy-fg)" }}
             />
           </Field>
         )}
@@ -619,7 +619,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-transparent outline-none text-sm"
-            style={{ color: "#e8eaf2" }}
+            style={{ color: "var(--neardy-fg)" }}
           />
         </Field>
         <Field
@@ -629,7 +629,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             <button
               type="button"
               onClick={() => setShowPass(!showPass)}
-              style={{ color: "#6b74a0" }}
+              style={{ color: "var(--neardy-muted)" }}
             >
               {showPass ? <EyeOffIcon /> : <EyeIcon />}
             </button>
@@ -641,7 +641,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full bg-transparent outline-none text-sm"
-            style={{ color: "#e8eaf2" }}
+            style={{ color: "var(--neardy-fg)" }}
           />
         </Field>
 
@@ -655,7 +655,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                 setInfo("");
               }}
               className="text-xs font-semibold hover:underline"
-              style={{ color: "#9b94ff" }}
+              style={{ color: "var(--neardy-primary-soft)" }}
             >
               Quên mật khẩu?
             </button>
@@ -667,8 +667,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           disabled={loading}
           className="w-full py-3.5 rounded-2xl font-bold text-sm mt-2 transition-all"
           style={{
-            background: loading ? "#1a1d2e" : "linear-gradient(135deg, #6c63ff, #5b54e8)",
-            color: loading ? "#6b74a0" : "#fff",
+            background: loading ? "var(--neardy-secondary)" : "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
+            color: loading ? "var(--neardy-muted)" : "#fff",
             boxShadow: loading ? "none" : "0 8px 24px rgba(108,99,255,0.3)",
           }}
         >
@@ -677,11 +677,11 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       </form>
 
       <div className="flex items-center gap-3 my-6">
-        <div className="flex-1 h-px" style={{ backgroundColor: "#1e2240" }} />
-        <span className="text-xs" style={{ color: "#6b74a0" }}>
+        <div className="flex-1 h-px" style={{ backgroundColor: "var(--neardy-border)" }} />
+        <span className="text-xs" style={{ color: "var(--neardy-muted)" }}>
           hoặc
         </span>
-        <div className="flex-1 h-px" style={{ backgroundColor: "#1e2240" }} />
+        <div className="flex-1 h-px" style={{ backgroundColor: "var(--neardy-border)" }} />
       </div>
 
       <GoogleSignInButton
@@ -698,7 +698,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         onError={(msg) => setError(msg)}
       />
 
-      <p className="text-center text-xs mt-6" style={{ color: "#6b74a0" }}>
+      <p className="text-center text-xs mt-6" style={{ color: "var(--neardy-muted)" }}>
         {isLogin ? "Chưa có tài khoản?" : "Đã có tài khoản?"}{" "}
         <button
           type="button"
@@ -708,7 +708,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             setInfo("");
           }}
           className="font-semibold hover:underline"
-          style={{ color: "#9b94ff" }}
+          style={{ color: "var(--neardy-primary-soft)" }}
         >
           {isLogin ? "Đăng ký" : "Đăng nhập"}
         </button>
@@ -721,13 +721,13 @@ function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-5"
-      style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}
+      style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}
     >
       <div className="fixed inset-0 pointer-events-none">
         <div
           className="absolute w-72 h-72 rounded-full blur-3xl opacity-15"
           style={{
-            background: "radial-gradient(circle, #6c63ff, transparent)",
+            background: "radial-gradient(circle, var(--neardy-primary), transparent)",
             top: "5%",
             left: "5%",
           }}

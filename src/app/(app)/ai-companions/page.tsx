@@ -66,7 +66,7 @@ export default function AICompanionsPage() {
       ) : (
         <div className="space-y-4">
           {companions.map((comp) => {
-            const relInfo = LEVEL_NAMES[comp.level] || { label: comp.level, icon: "💬", color: "#6c63ff" };
+            const relInfo = LEVEL_NAMES[comp.level] || { label: comp.level, icon: "💬", color: "var(--neardy-primary)" };
             const progressPct = Math.min(100, Math.round((comp.affection_points / (comp.next_level_points || 1)) * 100));
 
             return (
@@ -108,12 +108,12 @@ export default function AICompanionsPage() {
                           {comp.affection_points} / {comp.next_level_points} pt
                         </span>
                       </div>
-                      <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: "#1e2240" }}>
+                      <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: "var(--neardy-border)" }}>
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{
                             width: `${progressPct}%`,
-                            background: `linear-gradient(90deg, #6c63ff, ${relInfo.color})`,
+                            background: `linear-gradient(90deg, var(--neardy-primary), ${relInfo.color})`,
                           }}
                         />
                       </div>
@@ -125,7 +125,7 @@ export default function AICompanionsPage() {
                   <Link
                     href={`/ai-companions/${comp.id}`}
                     className="px-4 py-2 rounded-xl text-xs font-bold text-white transition-all flex items-center gap-2 hover:opacity-95 active:scale-95 shadow-md"
-                    style={{ background: "linear-gradient(135deg, #6c63ff, #8b5cf6)" }}
+                    style={{ background: "linear-gradient(135deg, var(--neardy-primary), #8b5cf6)" }}
                   >
                     <span>Trò chuyện ngay</span>
                     <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

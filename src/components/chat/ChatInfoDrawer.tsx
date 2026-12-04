@@ -194,11 +194,11 @@ export default function ChatInfoDrawer({
 
       {/* Slide-in Drawer from Right */}
       <div
-        className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] max-w-full bg-[#0d0f1a] border-l border-[#1e2240] shadow-2xl flex flex-col text-[#e8eaf2] transform transition-transform duration-300 ease-out animate-slide-left overflow-hidden"
+        className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] max-w-full bg-[var(--neardy-bg-elevated)] border-l border-[var(--neardy-border)] shadow-2xl flex flex-col text-[var(--neardy-fg)] transform transition-transform duration-300 ease-out animate-slide-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1e2240] bg-[#111320]/80 backdrop-blur-md sticky top-0 z-10">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--neardy-border)] bg-[var(--neardy-card)]/80 backdrop-blur-md sticky top-0 z-10">
           <div className="flex items-center gap-2.5">
             <span className="text-lg">ℹ️</span>
             <h2 className="text-base font-bold text-white tracking-wide">Thông tin hội thoại</h2>
@@ -218,7 +218,7 @@ export default function ChatInfoDrawer({
         {/* Drawer Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
           {/* PHẦN 1: THÔNG TIN USER */}
-          <div className="flex flex-col items-center text-center p-4 rounded-3xl bg-[#141729] border border-[#1e2240] shadow-sm relative overflow-hidden">
+          <div className="flex flex-col items-center text-center p-4 rounded-3xl bg-[#141729] border border-[var(--neardy-border)] shadow-sm relative overflow-hidden">
             {/* Background Glow */}
             <div className="absolute -top-10 -right-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -231,7 +231,7 @@ export default function ChatInfoDrawer({
                 size="xl"
                 online={isOnlineStatus}
                 photoUrl={peer.photoUrl}
-                className="w-20 h-20 text-2xl ring-4 ring-[#1e2240] shadow-lg"
+                className="w-20 h-20 text-2xl ring-4 ring-[var(--neardy-border)] shadow-lg"
               />
             </div>
 
@@ -280,7 +280,7 @@ export default function ChatInfoDrawer({
                   onClose();
                   router.push(`/wall/${peer.id}`);
                 }}
-                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[#1a1d2e] hover:bg-[#23273e] text-indigo-300 transition-colors cursor-pointer text-xs font-semibold"
+                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[var(--neardy-secondary)] hover:bg-[#23273e] text-indigo-300 transition-colors cursor-pointer text-xs font-semibold"
                 title="Xem trang cá nhân"
               >
                 <span className="text-base">👤</span>
@@ -293,7 +293,7 @@ export default function ChatInfoDrawer({
                   onClose();
                   onStartCall("audio");
                 }}
-                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[#1a1d2e] hover:bg-[#23273e] text-emerald-400 transition-colors cursor-pointer text-xs font-semibold"
+                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[var(--neardy-secondary)] hover:bg-[#23273e] text-emerald-400 transition-colors cursor-pointer text-xs font-semibold"
                 title="Gọi thoại"
               >
                 <span className="text-base">📞</span>
@@ -306,7 +306,7 @@ export default function ChatInfoDrawer({
                   onClose();
                   onStartCall("video");
                 }}
-                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[#1a1d2e] hover:bg-[#23273e] text-cyan-400 transition-colors cursor-pointer text-xs font-semibold"
+                className="flex flex-col items-center justify-center gap-1.5 py-2 px-1 rounded-2xl bg-[var(--neardy-secondary)] hover:bg-[#23273e] text-cyan-400 transition-colors cursor-pointer text-xs font-semibold"
                 title="Gọi video"
               >
                 <span className="text-base">📹</span>
@@ -323,13 +323,13 @@ export default function ChatInfoDrawer({
                 <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
                   Ảnh & Video chung
                 </h4>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1a1d2e] text-indigo-300 border border-[#1e2240]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--neardy-secondary)] text-indigo-300 border border-[var(--neardy-border)]">
                   {sharedMedia.length}
                 </span>
               </div>
 
               {sharedMedia.length > 0 && (
-                <div className="flex items-center gap-1 bg-[#141729] p-0.5 rounded-xl border border-[#1e2240] text-[10px] font-medium">
+                <div className="flex items-center gap-1 bg-[#141729] p-0.5 rounded-xl border border-[var(--neardy-border)] text-[10px] font-medium">
                   <button
                     type="button"
                     onClick={() => setActiveMediaTab("all")}
@@ -362,12 +362,12 @@ export default function ChatInfoDrawer({
             </div>
 
             {filteredMedia.length === 0 ? (
-              <div className="p-5 rounded-2xl bg-[#141729] border border-[#1e2240] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
+              <div className="p-5 rounded-2xl bg-[#141729] border border-[var(--neardy-border)] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
                 <span className="text-2xl opacity-40">🌅</span>
                 <p>Chưa có ảnh hoặc video nào được gửi</p>
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-2 rounded-2xl p-2.5 bg-[#141729] border border-[#1e2240] max-h-56 overflow-y-auto">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl p-2.5 bg-[#141729] border border-[var(--neardy-border)] max-h-56 overflow-y-auto">
                 {filteredMedia.map((item) => (
                   <div
                     key={item.id}
@@ -383,7 +383,7 @@ export default function ChatInfoDrawer({
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#1a1d2e] relative">
+                      <div className="w-full h-full flex items-center justify-center bg-[var(--neardy-secondary)] relative">
                         <video src={item.url} className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
                           <div className="w-7 h-7 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-white text-xs">
@@ -408,18 +408,18 @@ export default function ChatInfoDrawer({
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 File & Tài liệu chung
               </h4>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1a1d2e] text-indigo-300 border border-[#1e2240]">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--neardy-secondary)] text-indigo-300 border border-[var(--neardy-border)]">
                 {sharedFiles.length}
               </span>
             </div>
 
             {sharedFiles.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-[#141729] border border-[#1e2240] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-[#141729] border border-[var(--neardy-border)] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
                 <span className="text-2xl opacity-40">📄</span>
                 <p>Chưa có tệp tin hoặc tài liệu nào</p>
               </div>
             ) : (
-              <div className="space-y-2 rounded-2xl p-2 bg-[#141729] border border-[#1e2240] max-h-48 overflow-y-auto">
+              <div className="space-y-2 rounded-2xl p-2 bg-[#141729] border border-[var(--neardy-border)] max-h-48 overflow-y-auto">
                 {sharedFiles.map((file) => (
                   <a
                     key={file.id}
@@ -427,7 +427,7 @@ export default function ChatInfoDrawer({
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[#1a1d2e] hover:bg-[#23273e] transition-colors group"
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--neardy-secondary)] hover:bg-[#23273e] transition-colors group"
                   >
                     <div className="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-[10px] flex-shrink-0">
                       {file.extension}
@@ -456,25 +456,25 @@ export default function ChatInfoDrawer({
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">
                 Link liên kết chung
               </h4>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1a1d2e] text-indigo-300 border border-[#1e2240]">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--neardy-secondary)] text-indigo-300 border border-[var(--neardy-border)]">
                 {sharedLinks.length}
               </span>
             </div>
 
             {sharedLinks.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-[#141729] border border-[#1e2240] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
+              <div className="p-4 rounded-2xl bg-[#141729] border border-[var(--neardy-border)] text-center text-xs text-gray-400 flex flex-col items-center justify-center gap-1.5">
                 <span className="text-2xl opacity-40">🌐</span>
                 <p>Chưa có liên kết nào được chia sẻ</p>
               </div>
             ) : (
-              <div className="space-y-2 rounded-2xl p-2 bg-[#141729] border border-[#1e2240] max-h-48 overflow-y-auto">
+              <div className="space-y-2 rounded-2xl p-2 bg-[#141729] border border-[var(--neardy-border)] max-h-48 overflow-y-auto">
                 {sharedLinks.map((link) => (
                   <a
                     key={link.id}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[#1a1d2e] hover:bg-[#23273e] transition-colors group"
+                    className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--neardy-secondary)] hover:bg-[#23273e] transition-colors group"
                   >
                     <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm flex-shrink-0">
                       🌐
@@ -499,7 +499,7 @@ export default function ChatInfoDrawer({
           </div>
 
           {/* PHẦN 5: HÀNH ĐỘNG / HỦY BẠN & HỦY TƯƠNG HỢP */}
-          <div className="pt-2 space-y-2.5 border-t border-[#1e2240]">
+          <div className="pt-2 space-y-2.5 border-t border-[var(--neardy-border)]">
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
               Tùy chọn & Quản lý
             </h4>

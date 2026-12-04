@@ -365,7 +365,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Hidden file inputs for avatar and cover */}
       <input
         ref={avatarInputRef}
@@ -395,7 +395,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
         <button
           onClick={() => router.back()}
           className="absolute top-4 left-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold backdrop-blur"
-          style={{ backgroundColor: "rgba(0,0,0,0.45)", color: "#e8eaf2" }}
+          style={{ backgroundColor: "rgba(0,0,0,0.45)", color: "var(--neardy-fg)" }}
         >
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
@@ -407,7 +407,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
           onClick={() => setShowCoverPicker(!showCoverPicker)}
           disabled={uploadingCover}
           className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold backdrop-blur shadow-lg transition-transform hover:scale-105 active:scale-95"
-          style={{ backgroundColor: "rgba(0,0,0,0.6)", color: "#e8eaf2", border: "1px solid rgba(255,255,255,0.15)" }}
+          style={{ backgroundColor: "rgba(0,0,0,0.6)", color: "var(--neardy-fg)", border: "1px solid rgba(255,255,255,0.15)" }}
         >
           {uploadingCover ? (
             <>
@@ -428,7 +428,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
         {showCoverPicker && (
           <div
             className="absolute top-14 right-4 z-20 p-3.5 rounded-2xl slide-up shadow-2xl space-y-3"
-            style={{ backgroundColor: "#161929", border: "1px solid #1e2240", minWidth: 230 }}
+            style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)", minWidth: 230 }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -438,15 +438,15 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 coverInputRef.current?.click();
               }}
               disabled={uploadingCover}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-[#1a1d2e] text-left transition-colors"
-              style={{ color: "#e8eaf2", backgroundColor: "#111320", border: "1px solid #1e2240" }}
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold hover:bg-[var(--neardy-secondary)] text-left transition-colors"
+              style={{ color: "var(--neardy-fg)", backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
             >
               <span className="text-sm">📷</span>
               <span>Tải ảnh từ máy lên</span>
             </button>
 
             <div>
-              <p className="text-[11px] font-semibold mb-2 px-1" style={{ color: "#6b74a0" }}>
+              <p className="text-[11px] font-semibold mb-2 px-1" style={{ color: "var(--neardy-muted)" }}>
                 Mẫu màu gradient có sẵn:
               </p>
               <div className="grid grid-cols-5 gap-1.5">
@@ -458,7 +458,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                     className="w-8 h-8 rounded-xl transition-transform hover:scale-105"
                     style={{
                       background: opt,
-                      border: user.coverUrl === opt ? "2px solid #6c63ff" : "1px solid #2e3454",
+                      border: user.coverUrl === opt ? "2px solid var(--neardy-primary)" : "1px solid #2e3454",
                     }}
                     title={`Mẫu ${i + 1}`}
                   />
@@ -475,7 +475,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
           <div className="relative group">
             <div
               className="w-24 h-24 rounded-2xl overflow-hidden cursor-pointer relative"
-              style={{ border: "4px solid #0a0c14", backgroundColor: "#111320" }}
+              style={{ border: "4px solid var(--neardy-bg)", backgroundColor: "var(--neardy-card)" }}
               onClick={() => {
                 if (user.primaryPhoto) {
                   setViewerMedia({
@@ -524,8 +524,8 @@ export default function MyWall({ user }: { user: AuthUser }) {
               disabled={uploadingAvatar}
               className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95 z-10"
               style={{
-                backgroundColor: "#6c63ff",
-                border: "3px solid #0a0c14",
+                backgroundColor: "var(--neardy-primary)",
+                border: "3px solid var(--neardy-bg)",
                 color: "#fff",
               }}
               title="Đổi ảnh đại diện"
@@ -545,7 +545,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
             onClick={() => openPostModal("diary")}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all"
             style={{
-              background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+              background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
               color: "#fff",
               boxShadow: "0 4px 16px rgba(108,99,255,0.3)",
             }}
@@ -559,7 +559,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
         </div>
 
         <div className="mb-4">
-          <h2 className="text-xl font-extrabold mb-1" style={{ color: "#e8eaf2" }}>
+          <h2 className="text-xl font-extrabold mb-1" style={{ color: "var(--neardy-fg)" }}>
             {user.name}
           </h2>
           {editingBio ? (
@@ -570,19 +570,19 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 onChange={(e) => setBio(e.target.value)}
                 rows={2}
                 className="flex-1 text-sm rounded-xl px-3 py-2 resize-none outline-none"
-                style={{ backgroundColor: "#111320", border: "1px solid #6c63ff", color: "#e8eaf2" }}
+                style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-primary)", color: "var(--neardy-fg)" }}
               />
               <button
                 onClick={() => void saveBio()}
                 className="px-3 py-2 rounded-xl text-xs font-bold"
-                style={{ backgroundColor: "#6c63ff", color: "#fff" }}
+                style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
               >
                 Lưu
               </button>
             </div>
           ) : (
             <button onClick={() => setEditingBio(true)} className="text-left group flex items-start gap-1.5">
-              <p className="text-sm" style={{ color: "#a0a8c8" }}>
+              <p className="text-sm" style={{ color: "var(--neardy-fg-secondary)" }}>
                 {bio}
               </p>
               <svg
@@ -591,7 +591,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 className="flex-shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke="#6b74a0"
+                stroke="var(--neardy-muted)"
                 strokeWidth={2}
               >
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -599,24 +599,24 @@ export default function MyWall({ user }: { user: AuthUser }) {
               </svg>
             </button>
           )}
-          <p className="text-xs mt-1" style={{ color: "#3a4060" }}>
+          <p className="text-xs mt-1" style={{ color: "var(--neardy-muted-2)" }}>
             {user.email}
           </p>
         </div>
 
-        <div className="flex gap-1 mb-4" style={{ borderBottom: "1px solid #1e2240" }}>
+        <div className="flex gap-1 mb-4" style={{ borderBottom: "1px solid var(--neardy-border)" }}>
           {(["diary", "photos", "videos"] as const).map((s) => (
             <button
               key={s}
               onClick={() => setActiveSection(s)}
               className="px-4 py-2.5 text-xs font-semibold transition-all relative"
-              style={{ color: activeSection === s ? "#6c63ff" : "#6b74a0" }}
+              style={{ color: activeSection === s ? "var(--neardy-primary)" : "var(--neardy-muted)" }}
             >
               {s === "diary" ? "📓 Nhật ký" : s === "photos" ? "🖼 Ảnh" : "🎬 Video"}
               {activeSection === s && (
                 <span
                   className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
-                  style={{ backgroundColor: "#6c63ff" }}
+                  style={{ backgroundColor: "var(--neardy-primary)" }}
                 />
               )}
             </button>
@@ -628,7 +628,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
             <div className="relative pl-6">
               <div
                 className="absolute left-[7px] top-2 bottom-2 w-px"
-                style={{ backgroundColor: "#1e2240" }}
+                style={{ backgroundColor: "var(--neardy-border)" }}
               />
 
               {/* Composer = timeline start */}
@@ -636,7 +636,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 <span
                   className="absolute -left-6 top-3.5 w-3.5 h-3.5 rounded-full z-10"
                   style={{
-                    backgroundColor: "#6c63ff",
+                    backgroundColor: "var(--neardy-primary)",
                     boxShadow: "0 0 0 3px rgba(108,99,255,0.2)",
                   }}
                 />
@@ -645,9 +645,9 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   onClick={() => openPostModal("diary")}
                   className="w-full text-left px-4 py-3.5 rounded-2xl text-sm transition-all"
                   style={{
-                    backgroundColor: "#111320",
-                    border: "1px solid #1e2240",
-                    color: "#6b74a0",
+                    backgroundColor: "var(--neardy-card)",
+                    border: "1px solid var(--neardy-border)",
+                    color: "var(--neardy-muted)",
                   }}
                 >
                   Bạn đang nghĩ gì?
@@ -659,11 +659,11 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   <span
                     className="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full z-10"
                     style={{
-                      backgroundColor: "#0a0c14",
+                      backgroundColor: "var(--neardy-bg)",
                       border: "2px solid #2e3454",
                     }}
                   />
-                  <p className="text-xs py-2" style={{ color: "#3a4060" }}>
+                  <p className="text-xs py-2" style={{ color: "var(--neardy-muted-2)" }}>
                     Chưa có bài đăng — hãy chia sẻ khoảnh khắc đầu tiên
                   </p>
                 </div>
@@ -677,14 +677,14 @@ export default function MyWall({ user }: { user: AuthUser }) {
                         <span
                           className="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full z-10"
                           style={{
-                            backgroundColor: "#0a0c14",
-                            border: "2px solid #6c63ff",
+                            backgroundColor: "var(--neardy-bg)",
+                            border: "2px solid var(--neardy-primary)",
                             boxShadow: "0 0 0 3px rgba(108,99,255,0.15)",
                           }}
                         />
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
-                            <p className="text-[11px] font-semibold" style={{ color: "#6b74a0" }}>
+                            <p className="text-[11px] font-semibold" style={{ color: "var(--neardy-muted)" }}>
                               {post.time}
                             </p>
                             <span
@@ -697,7 +697,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                                       ? "rgba(108,99,255,0.18)"
                                       : post.audienceType === "custom_exclude"
                                         ? "rgba(245,158,11,0.15)"
-                                        : "#161929",
+                                        : "var(--neardy-card-2)",
                                 color:
                                   post.audienceType === "private"
                                     ? "#f87171"
@@ -706,7 +706,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                                       : post.audienceType === "custom_exclude"
                                         ? "#fbbf24"
                                         : "#8a94b8",
-                                border: "1px solid #1e2240",
+                                border: "1px solid var(--neardy-border)",
                               }}
                             >
                               {post.audienceType === "private"
@@ -725,7 +725,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                                 e.stopPropagation();
                                 setActiveMenuId((cur) => (cur === post.id ? null : post.id));
                               }}
-                              className="p-1 rounded-lg hover:bg-[#1a1d2e] text-xs font-bold transition-all text-slate-400"
+                              className="p-1 rounded-lg hover:bg-[var(--neardy-secondary)] text-xs font-bold transition-all text-slate-400"
                               title="Tùy chọn bài đăng"
                             >
                               •••
@@ -762,7 +762,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                         </div>
                         <div
                           className="rounded-2xl overflow-hidden"
-                          style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                          style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                         >
                           {post.text ? (
                             <p
@@ -782,7 +782,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                                 <div
                                   key={m.id || `${m.url}-${mIdx}`}
                                   className="overflow-hidden rounded-xl"
-                                  style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                                  style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
                                   onClick={(e) => {
                                     if (m.type !== "video") {
                                       e.stopPropagation();
@@ -847,12 +847,12 @@ export default function MyWall({ user }: { user: AuthUser }) {
                           ) : null}
                           <div
                             className="flex items-center gap-4 px-4 py-2.5"
-                            style={{ borderTop: "1px solid #1e2240" }}
+                            style={{ borderTop: "1px solid var(--neardy-border)" }}
                           >
                             <button
                               onClick={() => void toggleLike(post.id)}
                               className="flex items-center gap-1.5 text-xs font-semibold"
-                              style={{ color: liked ? "#f472b6" : "#6b74a0" }}
+                              style={{ color: liked ? "#f472b6" : "var(--neardy-muted)" }}
                             >
                               <svg
                                 width="14"
@@ -873,7 +873,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                                 setCommentPostId(post.id);
                               }}
                               className="flex items-center gap-1.5 text-xs font-semibold"
-                              style={{ color: "#6b74a0" }}
+                              style={{ color: "var(--neardy-muted)" }}
                             >
                               💬 {post.commentCount || 0}
                             </button>
@@ -891,7 +891,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
         {activeSection === "photos" && (
           <div className="pb-8">
             {diaryImages.length === 0 ? (
-              <p className="text-xs py-6 text-center" style={{ color: "#3a4060" }}>
+              <p className="text-xs py-6 text-center" style={{ color: "var(--neardy-muted-2)" }}>
                 Chưa có ảnh nào trong nhật ký
               </p>
             ) : (
@@ -904,8 +904,8 @@ export default function MyWall({ user }: { user: AuthUser }) {
                         router.push(`/feed/${img.postId}`);
                       }
                     }}
-                    className="aspect-square rounded-xl overflow-hidden border border-[#1e2240] cursor-pointer hover:opacity-85 hover:border-[#6c63ff]/60 transition-all active:scale-[0.97] relative group"
-                    style={{ backgroundColor: "#111320" }}
+                    className="aspect-square rounded-xl overflow-hidden border border-[var(--neardy-border)] cursor-pointer hover:opacity-85 hover:border-[var(--neardy-primary)]/60 transition-all active:scale-[0.97] relative group"
+                    style={{ backgroundColor: "var(--neardy-card)" }}
                     title={img.time}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -923,7 +923,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
               type="button"
               onClick={() => openPostModal("image")}
               className="w-full py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2"
-              style={{ backgroundColor: "#111320", border: "1px dashed #2e3454", color: "#6b74a0" }}
+              style={{ backgroundColor: "var(--neardy-card)", border: "1px dashed #2e3454", color: "var(--neardy-muted)" }}
             >
               <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -937,7 +937,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
         {activeSection === "videos" && (
           <div className="pb-8 space-y-3">
             {diaryVideos.length === 0 ? (
-              <p className="text-xs py-6 text-center" style={{ color: "#3a4060" }}>
+              <p className="text-xs py-6 text-center" style={{ color: "var(--neardy-muted-2)" }}>
                 Chưa có video nào trong nhật ký
               </p>
             ) : (
@@ -949,8 +949,8 @@ export default function MyWall({ user }: { user: AuthUser }) {
                       router.push(`/feed/${v.postId}`);
                     }
                   }}
-                  className="overflow-hidden rounded-2xl cursor-pointer hover:border-[#6c63ff]/60 hover:shadow-lg transition-all active:scale-[0.99] group"
-                  style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                  className="overflow-hidden rounded-2xl cursor-pointer hover:border-[var(--neardy-primary)]/60 hover:shadow-lg transition-all active:scale-[0.99] group"
+                  style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                 >
                   <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
                     <video
@@ -961,7 +961,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                       className="w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-200"
                     />
                     <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                      <div className="w-11 h-11 rounded-full bg-black/60 group-hover:bg-[#6c63ff] flex items-center justify-center text-white backdrop-blur-sm transition-colors shadow-lg">
+                      <div className="w-11 h-11 rounded-full bg-black/60 group-hover:bg-[var(--neardy-primary)] flex items-center justify-center text-white backdrop-blur-sm transition-colors shadow-lg">
                         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" className="ml-0.5">
                           <polygon points="5 3 19 12 5 21 5 3" />
                         </svg>
@@ -970,16 +970,16 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   </div>
                   <div className="px-3.5 py-3 flex items-center justify-between">
                     <div className="min-w-0 flex-1 pr-3">
-                      <p className="text-sm font-semibold truncate" style={{ color: "#e8eaf2" }}>
+                      <p className="text-sm font-semibold truncate" style={{ color: "var(--neardy-fg)" }}>
                         {v.text?.trim() || "Video nhật ký"}
                       </p>
-                      <p className="text-xs" style={{ color: "#6b74a0" }}>
+                      <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                         {v.time}
                       </p>
                     </div>
                     <span
-                      className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 group-hover:bg-[#6c63ff] group-hover:text-white transition-colors flex-shrink-0"
-                      style={{ color: "#9b94ff", backgroundColor: "#1e2240" }}
+                      className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 group-hover:bg-[var(--neardy-primary)] group-hover:text-white transition-colors flex-shrink-0"
+                      style={{ color: "var(--neardy-primary-soft)", backgroundColor: "var(--neardy-border)" }}
                     >
                       Xem chi tiết →
                     </span>
@@ -991,7 +991,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
               type="button"
               onClick={() => openPostModal("video")}
               className="w-full py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2"
-              style={{ backgroundColor: "#111320", border: "1px dashed #2e3454", color: "#6b74a0" }}
+              style={{ backgroundColor: "var(--neardy-card)", border: "1px dashed #2e3454", color: "var(--neardy-muted)" }}
             >
               <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1011,14 +1011,14 @@ export default function MyWall({ user }: { user: AuthUser }) {
         >
           <div
             className="w-full max-w-md rounded-t-3xl p-5 slide-up"
-            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+              <h3 className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
                 {postTitle}
               </h3>
-              <button type="button" onClick={closePostModal} disabled={posting} style={{ color: "#6b74a0" }}>
+              <button type="button" onClick={closePostModal} disabled={posting} style={{ color: "var(--neardy-muted)" }}>
                 <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
@@ -1037,7 +1037,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 rows={4}
                 disabled={posting}
                 className="flex-1 bg-transparent outline-none text-sm resize-none"
-                style={{ color: "#e8eaf2" }}
+                style={{ color: "var(--neardy-fg)" }}
               />
             </div>
 
@@ -1047,7 +1047,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   <div
                     key={item.id}
                     className="relative overflow-hidden rounded-xl aspect-square"
-                    style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                    style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
                   >
                     {item.kind === "video" ? (
                       <video src={item.previewUrl} className="h-full w-full object-cover" muted playsInline />
@@ -1057,7 +1057,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                     )}
                     <span
                       className="absolute left-1.5 bottom-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md"
-                      style={{ backgroundColor: "rgba(0,0,0,0.55)", color: "#e8eaf2" }}
+                      style={{ backgroundColor: "rgba(0,0,0,0.55)", color: "var(--neardy-fg)" }}
                     >
                       {item.kind === "video" ? "Video" : "Ảnh"}
                     </span>
@@ -1112,14 +1112,14 @@ export default function MyWall({ user }: { user: AuthUser }) {
               />
             ) : null}
 
-            <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid #1e2240" }}>
+            <div className="flex items-center gap-2 pt-3" style={{ borderTop: "1px solid var(--neardy-border)" }}>
               {allowImages ? (
                 <button
                   type="button"
                   onClick={() => imageInputRef.current?.click()}
                   disabled={posting || pending.length >= MAX_MEDIA}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs"
-                  style={{ color: "#6b74a0", backgroundColor: "#1a1d2e" }}
+                  style={{ color: "var(--neardy-muted)", backgroundColor: "var(--neardy-secondary)" }}
                 >
                   <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -1135,7 +1135,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   onClick={() => videoInputRef.current?.click()}
                   disabled={posting || pending.length >= MAX_MEDIA}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs"
-                  style={{ color: "#6b74a0", backgroundColor: "#1a1d2e" }}
+                  style={{ color: "var(--neardy-muted)", backgroundColor: "var(--neardy-secondary)" }}
                 >
                   <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <polygon points="23 7 16 12 23 17 23 7" />
@@ -1144,7 +1144,7 @@ export default function MyWall({ user }: { user: AuthUser }) {
                   Video
                 </button>
               ) : null}
-              <span className="text-[11px] flex-1" style={{ color: "#3a4060" }}>
+              <span className="text-[11px] flex-1" style={{ color: "var(--neardy-muted-2)" }}>
                 {pending.length > 0
                   ? `${pending.length}/${MAX_MEDIA}`
                   : postMode === "image"
@@ -1161,11 +1161,11 @@ export default function MyWall({ user }: { user: AuthUser }) {
                 style={
                   canSubmitPost
                     ? {
-                        background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                        background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                         color: "#fff",
                         boxShadow: "0 4px 16px rgba(108,99,255,0.3)",
                       }
-                    : { backgroundColor: "#1a1d2e", color: "#3a4060" }
+                    : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted-2)" }
                 }
               >
                 {posting ? "Đang đăng…" : "Đăng"}

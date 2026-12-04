@@ -35,7 +35,7 @@ function Toggle({
       onClick={() => onChange(!on)}
       className="relative w-11 h-6 rounded-full flex-shrink-0 transition-colors"
       style={{
-        backgroundColor: on ? "#6c63ff" : "#2e3454",
+        backgroundColor: on ? "var(--neardy-primary)" : "#2e3454",
         opacity: disabled ? 0.45 : 1,
       }}
     >
@@ -66,21 +66,21 @@ function OptionRow({
       type="button"
       onClick={onClick}
       className="w-full flex items-center gap-3 px-4 py-3.5 text-left"
-      style={{ backgroundColor: "#111320" }}
+      style={{ backgroundColor: "var(--neardy-card)" }}
     >
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+        <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
           {label}
         </p>
-        <p className="text-xs" style={{ color: "#6b74a0" }}>
+        <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
           {sub}
         </p>
       </div>
       <span
         className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
         style={{
-          border: selected ? "2px solid #6c63ff" : "2px solid #2e3454",
-          backgroundColor: selected ? "#6c63ff" : "transparent",
+          border: selected ? "2px solid var(--neardy-primary)" : "2px solid #2e3454",
+          backgroundColor: selected ? "var(--neardy-primary)" : "transparent",
         }}
       >
         {selected ? (
@@ -164,21 +164,21 @@ export default function PrivacySettingsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       <div
         className="flex items-center gap-3 px-4 py-4 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)" }}
       >
-        <button type="button" onClick={() => router.push("/profile")} style={{ color: "#6b74a0" }}>
+        <button type="button" onClick={() => router.push("/profile")} style={{ color: "var(--neardy-muted)" }}>
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
         </button>
-        <span className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+        <span className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
           Quyền riêng tư
         </span>
         {saving ? (
-          <span className="ml-auto text-xs" style={{ color: "#6b74a0" }}>
+          <span className="ml-auto text-xs" style={{ color: "var(--neardy-muted)" }}>
             Đang lưu…
           </span>
         ) : null}
@@ -200,10 +200,10 @@ export default function PrivacySettingsPage() {
           <>
             {/* HIỆN TRÊN NEARBY */}
             <div>
-              <p className="text-xs font-bold px-1 mb-2 tracking-wider" style={{ color: "#6b74a0" }}>
+              <p className="text-xs font-bold px-1 mb-2 tracking-wider" style={{ color: "var(--neardy-muted)" }}>
                 HIỆN TRÊN NEARBY
               </p>
-              <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+              <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
                 {(
                   [
                     { id: "everyone" as const, label: "Mọi người", sub: "Ai cũng có thể thấy bạn gần đây" },
@@ -211,7 +211,7 @@ export default function PrivacySettingsPage() {
                     { id: "hidden" as const, label: "Ẩn hoàn toàn", sub: "Không hiện trên Nearby" },
                   ] as const
                 ).map((opt, i, arr) => (
-                  <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none" }}>
+                  <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none" }}>
                     <OptionRow
                       label={opt.label}
                       sub={opt.sub}
@@ -232,18 +232,18 @@ export default function PrivacySettingsPage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid #1e2240" }}>
+              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid var(--neardy-border)" }}>
                 {/* Hiện trạng thái đã xem */}
                 <div className="rounded-xl overflow-hidden" style={{ border: "1px solid #232747" }}>
                   <div
                     className="flex items-center gap-3 px-4 py-3.5"
-                    style={{ backgroundColor: "#111320" }}
+                    style={{ backgroundColor: "var(--neardy-card)" }}
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+                      <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
                         Hiện trạng thái &quot;Đã xem&quot;
                       </p>
-                      <p className="text-xs" style={{ color: "#6b74a0" }}>
+                      <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                         Cho người khác biết khi bạn đã xem tin nhắn của họ
                       </p>
                     </div>
@@ -266,7 +266,7 @@ export default function PrivacySettingsPage() {
                       { id: "friends" as const, label: "Bạn bè", sub: "Chỉ người đã kết nối mới nhắn được" },
                     ] as const
                   ).map((opt, i, arr) => (
-                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none" }}>
+                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none" }}>
                       <OptionRow
                         label={opt.label}
                         sub={opt.sub}
@@ -288,7 +288,7 @@ export default function PrivacySettingsPage() {
                       { id: "friends" as const, label: "Bạn bè", sub: "Chỉ người đã kết nối mới gọi được" },
                     ] as const
                   ).map((opt, i, arr) => (
-                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none" }}>
+                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none" }}>
                       <OptionRow
                         label={opt.label}
                         sub={opt.sub}
@@ -311,10 +311,10 @@ export default function PrivacySettingsPage() {
               </div>
 
               {/* Nhóm 1: Cho phép xem và bình luận */}
-              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid #1e2240" }}>
+              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid var(--neardy-border)" }}>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-indigo-400" />
-                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "#9b94ff" }}>
+                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--neardy-primary-soft)" }}>
                     1. Cho phép xem và bình luận
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export default function PrivacySettingsPage() {
                       { id: "private" as const, label: "Chỉ mình tôi", sub: "Ẩn tường với người khác" },
                     ] as const
                   ).map((opt, i, arr) => (
-                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none" }}>
+                    <div key={opt.id} style={{ borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none" }}>
                       <OptionRow
                         label={opt.label}
                         sub={opt.sub}
@@ -343,7 +343,7 @@ export default function PrivacySettingsPage() {
               </div>
 
               {/* Nhóm 2: Chặn và ẩn */}
-              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid #1e2240" }}>
+              <div className="rounded-2xl p-3.5 space-y-3" style={{ backgroundColor: "#0e101c", border: "1px solid var(--neardy-border)" }}>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-rose-400" />
                   <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "#f87171" }}>
@@ -358,7 +358,7 @@ export default function PrivacySettingsPage() {
                   </p>
                   <div className="rounded-xl overflow-hidden" style={{ border: "1px solid #232747" }}>
                     {blocks.length === 0 ? (
-                      <p className="px-4 py-3 text-xs" style={{ backgroundColor: "#111320", color: "#6b74a0" }}>
+                      <p className="px-4 py-3 text-xs" style={{ backgroundColor: "var(--neardy-card)", color: "var(--neardy-muted)" }}>
                         Chưa chặn ai
                       </p>
                     ) : (
@@ -367,8 +367,8 @@ export default function PrivacySettingsPage() {
                           key={b.user_id}
                           className="flex items-center gap-3 px-4 py-2.5"
                           style={{
-                            backgroundColor: "#111320",
-                            borderBottom: i < blocks.length - 1 ? "1px solid #1e2240" : "none",
+                            backgroundColor: "var(--neardy-card)",
+                            borderBottom: i < blocks.length - 1 ? "1px solid var(--neardy-border)" : "none",
                           }}
                         >
                           {b.primary_photo ? (
@@ -383,14 +383,14 @@ export default function PrivacySettingsPage() {
                               {initialsFromName(b.display_name)}
                             </div>
                           )}
-                          <p className="flex-1 text-xs font-semibold truncate" style={{ color: "#e8eaf2" }}>
+                          <p className="flex-1 text-xs font-semibold truncate" style={{ color: "var(--neardy-fg)" }}>
                             {b.display_name}
                           </p>
                           <button
                             type="button"
                             onClick={() => void unblock(b.user_id)}
                             className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors hover:bg-[#252a45]"
-                            style={{ backgroundColor: "#1a1d2e", color: "#f87171" }}
+                            style={{ backgroundColor: "var(--neardy-secondary)", color: "#f87171" }}
                           >
                             Bỏ chặn
                           </button>
@@ -407,7 +407,7 @@ export default function PrivacySettingsPage() {
                   </p>
                   <div className="rounded-xl overflow-hidden" style={{ border: "1px solid #232747" }}>
                     {activityHides.length === 0 ? (
-                      <p className="px-4 py-3 text-xs" style={{ backgroundColor: "#111320", color: "#6b74a0" }}>
+                      <p className="px-4 py-3 text-xs" style={{ backgroundColor: "var(--neardy-card)", color: "var(--neardy-muted)" }}>
                         Chưa ẩn hoạt động của ai
                       </p>
                     ) : (
@@ -416,8 +416,8 @@ export default function PrivacySettingsPage() {
                           key={ah.user_id}
                           className="flex items-center gap-3 px-4 py-2.5"
                           style={{
-                            backgroundColor: "#111320",
-                            borderBottom: i < activityHides.length - 1 ? "1px solid #1e2240" : "none",
+                            backgroundColor: "var(--neardy-card)",
+                            borderBottom: i < activityHides.length - 1 ? "1px solid var(--neardy-border)" : "none",
                           }}
                         >
                           {ah.primary_photo ? (
@@ -432,14 +432,14 @@ export default function PrivacySettingsPage() {
                               {initialsFromName(ah.display_name)}
                             </div>
                           )}
-                          <p className="flex-1 text-xs font-semibold truncate" style={{ color: "#e8eaf2" }}>
+                          <p className="flex-1 text-xs font-semibold truncate" style={{ color: "var(--neardy-fg)" }}>
                             {ah.display_name}
                           </p>
                           <button
                             type="button"
                             onClick={() => void unhideActivity(ah.user_id)}
                             className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors hover:bg-[#252a45]"
-                            style={{ backgroundColor: "#1a1d2e", color: "#9b94ff" }}
+                            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-primary-soft)" }}
                           >
                             Bỏ ẩn
                           </button>
@@ -453,10 +453,10 @@ export default function PrivacySettingsPage() {
 
             {/* HIỂN THỊ THÔNG TIN */}
             <div>
-              <p className="text-xs font-bold px-1 mb-2 tracking-wider" style={{ color: "#6b74a0" }}>
+              <p className="text-xs font-bold px-1 mb-2 tracking-wider" style={{ color: "var(--neardy-muted)" }}>
                 HIỂN THỊ THÔNG TIN
               </p>
-              <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+              <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
                 {(
                   [
                     { key: "show_age" as const, label: "Hiện tuổi", sub: "Cho người khác thấy tuổi của bạn" },
@@ -476,15 +476,15 @@ export default function PrivacySettingsPage() {
                     key={item.key}
                     className="flex items-center gap-3 px-4 py-4"
                     style={{
-                      backgroundColor: "#111320",
-                      borderBottom: i < arr.length - 1 ? "1px solid #1e2240" : "none",
+                      backgroundColor: "var(--neardy-card)",
+                      borderBottom: i < arr.length - 1 ? "1px solid var(--neardy-border)" : "none",
                     }}
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+                      <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
                         {item.label}
                       </p>
-                      <p className="text-xs" style={{ color: "#6b74a0" }}>
+                      <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                         {item.sub}
                       </p>
                     </div>

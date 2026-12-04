@@ -39,11 +39,11 @@ export default function Logo({ size = "md", onClick, className = "" }: LogoProps
         />
         <div
           className={`pulse-dot relative z-10 ${dotSize} rounded-full`}
-          style={{ backgroundColor: "#6c63ff" }}
+          style={{ backgroundColor: "var(--neardy-primary)" }}
         />
       </div>
-      <span className={`${textSize} font-extrabold tracking-tight`} style={{ color: "#e8eaf2" }}>
-        near<span style={{ color: "#6c63ff" }}>dy</span>
+      <span className={`${textSize} font-extrabold tracking-tight`} style={{ color: "var(--neardy-fg)" }}>
+        near<span style={{ color: "var(--neardy-primary)" }}>dy</span>
       </span>
     </button>
   );

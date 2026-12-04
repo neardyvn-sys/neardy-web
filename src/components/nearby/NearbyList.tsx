@@ -45,7 +45,7 @@ function renderGenderIcon(gender?: string | null) {
   }
   if (g === "man" || g === "male") {
     return (
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" strokeWidth="2.5" className="inline shrink-0">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--neardy-accent)" strokeWidth="2.5" className="inline shrink-0">
         <circle cx="10" cy="14" r="6" />
         <path d="M14 10l6-6M15 4h5v5" />
       </svg>
@@ -104,8 +104,8 @@ function FilterSheet({
       <div
         className="w-full max-w-md flex flex-col slide-up max-h-[85vh]"
         style={{
-          backgroundColor: "#111320",
-          border: "1px solid #1e2240",
+          backgroundColor: "var(--neardy-card)",
+          border: "1px solid var(--neardy-border)",
           borderBottom: "none",
           borderTopLeftRadius: 24,
           borderTopRightRadius: 24,
@@ -118,14 +118,14 @@ function FilterSheet({
         </div>
 
         <div className="flex items-center justify-between px-5 pb-3 shrink-0">
-          <h3 className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+          <h3 className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
             Bộ lọc
           </h3>
           <button
             type="button"
             onClick={() => setDraft({ ...DEFAULT_FILTERS })}
             className="text-xs font-semibold hover:opacity-80"
-            style={{ color: "#9b94ff" }}
+            style={{ color: "var(--neardy-primary-soft)" }}
           >
             Đặt lại
           </button>
@@ -143,16 +143,16 @@ function FilterSheet({
             {/* Độ tuổi */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-semibold" style={{ color: "#a0a8c8" }}>
+                <p className="text-xs font-semibold" style={{ color: "var(--neardy-fg-secondary)" }}>
                   Độ tuổi
                 </p>
-                <p className="text-xs font-mono font-bold" style={{ color: "#9b94ff" }}>
+                <p className="text-xs font-mono font-bold" style={{ color: "var(--neardy-primary-soft)" }}>
                   {minAge} – {maxAge} tuổi
                 </p>
               </div>
               <div className="space-y-3">
                 <label className="block">
-                  <div className="flex justify-between text-[10px] mb-1" style={{ color: "#6b74a0" }}>
+                  <div className="flex justify-between text-[10px] mb-1" style={{ color: "var(--neardy-muted)" }}>
                     <span>Từ: {minAge} tuổi</span>
                   </div>
                   <input
@@ -168,11 +168,11 @@ function FilterSheet({
                         maxAge: Math.max(v, p.maxAge ?? DEFAULT_FILTERS.maxAge),
                       }));
                     }}
-                    className="w-full accent-[#6c63ff]"
+                    className="w-full accent-[var(--neardy-primary)]"
                   />
                 </label>
                 <label className="block">
-                  <div className="flex justify-between text-[10px] mb-1" style={{ color: "#6b74a0" }}>
+                  <div className="flex justify-between text-[10px] mb-1" style={{ color: "var(--neardy-muted)" }}>
                     <span>Đến: {maxAge} tuổi</span>
                   </div>
                   <input
@@ -188,7 +188,7 @@ function FilterSheet({
                         minAge: Math.min(v, p.minAge ?? DEFAULT_FILTERS.minAge),
                       }));
                     }}
-                    className="w-full accent-[#6c63ff]"
+                    className="w-full accent-[var(--neardy-primary)]"
                   />
                 </label>
               </div>
@@ -196,7 +196,7 @@ function FilterSheet({
 
             {/* Giới tính */}
             <div>
-              <p className="text-xs font-semibold mb-2" style={{ color: "#a0a8c8" }}>
+              <p className="text-xs font-semibold mb-2" style={{ color: "var(--neardy-fg-secondary)" }}>
                 Giới tính
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -221,8 +221,8 @@ function FilterSheet({
                       className="py-2.5 rounded-xl text-xs font-bold transition-all text-center"
                       style={
                         active
-                          ? { backgroundColor: "#6c63ff", color: "#fff", boxShadow: "0 2px 10px rgba(108,99,255,0.4)" }
-                          : { backgroundColor: "#1a1d2e", color: "#6b74a0", border: "1px solid #282c4d" }
+                          ? { backgroundColor: "var(--neardy-primary)", color: "#fff", boxShadow: "0 2px 10px rgba(108,99,255,0.4)" }
+                          : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)", border: "1px solid #282c4d" }
                       }
                     >
                       {opt.label}
@@ -235,10 +235,10 @@ function FilterSheet({
             {/* Khoảng cách */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-semibold" style={{ color: "#a0a8c8" }}>
+                <p className="text-xs font-semibold" style={{ color: "var(--neardy-fg-secondary)" }}>
                   Khoảng cách
                 </p>
-                <p className="text-xs font-mono font-bold" style={{ color: "#9b94ff" }}>
+                <p className="text-xs font-mono font-bold" style={{ color: "var(--neardy-primary-soft)" }}>
                   ≤ {maxDistanceKm} km
                 </p>
               </div>
@@ -250,9 +250,9 @@ function FilterSheet({
                 onChange={(e) =>
                   setDraft((p) => ({ ...p, maxDistanceKm: Number(e.target.value) }))
                 }
-                className="w-full accent-[#6c63ff]"
+                className="w-full accent-[var(--neardy-primary)]"
               />
-              <div className="flex justify-between text-[10px] mt-1" style={{ color: "#3a4060" }}>
+              <div className="flex justify-between text-[10px] mt-1" style={{ color: "var(--neardy-muted-2)" }}>
                 <span>1 km</span>
                 <span>100 km</span>
               </div>
@@ -268,7 +268,7 @@ function FilterSheet({
             </div>
 
             <div>
-              <p className="text-xs font-semibold mb-2" style={{ color: "#a0a8c8" }}>
+              <p className="text-xs font-semibold mb-2" style={{ color: "var(--neardy-fg-secondary)" }}>
                 Giới tính
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -288,8 +288,8 @@ function FilterSheet({
                       className="py-2.5 rounded-xl text-xs font-bold transition-all text-center"
                       style={
                         active
-                          ? { backgroundColor: "#00e5ff", color: "#0a0c14", boxShadow: "0 2px 10px rgba(0,229,255,0.3)" }
-                          : { backgroundColor: "#1a1d2e", color: "#6b74a0", border: "1px solid #282c4d" }
+                          ? { backgroundColor: "var(--neardy-accent)", color: "var(--neardy-bg)", boxShadow: "0 2px 10px rgba(0,229,255,0.3)" }
+                          : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)", border: "1px solid #282c4d" }
                       }
                     >
                       {opt.label}
@@ -301,12 +301,12 @@ function FilterSheet({
           </div>
         </div>
 
-        <div className="flex gap-2 px-5 py-4" style={{ borderTop: "1px solid #1e2240" }}>
+        <div className="flex gap-2 px-5 py-4" style={{ borderTop: "1px solid var(--neardy-border)" }}>
           <button
             type="button"
             onClick={onClose}
             className="flex-1 py-3 rounded-2xl text-xs font-bold"
-            style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
           >
             Đóng
           </button>
@@ -316,7 +316,7 @@ function FilterSheet({
             onClick={() => onApply(draft)}
             className="flex-1 py-3 rounded-2xl text-xs font-bold"
             style={{
-              background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+              background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
               color: "#fff",
               opacity: applying ? 0.7 : 1,
             }}
@@ -404,9 +404,9 @@ export default function NearbyList({
     <div className="px-4 pb-4">
       <div
         className="flex items-center gap-3 px-4 py-3 rounded-2xl mb-3"
-        style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+        style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
       >
-        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="#6b74a0" strokeWidth={2}>
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="var(--neardy-muted)" strokeWidth={2}>
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.35-4.35" />
         </svg>
@@ -416,7 +416,7 @@ export default function NearbyList({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="bg-transparent outline-none text-sm w-full"
-          style={{ color: "#e8eaf2" }}
+          style={{ color: "var(--neardy-fg)" }}
         />
       </div>
       <div className="flex items-center justify-between mb-3 gap-2">
@@ -428,8 +428,8 @@ export default function NearbyList({
               className="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200"
               style={
                 filter === tab
-                  ? { backgroundColor: "#6c63ff", color: "#fff" }
-                  : { backgroundColor: "#1a1d2e", color: "#6b74a0" }
+                  ? { backgroundColor: "var(--neardy-primary)", color: "#fff" }
+                  : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)" }
               }
             >
               {tab === "all" ? "Tất cả" : "🟢 Online"}
@@ -443,8 +443,8 @@ export default function NearbyList({
             className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-full relative"
             style={
               activeFilterCount > 0
-                ? { backgroundColor: "rgba(108,99,255,0.2)", color: "#9b94ff" }
-                : { backgroundColor: "#1a1d2e", color: "#a0a8c8" }
+                ? { backgroundColor: "rgba(108,99,255,0.2)", color: "var(--neardy-primary-soft)" }
+                : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }
             }
           >
             <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -454,7 +454,7 @@ export default function NearbyList({
             {activeFilterCount > 0 && (
               <span
                 className="ml-0.5 min-w-4 h-4 px-1 rounded-full flex items-center justify-center text-[9px] font-bold"
-                style={{ backgroundColor: "#6c63ff", color: "#fff" }}
+                style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
               >
                 {activeFilterCount}
               </span>
@@ -470,7 +470,7 @@ export default function NearbyList({
         </div>
       ) : (
         <>
-          <p className="text-xs mb-3" style={{ color: "#6b74a0" }}>
+          <p className="text-xs mb-3" style={{ color: "var(--neardy-muted)" }}>
             {filtered.length} người trong khu vực
             {activeFilterCount > 0 ? " · đã lọc" : ""}
           </p>
@@ -482,8 +482,8 @@ export default function NearbyList({
                 onClick={() => router.push(`/messages/${u.id}`)}
                 className="w-full text-left card-hover rounded-2xl p-4 slide-up"
                 style={{
-                  backgroundColor: "#111320",
-                  border: "1px solid #1e2240",
+                  backgroundColor: "var(--neardy-card)",
+                  border: "1px solid var(--neardy-border)",
                   animationDelay: `${idx * 40}ms`,
                 }}
               >
@@ -508,10 +508,10 @@ export default function NearbyList({
                   <div className="flex-1 min-w-0 flex items-center justify-between gap-3">
                     {/* Div 1: Tên, Icon giới tính + Tuổi, Icon vị trí + Khoảng cách */}
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-sm truncate text-left" style={{ color: "#e8eaf2" }}>
+                      <div className="font-bold text-sm truncate text-left" style={{ color: "var(--neardy-fg)" }}>
                         {u.name}
                       </div>
-                      <div className="flex items-center gap-2.5 text-xs mt-1" style={{ color: "#a0a8c8" }}>
+                      <div className="flex items-center gap-2.5 text-xs mt-1" style={{ color: "var(--neardy-fg-secondary)" }}>
                         {u.age ? (
                           <span className="flex items-center gap-1">
                             {renderGenderIcon(u.gender)}
@@ -546,17 +546,17 @@ export default function NearbyList({
           {filtered.length === 0 && (
             <div className="text-center py-16">
               <p className="text-4xl mb-3">🔭</p>
-              <p className="text-sm font-semibold" style={{ color: "#6b74a0" }}>
+              <p className="text-sm font-semibold" style={{ color: "var(--neardy-muted)" }}>
                 Không tìm thấy ai gần đây
               </p>
-              <p className="text-xs mt-2" style={{ color: "#3a4060" }}>
+              <p className="text-xs mt-2" style={{ color: "var(--neardy-muted-2)" }}>
                 Thử nới lỏng bộ lọc tuổi / giới tính / khoảng cách
               </p>
               <button
                 type="button"
                 onClick={() => setShowFilters(true)}
                 className="mt-4 px-4 py-2 rounded-xl text-xs font-bold"
-                style={{ backgroundColor: "#1a1d2e", color: "#9b94ff" }}
+                style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-primary-soft)" }}
               >
                 Chỉnh bộ lọc
               </button>

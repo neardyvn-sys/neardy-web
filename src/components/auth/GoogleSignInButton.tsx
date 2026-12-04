@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 type GoogleSignInButtonProps = {
   onSuccess?: (idToken: string) => void;
@@ -84,6 +85,7 @@ export default function GoogleSignInButton({
   mode = "login",
 }: GoogleSignInButtonProps) {
   const buttonRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
   const onSuccessRef = useRef(onSuccess);
   const onErrorRef = useRef(onError);
   const [ready, setReady] = useState(false);
@@ -136,7 +138,7 @@ export default function GoogleSignInButton({
         buttonRef.current.innerHTML = "";
         const width = Math.min(Math.max(buttonRef.current.offsetWidth || 340, 260), 380);
         window.google.accounts.id.renderButton(buttonRef.current, {
-          theme: "filled_black",
+          theme: theme === "light" ? "outline" : "filled_black",
           size: "large",
           shape: "pill",
           text: mode === "register" ? "signup_with" : "signin_with",
@@ -156,7 +158,7 @@ export default function GoogleSignInButton({
     return () => {
       cancelled = true;
     };
-  }, [clientId, disabled, mode]);
+  }, [clientId, disabled, mode, theme]);
 
   // If clientId is not provided in env, display styled manual button with prompt instruction
   if (!clientId) {
@@ -171,9 +173,9 @@ export default function GoogleSignInButton({
         }}
         className="w-full py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2.5 transition-all hover:bg-opacity-80 active:scale-[0.99]"
         style={{
-          backgroundColor: "#111320",
+          backgroundColor: "var(--neardy-card)",
           color: "#c0c7e2",
-          border: "1px solid #1e2240",
+          border: "1px solid var(--neardy-border)",
         }}
       >
         <GoogleIcon />
@@ -190,7 +192,7 @@ export default function GoogleSignInButton({
         aria-busy={loading || !ready}
       />
       {loading && (
-        <p className="text-center text-xs" style={{ color: "#9b94ff" }}>
+        <p className="text-center text-xs" style={{ color: "var(--neardy-primary-soft)" }}>
           Đang xác thực tài khoản Google…
         </p>
       )}

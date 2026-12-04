@@ -138,7 +138,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
   if (currentIndex >= candidates.length || !activeUser) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-4 animate-fade-in">
-        <div className="w-20 h-20 rounded-full bg-[#111320] border border-[#1e2240] flex items-center justify-center text-4xl shadow-xl">
+        <div className="w-20 h-20 rounded-full bg-[var(--neardy-card)] border border-[var(--neardy-border)] flex items-center justify-center text-4xl shadow-xl">
           💫
         </div>
         <div className="space-y-1">
@@ -153,7 +153,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
               setCurrentIndex(0);
               onRefresh();
             }}
-            className="mt-2 px-5 py-2.5 rounded-full font-bold text-sm bg-gradient-to-r from-[#ff4b72] to-[#6c63ff] text-white shadow-lg hover:opacity-90 transition-all active:scale-95 cursor-pointer"
+            className="mt-2 px-5 py-2.5 rounded-full font-bold text-sm bg-gradient-to-r from-[#ff4b72] to-[var(--neardy-primary)] text-white shadow-lg hover:opacity-90 transition-all active:scale-95 cursor-pointer"
           >
             🔄 Tải lại thẻ mới
           </button>
@@ -169,7 +169,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
         {/* Next Card Background Stack */}
         {nextUser && (
           <div
-            className="absolute inset-0 rounded-3xl bg-[#111320] border border-[#1e2240] overflow-hidden shadow-xl transform scale-[0.94] translate-y-3 opacity-60 pointer-events-none transition-all duration-300"
+            className="absolute inset-0 rounded-3xl bg-[var(--neardy-card)] border border-[var(--neardy-border)] overflow-hidden shadow-xl transform scale-[0.94] translate-y-3 opacity-60 pointer-events-none transition-all duration-300"
           >
             {nextPrimaryPhoto ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -200,7 +200,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
             transition: isDragging ? "none" : "transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
             cursor: isDragging ? "grabbing" : "grab",
           }}
-          className="absolute inset-0 rounded-3xl bg-[#111320] border border-[#1e2240] overflow-hidden shadow-2xl flex flex-col justify-end"
+          className="absolute inset-0 rounded-3xl bg-[var(--neardy-card)] border border-[var(--neardy-border)] overflow-hidden shadow-2xl flex flex-col justify-end"
         >
           {/* Main Photo / Avatar Background */}
           {currentPhoto ? (
@@ -261,13 +261,13 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
           )}
 
           {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c14] via-[#0a0c14]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--neardy-bg)] via-[var(--neardy-bg)]/40 to-transparent" />
 
           {/* Swipe Badges */}
           {/* LIKE Badge */}
           <div
             style={{ opacity: likeOpacity }}
-            className="absolute top-8 left-8 border-4 border-[#00e5ff] text-[#00e5ff] font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl transform -rotate-12 bg-black/30 backdrop-blur-sm pointer-events-none transition-opacity"
+            className="absolute top-8 left-8 border-4 border-[var(--neardy-accent)] text-[var(--neardy-accent)] font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl transform -rotate-12 bg-black/30 backdrop-blur-sm pointer-events-none transition-opacity"
           >
             LIKE 🩵
           </div>
@@ -296,7 +296,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
                 <span className="text-xl font-bold text-gray-300">{activeUser.age}</span>
               )}
               {activeUser.show_online && activeUser.online && (
-                <span className="ml-2 px-2 py-0.5 rounded-full bg-[#00e5ff]/20 text-[#00e5ff] text-[10px] font-bold">
+                <span className="ml-2 px-2 py-0.5 rounded-full bg-[var(--neardy-accent)]/20 text-[var(--neardy-accent)] text-[10px] font-bold">
                   🟢 Online
                 </span>
               )}
@@ -354,7 +354,7 @@ export default function SwipeDeck({ candidates, onSwipe, onRefresh }: SwipeDeckP
         {/* Like Button */}
         <button
           onClick={() => triggerAction("like")}
-          className="w-13 h-13 rounded-full bg-[#171a2e] border-2 border-[#00e5ff]/50 flex items-center justify-center text-2xl text-[#00e5ff] shadow-lg hover:bg-[#00e5ff]/20 hover:scale-105 active:scale-90 transition-all cursor-pointer"
+          className="w-13 h-13 rounded-full bg-[#171a2e] border-2 border-[var(--neardy-accent)]/50 flex items-center justify-center text-2xl text-[var(--neardy-accent)] shadow-lg hover:bg-[var(--neardy-accent)]/20 hover:scale-105 active:scale-90 transition-all cursor-pointer"
           title="Thích (Swipe phải)"
         >
           🩵

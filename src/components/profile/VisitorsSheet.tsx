@@ -71,15 +71,15 @@ export default function VisitorsSheet({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full sm:max-w-md max-h-[85vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-[#1e2240] shadow-2xl overflow-hidden animate-slide-up"
-        style={{ backgroundColor: "#111320", color: "#e8eaf2" }}
+        className="w-full sm:max-w-md max-h-[85vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-[var(--neardy-border)] shadow-2xl overflow-hidden animate-slide-up"
+        style={{ backgroundColor: "var(--neardy-card)", color: "var(--neardy-fg)" }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#1e2240]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--neardy-border)]">
           <div className="flex items-center gap-2">
             <span className="text-xl">👀</span>
             <h2 className="text-lg font-bold text-white">Lượt ghé thăm</h2>
-            <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#00e5ff]/10 text-[#00e5ff]">
+            <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--neardy-accent)]/10 text-[var(--neardy-accent)]">
               {totalCount}
             </span>
           </div>
@@ -95,7 +95,7 @@ export default function VisitorsSheet({
         <div className="flex-1 overflow-y-auto p-4 space-y-6">
           {loading ? (
             <div className="py-12 flex flex-col items-center justify-center gap-3 text-gray-400">
-              <div className="w-6 h-6 border-2 border-[#00e5ff] border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-[var(--neardy-accent)] border-t-transparent rounded-full animate-spin" />
               <p className="text-sm">Đang tải lượt ghé thăm...</p>
             </div>
           ) : visitors.length === 0 ? (
@@ -112,10 +112,10 @@ export default function VisitorsSheet({
               {groupedVisitors.today.length > 0 && (
                 <VisitorSection
                   title="Hôm nay"
-                  color="#00e5ff"
-                  dotColor="bg-[#00e5ff]"
+                  color="var(--neardy-accent)"
+                  dotColor="bg-[var(--neardy-accent)]"
                   badgeText="Hôm nay"
-                  badgeBg="bg-[#00e5ff]/15 text-[#00e5ff]"
+                  badgeBg="bg-[var(--neardy-accent)]/15 text-[var(--neardy-accent)]"
                   visitors={groupedVisitors.today}
                   onSelect={(id) => {
                     onClose();
@@ -132,10 +132,10 @@ export default function VisitorsSheet({
               {groupedVisitors.thisWeek.length > 0 && (
                 <VisitorSection
                   title="Tuần này"
-                  color="#9b94ff"
-                  dotColor="bg-[#9b94ff]"
+                  color="var(--neardy-primary-soft)"
+                  dotColor="bg-[var(--neardy-primary-soft)]"
                   badgeText="Tuần này"
-                  badgeBg="bg-[#9b94ff]/15 text-[#9b94ff]"
+                  badgeBg="bg-[var(--neardy-primary-soft)]/15 text-[var(--neardy-primary-soft)]"
                   visitors={groupedVisitors.thisWeek}
                   onSelect={(id) => {
                     onClose();
@@ -194,7 +194,7 @@ function VisitorSection({
 }) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 pb-1 border-b border-[#1e2240]/60">
+      <div className="flex items-center gap-2 pb-1 border-b border-[var(--neardy-border)]/60">
         <span className={`w-2 h-2 rounded-full ${dotColor}`} />
         <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
           {title} ({visitors.length})
@@ -206,7 +206,7 @@ function VisitorSection({
           <div
             key={v.id}
             onClick={() => onSelect(v.id)}
-            className="flex items-center justify-between p-3 rounded-xl bg-[#171a2e] hover:bg-[#1e2240] transition-colors cursor-pointer border border-[#1e2240]/50"
+            className="flex items-center justify-between p-3 rounded-xl bg-[#171a2e] hover:bg-[var(--neardy-border)] transition-colors cursor-pointer border border-[var(--neardy-border)]/50"
           >
             <div className="flex items-center gap-3">
               <Avatar
@@ -237,7 +237,7 @@ function VisitorSection({
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
               <button
                 onClick={() => onMessage(v.id)}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#00e5ff]/10 text-[#00e5ff] hover:bg-[#00e5ff]/20 transition-colors flex items-center gap-1"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--neardy-accent)]/10 text-[var(--neardy-accent)] hover:bg-[var(--neardy-accent)]/20 transition-colors flex items-center gap-1"
               >
                 💬 Chat
               </button>

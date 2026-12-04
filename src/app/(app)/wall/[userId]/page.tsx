@@ -225,7 +225,7 @@ export default function UserWallPage() {
   const genderLabel = gender === "man" ? "Nam" : gender === "woman" ? "Nữ" : gender;
 
   return (
-    <div className="min-h-screen pb-16" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen pb-16" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Cover Banner */}
       <div className="relative h-48 w-full transition-all" style={coverBgStyle}>
         <div
@@ -235,7 +235,7 @@ export default function UserWallPage() {
         <button
           onClick={() => router.back()}
           className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-2xl text-xs font-bold backdrop-blur-md transition-all hover:bg-black/60 flex items-center gap-1.5"
-          style={{ backgroundColor: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "#e8eaf2" }}
+          style={{ backgroundColor: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "var(--neardy-fg)" }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
             <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -264,7 +264,7 @@ export default function UserWallPage() {
               size="xl"
               photoUrl={photo}
               online={isOnline}
-              className="ring-4 ring-[#0a0c14] shadow-2xl hover:opacity-90 transition-opacity"
+              className="ring-4 ring-[var(--neardy-bg)] shadow-2xl hover:opacity-90 transition-opacity"
             />
           </div>
 
@@ -330,7 +330,7 @@ export default function UserWallPage() {
                       border: "1px solid rgba(34,197,94,0.3)",
                     }
                   : {
-                      background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                      background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                       color: "#fff",
                       boxShadow: "0 4px 15px rgba(108,99,255,0.35)",
                     }
@@ -348,11 +348,11 @@ export default function UserWallPage() {
               {name || (loading ? "Đang tải…" : "Người dùng")}
             </h1>
             {age ? (
-              <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-[#1e2240] text-[#a5b4fc]">
+              <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-[var(--neardy-border)] text-[#a5b4fc]">
                 {genderLabel ? `${genderLabel} · ` : ""}{age} tuổi
               </span>
             ) : genderLabel ? (
-              <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-[#1e2240] text-[#a5b4fc]">
+              <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-[var(--neardy-border)] text-[#a5b4fc]">
                 {genderLabel}
               </span>
             ) : null}
@@ -362,7 +362,7 @@ export default function UserWallPage() {
             {bio || "Chưa có lời giới thiệu"}
           </p>
 
-          <div className="flex items-center gap-3 pt-1 text-[11px]" style={{ color: "#6b74a0" }}>
+          <div className="flex items-center gap-3 pt-1 text-[11px]" style={{ color: "var(--neardy-muted)" }}>
             {distanceKm != null && (
               <span className="flex items-center gap-1">
                 📍 Cách {distanceKm.toFixed(1)} km
@@ -381,19 +381,19 @@ export default function UserWallPage() {
         {/* Section Tabs */}
         <div
           className="flex border-b mb-4 text-xs font-bold"
-          style={{ borderColor: "#1e2240" }}
+          style={{ borderColor: "var(--neardy-border)" }}
         >
           <button
             type="button"
             onClick={() => setActiveSection("diary")}
             className="flex-1 py-3 text-center transition-colors relative"
-            style={{ color: activeSection === "diary" ? "#ffffff" : "#6b74a0" }}
+            style={{ color: activeSection === "diary" ? "#ffffff" : "var(--neardy-muted)" }}
           >
             Nhật ký {diaryPosts.length > 0 ? `(${diaryPosts.length})` : ""}
             {activeSection === "diary" && (
               <span
                 className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full"
-                style={{ backgroundColor: "#6c63ff" }}
+                style={{ backgroundColor: "var(--neardy-primary)" }}
               />
             )}
           </button>
@@ -401,13 +401,13 @@ export default function UserWallPage() {
             type="button"
             onClick={() => setActiveSection("photos")}
             className="flex-1 py-3 text-center transition-colors relative"
-            style={{ color: activeSection === "photos" ? "#ffffff" : "#6b74a0" }}
+            style={{ color: activeSection === "photos" ? "#ffffff" : "var(--neardy-muted)" }}
           >
             Ảnh {diaryImages.length > 0 ? `(${diaryImages.length})` : ""}
             {activeSection === "photos" && (
               <span
                 className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full"
-                style={{ backgroundColor: "#6c63ff" }}
+                style={{ backgroundColor: "var(--neardy-primary)" }}
               />
             )}
           </button>
@@ -415,13 +415,13 @@ export default function UserWallPage() {
             type="button"
             onClick={() => setActiveSection("videos")}
             className="flex-1 py-3 text-center transition-colors relative"
-            style={{ color: activeSection === "videos" ? "#ffffff" : "#6b74a0" }}
+            style={{ color: activeSection === "videos" ? "#ffffff" : "var(--neardy-muted)" }}
           >
             Video {diaryVideos.length > 0 ? `(${diaryVideos.length})` : ""}
             {activeSection === "videos" && (
               <span
                 className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full"
-                style={{ backgroundColor: "#6c63ff" }}
+                style={{ backgroundColor: "var(--neardy-primary)" }}
               />
             )}
           </button>
@@ -432,20 +432,20 @@ export default function UserWallPage() {
           /* Privacy notice */
           <div
             className="p-8 rounded-3xl text-center space-y-3 my-4"
-            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
           >
             <div className="w-12 h-12 rounded-2xl bg-[#1a1d30] flex items-center justify-center text-2xl mx-auto">
               🔒
             </div>
             <h3 className="text-sm font-bold text-white">Nhật ký ở chế độ riêng tư</h3>
-            <p className="text-xs max-w-xs mx-auto leading-relaxed" style={{ color: "#6b74a0" }}>
+            <p className="text-xs max-w-xs mx-auto leading-relaxed" style={{ color: "var(--neardy-muted)" }}>
               {name} đã cài đặt quyền riêng tư cho nhật ký. Hãy kết bạn để cùng chia sẻ khoảnh khắc nhé!
             </p>
             {!isFriend && (
               <button
                 type="button"
                 onClick={() => void toggleFriend(userId)}
-                className="mt-2 px-5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg bg-[#6c63ff] hover:opacity-90"
+                className="mt-2 px-5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-lg bg-[var(--neardy-primary)] hover:opacity-90"
               >
                 + Gửi lời mời kết bạn
               </button>
@@ -459,13 +459,13 @@ export default function UserWallPage() {
                 {/* Timeline vertical bar */}
                 <span
                   className="absolute left-1.5 top-2 bottom-4 w-0.5"
-                  style={{ backgroundColor: "#1e2240" }}
+                  style={{ backgroundColor: "var(--neardy-border)" }}
                 />
 
                 {diaryPosts.length === 0 ? (
                   <div className="py-12 text-center">
                     <p className="text-2xl mb-2">📝</p>
-                    <p className="text-xs" style={{ color: "#6b74a0" }}>
+                    <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                       Chưa có bài đăng nào trên nhật ký
                     </p>
                   </div>
@@ -480,14 +480,14 @@ export default function UserWallPage() {
                           <span
                             className="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full z-10"
                             style={{
-                              backgroundColor: "#0a0c14",
-                              border: "2px solid #6c63ff",
+                              backgroundColor: "var(--neardy-bg)",
+                              border: "2px solid var(--neardy-primary)",
                               boxShadow: "0 0 0 3px rgba(108,99,255,0.15)",
                             }}
                           />
 
                           <div className="flex items-center justify-between mb-2">
-                            <p className="text-[11px] font-semibold" style={{ color: "#6b74a0" }}>
+                            <p className="text-[11px] font-semibold" style={{ color: "var(--neardy-muted)" }}>
                               {post.time}
                             </p>
                             <div className="relative">
@@ -497,7 +497,7 @@ export default function UserWallPage() {
                                   e.stopPropagation();
                                   setActiveMenuId((cur) => (cur === post.id ? null : post.id));
                                 }}
-                                className="p-1 rounded-lg hover:bg-[#1a1d2e] text-xs font-bold transition-all text-slate-400"
+                                className="p-1 rounded-lg hover:bg-[var(--neardy-secondary)] text-xs font-bold transition-all text-slate-400"
                                 title="Tùy chọn"
                               >
                                 •••
@@ -522,12 +522,12 @@ export default function UserWallPage() {
 
                           <div
                             className="rounded-2xl overflow-hidden shadow-lg"
-                            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                           >
                             {post.text ? (
                               <p
                                 className="px-4 pt-3.5 pb-2 text-sm leading-relaxed"
-                                style={{ color: "#e8eaf2" }}
+                                style={{ color: "var(--neardy-fg)" }}
                               >
                                 {post.text}
                               </p>
@@ -543,7 +543,7 @@ export default function UserWallPage() {
                                   <div
                                     key={m.id || `${m.url}-${mIdx}`}
                                     className="overflow-hidden rounded-xl"
-                                    style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                                    style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
                                     onClick={(e) => {
                                       if (m.type !== "video") {
                                         e.stopPropagation();
@@ -609,13 +609,13 @@ export default function UserWallPage() {
 
                             <div
                               className="flex items-center gap-4 px-4 py-2.5"
-                              style={{ borderTop: "1px solid #1e2240" }}
+                              style={{ borderTop: "1px solid var(--neardy-border)" }}
                             >
                               <button
                                 type="button"
                                 onClick={() => void toggleLike(post.id)}
                                 className="flex items-center gap-1.5 text-xs font-semibold transition-colors"
-                                style={{ color: liked ? "#f472b6" : "#6b74a0" }}
+                                style={{ color: liked ? "#f472b6" : "var(--neardy-muted)" }}
                               >
                                 <svg
                                   width="14"
@@ -633,7 +633,7 @@ export default function UserWallPage() {
                                 type="button"
                                 onClick={() => setCommentPostId(post.id)}
                                 className="flex items-center gap-1.5 text-xs font-semibold"
-                                style={{ color: "#6b74a0" }}
+                                style={{ color: "var(--neardy-muted)" }}
                               >
                                 💬 {post.commentCount || 0}
                               </button>
@@ -651,7 +651,7 @@ export default function UserWallPage() {
             {activeSection === "photos" && (
               <div className="pb-8">
                 {diaryImages.length === 0 && photos.length === 0 ? (
-                  <p className="text-xs py-8 text-center" style={{ color: "#6b74a0" }}>
+                  <p className="text-xs py-8 text-center" style={{ color: "var(--neardy-muted)" }}>
                     Chưa có ảnh nào trong nhật ký
                   </p>
                 ) : (
@@ -659,8 +659,8 @@ export default function UserWallPage() {
                     {photos.map((img) => (
                       <div
                         key={img.id}
-                        className="aspect-square rounded-2xl overflow-hidden border border-[#1e2240]"
-                        style={{ backgroundColor: "#111320" }}
+                        className="aspect-square rounded-2xl overflow-hidden border border-[var(--neardy-border)]"
+                        style={{ backgroundColor: "var(--neardy-card)" }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img.url} alt="" className="w-full h-full object-cover" />
@@ -674,8 +674,8 @@ export default function UserWallPage() {
                             router.push(`/feed/${img.postId}`);
                           }
                         }}
-                        className="aspect-square rounded-2xl overflow-hidden border border-[#1e2240] cursor-pointer hover:opacity-85 hover:border-[#6c63ff]/60 transition-all active:scale-[0.97] relative group"
-                        style={{ backgroundColor: "#111320" }}
+                        className="aspect-square rounded-2xl overflow-hidden border border-[var(--neardy-border)] cursor-pointer hover:opacity-85 hover:border-[var(--neardy-primary)]/60 transition-all active:scale-[0.97] relative group"
+                        style={{ backgroundColor: "var(--neardy-card)" }}
                         title={img.time}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -696,7 +696,7 @@ export default function UserWallPage() {
             {activeSection === "videos" && (
               <div className="pb-8 space-y-3">
                 {diaryVideos.length === 0 ? (
-                  <p className="text-xs py-8 text-center" style={{ color: "#6b74a0" }}>
+                  <p className="text-xs py-8 text-center" style={{ color: "var(--neardy-muted)" }}>
                     Chưa có video nào trong nhật ký
                   </p>
                 ) : (
@@ -708,8 +708,8 @@ export default function UserWallPage() {
                           router.push(`/feed/${v.postId}`);
                         }
                       }}
-                      className="overflow-hidden rounded-2xl cursor-pointer hover:border-[#6c63ff]/60 hover:shadow-lg transition-all active:scale-[0.99] group"
-                      style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                      className="overflow-hidden rounded-2xl cursor-pointer hover:border-[var(--neardy-primary)]/60 hover:shadow-lg transition-all active:scale-[0.99] group"
+                      style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                     >
                       <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
                         <video
@@ -720,7 +720,7 @@ export default function UserWallPage() {
                           className="w-full h-full object-cover pointer-events-none group-hover:scale-105 transition-transform duration-200"
                         />
                         <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                          <div className="w-11 h-11 rounded-full bg-black/60 group-hover:bg-[#6c63ff] flex items-center justify-center text-white backdrop-blur-sm transition-colors shadow-lg">
+                          <div className="w-11 h-11 rounded-full bg-black/60 group-hover:bg-[var(--neardy-primary)] flex items-center justify-center text-white backdrop-blur-sm transition-colors shadow-lg">
                             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" className="ml-0.5">
                               <polygon points="5 3 19 12 5 21 5 3" />
                             </svg>
@@ -729,16 +729,16 @@ export default function UserWallPage() {
                       </div>
                       <div className="px-3.5 py-3 flex items-center justify-between">
                         <div className="min-w-0 flex-1 pr-3">
-                          <p className="text-sm font-semibold truncate" style={{ color: "#e8eaf2" }}>
+                          <p className="text-sm font-semibold truncate" style={{ color: "var(--neardy-fg)" }}>
                             {v.text?.trim() || "Video nhật ký"}
                           </p>
-                          <p className="text-xs" style={{ color: "#6b74a0" }}>
+                          <p className="text-xs" style={{ color: "var(--neardy-muted)" }}>
                             {v.time}
                           </p>
                         </div>
                         <span
-                          className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 group-hover:bg-[#6c63ff] group-hover:text-white transition-colors flex-shrink-0"
-                          style={{ color: "#9b94ff", backgroundColor: "#1e2240" }}
+                          className="text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 group-hover:bg-[var(--neardy-primary)] group-hover:text-white transition-colors flex-shrink-0"
+                          style={{ color: "var(--neardy-primary-soft)", backgroundColor: "var(--neardy-border)" }}
                         >
                           Xem chi tiết →
                         </span>

@@ -63,18 +63,18 @@ export default function EditPostModal({
     >
       <div
         className="w-full max-w-md rounded-2xl p-5 space-y-4 slide-up"
-        style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+        style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3" style={{ borderBottom: "1px solid #1e2240" }}>
-          <h3 className="font-bold text-base" style={{ color: "#e8eaf2" }}>
+        <div className="flex items-center justify-between pb-3" style={{ borderBottom: "1px solid var(--neardy-border)" }}>
+          <h3 className="font-bold text-base" style={{ color: "var(--neardy-fg)" }}>
             Chỉnh sửa bài viết
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-sm rounded-lg hover:bg-[#1a1d2e]"
-            style={{ color: "#6b74a0" }}
+            className="p-1 text-sm rounded-lg hover:bg-[var(--neardy-secondary)]"
+            style={{ color: "var(--neardy-muted)" }}
           >
             ✕
           </button>
@@ -92,8 +92,8 @@ export default function EditPostModal({
             onChange={(e) => setBody(e.target.value)}
             placeholder="Nội dung bài viết..."
             rows={4}
-            className="w-full bg-[#0a0c14] border rounded-xl p-3 text-sm outline-none resize-none"
-            style={{ borderColor: "#1e2240", color: "#e8eaf2" }}
+            className="w-full bg-[var(--neardy-bg)] border rounded-xl p-3 text-sm outline-none resize-none"
+            style={{ borderColor: "var(--neardy-border)", color: "var(--neardy-fg)" }}
             required
           />
 
@@ -102,7 +102,7 @@ export default function EditPostModal({
               type="button"
               onClick={onClose}
               className="flex-1 py-2.5 rounded-xl text-xs font-bold"
-              style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+              style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
             >
               Hủy
             </button>
@@ -111,7 +111,7 @@ export default function EditPostModal({
               disabled={saving}
               className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all"
               style={{
-                background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                 color: "#fff",
                 opacity: saving ? 0.7 : 1,
               }}

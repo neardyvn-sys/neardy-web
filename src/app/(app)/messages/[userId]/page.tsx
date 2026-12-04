@@ -75,9 +75,9 @@ export default function ChatPage() {
 
   if (!peer) {
     return (
-      <div className="p-8 text-center" style={{ color: "#6b74a0" }}>
+      <div className="p-8 text-center" style={{ color: "var(--neardy-muted)" }}>
         <p className="mb-4">Không tìm thấy người dùng.</p>
-        <button onClick={() => router.push("/nearby")} className="underline" style={{ color: "#9b94ff" }}>
+        <button onClick={() => router.push("/nearby")} className="underline" style={{ color: "var(--neardy-primary-soft)" }}>
           Về Gần đây
         </button>
       </div>

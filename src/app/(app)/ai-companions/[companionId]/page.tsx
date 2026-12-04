@@ -134,7 +134,7 @@ export default function AICompanionChatPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#0a0c14" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--neardy-bg)" }}>
         <div className="skeleton w-36 h-6 rounded-full bg-slate-800" />
       </div>
     );
@@ -143,11 +143,11 @@ export default function AICompanionChatPage({
   const relInfo = LEVEL_NAMES[companion?.level || "Friend"] || { label: "Bạn bè", icon: "🤝", color: "#38bdf8" };
 
   return (
-    <div className="flex flex-col h-screen max-w-md mx-auto" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="flex flex-col h-screen max-w-md mx-auto" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Header */}
       <header
         className="px-4 py-3 border-b flex items-center gap-3 sticky top-0 z-20 backdrop-blur-md"
-        style={{ backgroundColor: "rgba(13, 15, 26, 0.85)", borderColor: "#1e2240" }}
+        style={{ backgroundColor: "rgba(13, 15, 26, 0.85)", borderColor: "var(--neardy-border)" }}
       >
         <Link
           href="/ai-companions"
@@ -200,7 +200,7 @@ export default function AICompanionChatPage({
                 msg.role === "user" ? "rounded-br-xs" : "rounded-bl-xs"
               }`}
               style={{
-                backgroundColor: msg.role === "user" ? "#6c63ff" : "#181b30",
+                backgroundColor: msg.role === "user" ? "var(--neardy-primary)" : "#181b30",
                 color: "#f8fafc",
                 border: msg.role === "user" ? "none" : "1px solid rgba(255,255,255,0.06)",
               }}
@@ -234,7 +234,7 @@ export default function AICompanionChatPage({
       <form
         onSubmit={handleSend}
         className="p-3 border-t sticky bottom-0 z-20"
-        style={{ backgroundColor: "#0d0f1a", borderColor: "#1e2240" }}
+        style={{ backgroundColor: "var(--neardy-bg-elevated)", borderColor: "var(--neardy-border)" }}
       >
         <div className="flex items-center gap-2">
           <input
@@ -254,7 +254,7 @@ export default function AICompanionChatPage({
             type="submit"
             disabled={!input.trim() || streaming}
             className="px-4 py-2.5 rounded-xl text-xs font-bold text-white transition-all disabled:opacity-40 active:scale-95 shadow-md flex items-center justify-center shrink-0"
-            style={{ background: "linear-gradient(135deg, #6c63ff, #8b5cf6)" }}
+            style={{ background: "linear-gradient(135deg, var(--neardy-primary), #8b5cf6)" }}
           >
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />

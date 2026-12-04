@@ -44,7 +44,7 @@ export default function Avatar({
       {online && (
         <span
           className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2"
-          style={{ backgroundColor: "#00e5ff", borderColor: "#111320" }}
+          style={{ backgroundColor: "var(--neardy-accent)", borderColor: "var(--neardy-card)" }}
         />
       )}
     </div>

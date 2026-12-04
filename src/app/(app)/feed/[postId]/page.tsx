@@ -211,18 +211,18 @@ export default function PostDetailPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col pb-24" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col pb-24" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Header */}
       <div
         className="flex items-center gap-3 px-4 py-4 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240", backgroundColor: "#0d0f1a" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-bg-elevated)" }}
       >
-        <button type="button" onClick={() => router.back()} style={{ color: "#6b74a0" }}>
+        <button type="button" onClick={() => router.back()} style={{ color: "var(--neardy-muted)" }}>
           <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
         </button>
-        <span className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+        <span className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
           Bài viết
         </span>
       </div>
@@ -237,7 +237,7 @@ export default function PostDetailPage({
               type="button"
               onClick={() => router.push("/feed")}
               className="mt-4 px-4 py-2 rounded-xl text-xs font-bold"
-              style={{ backgroundColor: "#1a1d2e", color: "#9b94ff" }}
+              style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-primary-soft)" }}
             >
               Quay lại Feed
             </button>
@@ -250,7 +250,7 @@ export default function PostDetailPage({
         ) : post ? (
           <>
             {/* Main Post Card */}
-            <article className="rounded-2xl overflow-hidden relative" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
+            <article className="rounded-2xl overflow-hidden relative" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
               <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
                 <button onClick={() => router.push(`/wall/${post.userId}`)}>
                   <Avatar
@@ -264,11 +264,11 @@ export default function PostDetailPage({
                   <button
                     onClick={() => router.push(`/wall/${post.userId}`)}
                     className="text-xs font-bold hover:underline text-left"
-                    style={{ color: "#e8eaf2" }}
+                    style={{ color: "var(--neardy-fg)" }}
                   >
                     {post.displayName}
                   </button>
-                  <p className="text-xs" style={{ color: "#3a4060" }}>
+                  <p className="text-xs" style={{ color: "var(--neardy-muted-2)" }}>
                     {timeAgo(post.createdAt)}
                   </p>
                 </div>
@@ -278,15 +278,15 @@ export default function PostDetailPage({
                     <button
                       type="button"
                       onClick={() => setMenuOpen((v) => !v)}
-                      className="p-2 rounded-xl hover:bg-[#1a1d2e]"
-                      style={{ color: "#6b74a0" }}
+                      className="p-2 rounded-xl hover:bg-[var(--neardy-secondary)]"
+                      style={{ color: "var(--neardy-muted)" }}
                     >
                       •••
                     </button>
                     {menuOpen && (
                       <div
                         className="absolute right-0 mt-1 z-20 rounded-xl overflow-hidden shadow-lg text-xs"
-                        style={{ backgroundColor: "#161929", border: "1px solid #1e2240", minWidth: 140 }}
+                        style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)", minWidth: 140 }}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
@@ -295,8 +295,8 @@ export default function PostDetailPage({
                             setMenuOpen(false);
                             router.push(`/feed/${post.id}/edit`);
                           }}
-                          className="w-full px-4 py-2.5 text-left hover:bg-[#1a1d2e]"
-                          style={{ color: "#e8eaf2" }}
+                          className="w-full px-4 py-2.5 text-left hover:bg-[var(--neardy-secondary)]"
+                          style={{ color: "var(--neardy-fg)" }}
                         >
                           ✏️ Chỉnh sửa bài viết
                         </button>
@@ -307,7 +307,7 @@ export default function PostDetailPage({
                             setMenuOpen(false);
                             void handleDeletePost();
                           }}
-                          className="w-full px-4 py-2.5 text-left hover:bg-[#1a1d2e]"
+                          className="w-full px-4 py-2.5 text-left hover:bg-[var(--neardy-secondary)]"
                           style={{ color: "#f87171" }}
                         >
                           🗑️ Xóa bài viết
@@ -330,7 +330,7 @@ export default function PostDetailPage({
                     <div
                       key={item.id || `${item.url}-${idx}`}
                       className="overflow-hidden rounded-xl"
-                      style={{ backgroundColor: "#0a0c14", border: "1px solid #1e2240" }}
+                      style={{ backgroundColor: "var(--neardy-bg)", border: "1px solid var(--neardy-border)" }}
                       onClick={(e) => {
                         if (item.type !== "video") {
                           e.stopPropagation();
@@ -357,15 +357,15 @@ export default function PostDetailPage({
                 </div>
               )}
 
-              <div className="flex items-center gap-4 px-4 py-3" style={{ borderTop: "1px solid #1e2240" }}>
+              <div className="flex items-center gap-4 px-4 py-3" style={{ borderTop: "1px solid var(--neardy-border)" }}>
                 <button
                   onClick={() => void handleToggleLikePost()}
                   className="flex items-center gap-1.5 text-xs font-semibold"
-                  style={{ color: post.likedByMe ? "#f472b6" : "#6b74a0" }}
+                  style={{ color: post.likedByMe ? "#f472b6" : "var(--neardy-muted)" }}
                 >
                   ♥ {post.likeCount} lượt thích
                 </button>
-                <span className="text-xs font-semibold" style={{ color: "#6b74a0" }}>
+                <span className="text-xs font-semibold" style={{ color: "var(--neardy-muted)" }}>
                   💬 {post.commentCount} bình luận
                 </span>
               </div>
@@ -373,12 +373,12 @@ export default function PostDetailPage({
 
             {/* Comments List */}
             <div className="space-y-3 pb-8">
-              <p className="text-xs font-bold px-1" style={{ color: "#6b74a0" }}>
+              <p className="text-xs font-bold px-1" style={{ color: "var(--neardy-muted)" }}>
                 BÌNH LUẬN ({comments.length})
               </p>
 
               {comments.length === 0 ? (
-                <div className="text-center py-8" style={{ color: "#3a4060" }}>
+                <div className="text-center py-8" style={{ color: "var(--neardy-muted-2)" }}>
                   <p className="text-xs">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
                 </div>
               ) : (
@@ -386,7 +386,7 @@ export default function PostDetailPage({
                   <div
                     key={c.id}
                     className="p-3.5 rounded-2xl space-y-2"
-                    style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+                    style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -396,10 +396,10 @@ export default function PostDetailPage({
                           size="sm"
                         />
                         <div>
-                          <p className="text-xs font-bold" style={{ color: "#e8eaf2" }}>
+                          <p className="text-xs font-bold" style={{ color: "var(--neardy-fg)" }}>
                             {c.display_name}
                           </p>
-                          <p className="text-[10px]" style={{ color: "#3a4060" }}>
+                          <p className="text-[10px]" style={{ color: "var(--neardy-muted-2)" }}>
                             {timeAgo(c.created_at)}
                           </p>
                         </div>
@@ -408,7 +408,7 @@ export default function PostDetailPage({
                         type="button"
                         onClick={() => void handleToggleCommentLike(c.id)}
                         className="text-xs font-semibold flex items-center gap-1"
-                        style={{ color: c.liked_by_me ? "#f472b6" : "#6b74a0" }}
+                        style={{ color: c.liked_by_me ? "#f472b6" : "var(--neardy-muted)" }}
                       >
                         ♥ {c.like_count > 0 ? c.like_count : ""}
                       </button>
@@ -423,7 +423,7 @@ export default function PostDetailPage({
                     {c.media_url && (
                       <div
                         className="mt-2 overflow-hidden rounded-xl max-w-xs cursor-pointer"
-                        style={{ border: "1px solid #1e2240" }}
+                        style={{ border: "1px solid var(--neardy-border)" }}
                         onClick={() =>
                           setViewerMedia({
                             media: [{ type: "image", url: c.media_url! }],
@@ -440,25 +440,25 @@ export default function PostDetailPage({
                       type="button"
                       onClick={() => setReplyTarget(c)}
                       className="text-[11px] font-semibold"
-                      style={{ color: "#9b94ff" }}
+                      style={{ color: "var(--neardy-primary-soft)" }}
                     >
                       Trả lời
                     </button>
 
                     {/* Replies */}
                     {c.replies && c.replies.length > 0 && (
-                      <div className="pl-4 mt-2 border-l-2 space-y-2" style={{ borderColor: "#1e2240" }}>
+                      <div className="pl-4 mt-2 border-l-2 space-y-2" style={{ borderColor: "var(--neardy-border)" }}>
                         {c.replies.map((r) => (
                           <div key={r.id} className="space-y-1">
                             <div className="flex items-center justify-between">
-                              <p className="text-[11px] font-bold" style={{ color: "#9b94ff" }}>
+                              <p className="text-[11px] font-bold" style={{ color: "var(--neardy-primary-soft)" }}>
                                 {r.display_name}
                               </p>
                               <button
                                 type="button"
                                 onClick={() => void handleToggleCommentLike(r.id)}
                                 className="text-[10px] font-semibold"
-                                style={{ color: r.liked_by_me ? "#f472b6" : "#6b74a0" }}
+                                style={{ color: r.liked_by_me ? "#f472b6" : "var(--neardy-muted)" }}
                               >
                                 ♥ {r.like_count > 0 ? r.like_count : ""}
                               </button>
@@ -474,7 +474,7 @@ export default function PostDetailPage({
                                 target="_blank"
                                 rel="noreferrer"
                                 className="mt-1 block overflow-hidden rounded-xl max-w-xs"
-                                style={{ border: "1px solid #1e2240" }}
+                                style={{ border: "1px solid var(--neardy-border)" }}
                               >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img src={r.media_url} alt="" className="max-h-36 w-full object-cover" />
@@ -492,10 +492,10 @@ export default function PostDetailPage({
             {/* Comment Form Bar fixed at bottom */}
             <div
               className="fixed bottom-0 left-0 right-0 p-3 flex flex-col gap-2 max-w-md mx-auto z-30"
-              style={{ backgroundColor: "#0d0f1a", borderTop: "1px solid #1e2240" }}
+              style={{ backgroundColor: "var(--neardy-bg-elevated)", borderTop: "1px solid var(--neardy-border)" }}
             >
               {replyTarget && (
-                <div className="flex items-center justify-between text-xs px-2" style={{ color: "#9b94ff" }}>
+                <div className="flex items-center justify-between text-xs px-2" style={{ color: "var(--neardy-primary-soft)" }}>
                   <span>Đang trả lời <b>{replyTarget.display_name}</b></span>
                   <button type="button" onClick={() => setReplyTarget(null)} className="text-xs">
                     ✕
@@ -504,7 +504,7 @@ export default function PostDetailPage({
               )}
 
               {imagePreview && (
-                <div className="relative w-16 h-16 rounded-xl overflow-hidden" style={{ border: "1px solid #1e2240" }}>
+                <div className="relative w-16 h-16 rounded-xl overflow-hidden" style={{ border: "1px solid var(--neardy-border)" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={imagePreview} alt="" className="w-full h-full object-cover" />
                   <button
@@ -538,7 +538,7 @@ export default function PostDetailPage({
                   onClick={() => imageInputRef.current?.click()}
                   disabled={postingComment}
                   className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+                  style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
                   title="Đính kèm ảnh"
                 >
                   <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -552,16 +552,16 @@ export default function PostDetailPage({
                   value={inputBody}
                   onChange={(e) => setInputBody(e.target.value)}
                   placeholder={replyTarget ? `Trả lời ${replyTarget.display_name}...` : "Viết bình luận..."}
-                  className="flex-1 bg-[#111320] border rounded-xl px-3.5 py-2 text-xs outline-none"
-                  style={{ borderColor: "#1e2240", color: "#e8eaf2" }}
+                  className="flex-1 bg-[var(--neardy-card)] border rounded-xl px-3.5 py-2 text-xs outline-none"
+                  style={{ borderColor: "var(--neardy-border)", color: "var(--neardy-fg)" }}
                 />
                 <button
                   type="submit"
                   disabled={!canSendComment}
                   className="px-4 py-2 rounded-xl text-xs font-bold flex-shrink-0"
                   style={{
-                    background: canSendComment ? "linear-gradient(135deg, #6c63ff, #5b54e8)" : "#1a1d2e",
-                    color: canSendComment ? "#fff" : "#3a4060",
+                    background: canSendComment ? "linear-gradient(135deg, var(--neardy-primary), #5b54e8)" : "var(--neardy-secondary)",
+                    color: canSendComment ? "#fff" : "var(--neardy-muted-2)",
                   }}
                 >
                   {postingComment ? "..." : "Gửi"}

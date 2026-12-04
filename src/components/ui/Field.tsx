@@ -13,14 +13,14 @@ export default function Field({
 }) {
   return (
     <div>
-      <label className="block text-xs font-semibold mb-1.5 ml-1" style={{ color: "#6b74a0" }}>
+      <label className="block text-xs font-semibold mb-1.5 ml-1" style={{ color: "var(--neardy-muted)" }}>
         {label}
       </label>
       <div
         className="flex items-center gap-2.5 px-4 py-3 rounded-2xl"
-        style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+        style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
       >
-        <span style={{ color: "#6b74a0" }}>{icon}</span>
+        <span style={{ color: "var(--neardy-muted)" }}>{icon}</span>
         {children}
         {action && <span className="flex-shrink-0">{action}</span>}
       </div>

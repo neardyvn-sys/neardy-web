@@ -40,9 +40,9 @@ export const TAB_TITLES: Record<string, string> = {
 
 export const COVER_OPTIONS = [
   "linear-gradient(135deg, #2d1b69, #0f1a3d)",
-  "linear-gradient(135deg, #0c4a6e, #0a0c14)",
-  "linear-gradient(135deg, #1a1a2e, #6c63ff44)",
-  "linear-gradient(135deg, #134e4a, #0a0c14)",
+  "linear-gradient(135deg, #0c4a6e, var(--neardy-bg))",
+  "linear-gradient(135deg, #1a1a2e, var(--neardy-primary)44)",
+  "linear-gradient(135deg, #134e4a, var(--neardy-bg))",
   "linear-gradient(135deg, #4c1d95, #be185d55)",
 ];
 

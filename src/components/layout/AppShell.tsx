@@ -19,7 +19,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   if (!ready || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#0a0c14" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--neardy-bg)" }}>
         <div className="skeleton w-40 h-8 rounded-xl" />
       </div>
     );
@@ -44,7 +44,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/profile/privacy");
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {!hideChrome && <AppHeader />}
       <main
         className={`flex-1 overflow-y-auto w-full ${fullBleed ? "" : "max-w-md mx-auto"} ${hideChrome ? "" : "pb-24"}`}

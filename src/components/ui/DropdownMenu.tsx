@@ -57,7 +57,7 @@ export default function DropdownMenu({
         align === "right" ? "right-0" : "left-0"
       } ${className}`}
       style={{
-        backgroundColor: "#161929",
+        backgroundColor: "var(--neardy-card-2)",
         border: "1px solid #282c4d",
         minWidth,
         boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
@@ -74,7 +74,7 @@ export default function DropdownMenu({
               onClose();
             }}
             className="w-full px-4 py-2.5 text-left flex items-start gap-2.5 transition-colors hover:bg-[#1f233a] active:bg-[#282d4a] font-medium"
-            style={{ color: item.danger ? "#f87171" : "#e8eaf2" }}
+            style={{ color: item.danger ? "#f87171" : "var(--neardy-fg)" }}
           >
             {item.icon && <span className="text-sm shrink-0 mt-0.5">{item.icon}</span>}
             <div className="flex-1 min-w-0">

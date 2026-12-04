@@ -13,6 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import type { AuthUser, MatchItem, NearbyFilters, NearbyUser, PermissionState } from "@/lib/types";
 import { initialsFromName } from "@/lib/types";
+import { haversineKm } from "@/lib/geo";
 import {
   FALLBACK_LOCATION,
   loadLocationSharing,
@@ -32,6 +33,9 @@ import {
   wsUrl,
   type MeProfile,
 } from "@/lib/api";
+
+/** Only re-query nearby when GPS moves enough — avoids list flicker on tiny fixes. */
+const NEARBY_MOVE_REFRESH_KM = 0.3;
 
 type ChatWsPayload = Record<string, unknown>;
 type ChatWsListener = (msg: ChatWsPayload) => void;
@@ -139,6 +143,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [permissionState, setPermissionState] = useState<PermissionState>("loading");
   const [locationSharing, setLocationSharingState] = useState(true);
   const [locationBusy, setLocationBusy] = useState(false);
+  const lastLocRef = useRef<{ lat: number; lng: number } | null>(null);
   const [friends, setFriends] = useState<Set<string>>(new Set());
   const [chatWsReady, setChatWsReady] = useState(false);
   const [activeConversationId, setActiveConversationIdState] = useState<string | null>(null);
@@ -209,16 +214,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const applyLoc = useCallback(
-    async (lat: number, lng: number) => {
+    async (lat: number, lng: number, opts?: { forceNearbyRefresh?: boolean }) => {
+      const prev = lastLocRef.current;
+      const movedEnough =
+        !prev || haversineKm(prev.lat, prev.lng, lat, lng) >= NEARBY_MOVE_REFRESH_KM;
       await meApi.setLocation(lat, lng);
-      await refreshNearby();
+      lastLocRef.current = { lat, lng };
+      if (opts?.forceNearbyRefresh || movedEnough) {
+        await refreshNearby();
+      }
       await refreshMatches();
     },
     [refreshMatches, refreshNearby],
   );
 
   const syncLocation = useCallback(
-    async (sharingOverride?: boolean) => {
+    async (sharingOverride?: boolean, highAccuracy = false) => {
       const sharing = sharingOverride ?? loadLocationSharing();
 
       if (!sharing) {
@@ -232,12 +243,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
         } catch {
           setPermissionState((prev) => (prev === "loading" ? "denied" : prev));
         }
-        await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng);
+        await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng, { forceNearbyRefresh: true });
         return;
       }
       if (typeof navigator === "undefined" || !navigator.geolocation) {
         setPermissionState("denied");
-        await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng);
+        // Keep last known DB location for nearby — don't jump to Hanoi fallback.
+        if (!lastLocRef.current) {
+          await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng, { forceNearbyRefresh: true });
+        }
         return;
       }
       await new Promise<void>((resolve) => {
@@ -251,26 +265,79 @@ export function AppProvider({ children }: { children: ReactNode }) {
             }
             resolve();
           },
-          async () => {
-            setPermissionState("denied");
+          async (err) => {
+            const denied = err?.code === 1; // PERMISSION_DENIED
+            if (denied) setPermissionState("denied");
             try {
-              await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng);
-            } catch (err) {
-              console.warn(err);
+              // Timeout / unavailable: keep previous location so nearby list doesn't
+              // suddenly switch to FALLBACK (Hanoi) then jump again on reload.
+              if (!lastLocRef.current && denied) {
+                await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng, {
+                  forceNearbyRefresh: true,
+                });
+              } else if (!lastLocRef.current) {
+                // First session, geo timed out — one longer retry before giving up.
+                await new Promise<void>((resolveRetry) => {
+                  navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                      setPermissionState("granted");
+                      try {
+                        await applyLoc(pos.coords.latitude, pos.coords.longitude, {
+                          forceNearbyRefresh: true,
+                        });
+                      } catch (e) {
+                        console.warn(e);
+                      }
+                      resolveRetry();
+                    },
+                    async () => {
+                      setPermissionState("denied");
+                      try {
+                        await applyLoc(FALLBACK_LOCATION.lat, FALLBACK_LOCATION.lng, {
+                          forceNearbyRefresh: true,
+                        });
+                      } catch (e) {
+                        console.warn(e);
+                      }
+                      resolveRetry();
+                    },
+                    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60_000 },
+                  );
+                });
+              }
+            } catch (e) {
+              console.warn(e);
             }
             resolve();
           },
-          { enableHighAccuracy: true, timeout: 8000 },
+          highAccuracy
+            ? { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+            : { enableHighAccuracy: false, timeout: 8000, maximumAge: 60_000 },
         );
       });
     },
     [applyLoc],
   );
 
+  const startSessionLocation = useCallback(
+    (profile: MeProfile) => {
+      if (profile.location) {
+        lastLocRef.current = {
+          lat: profile.location.lat,
+          lng: profile.location.lng,
+        };
+        void refreshNearby();
+        void refreshMatches();
+      }
+      void syncLocation();
+    },
+    [refreshMatches, refreshNearby, syncLocation],
+  );
+
   const requestLocation = useCallback(async () => {
     setLocationBusy(true);
     try {
-      await syncLocation(true);
+      await syncLocation(true, true);
     } finally {
       setLocationBusy(false);
     }
@@ -282,7 +349,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLocationSharingState(on);
       setLocationBusy(true);
       try {
-        await syncLocation(on);
+        // User-initiated toggle: prefer a quicker fix; manual refresh uses high accuracy.
+        await syncLocation(on, false);
       } finally {
         setLocationBusy(false);
       }
@@ -474,14 +542,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       let profile = await meApi.get();
       profile = await ensureOnboarded(profile);
       setUser(profileToAuth(profile));
-      await syncLocation();
+      startSessionLocation(profile);
     } catch {
       clearTokens();
       setUser(null);
     } finally {
       setReady(true);
     }
-  }, [syncLocation]);
+  }, [startSessionLocation]);
 
   useEffect(() => {
     void bootstrapSession();
@@ -495,10 +563,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       profile = await ensureOnboarded(profile);
       setUser(profileToAuth(profile));
       setReady(true);
-      await syncLocation();
       router.push("/nearby");
+      startSessionLocation(profile);
     },
-    [router, syncLocation],
+    [router, startSessionLocation],
   );
 
   const registerWithPassword = useCallback(
@@ -516,10 +584,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       profile = await ensureOnboarded(profile);
       setUser(profileToAuth(profile));
       setReady(true);
-      await syncLocation();
       router.push("/nearby");
+      startSessionLocation(profile);
     },
-    [router, syncLocation],
+    [router, startSessionLocation],
   );
 
   const resendOtp = useCallback(async (email: string) => {
@@ -542,14 +610,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       profile = await ensureOnboarded(profile);
       setUser(profileToAuth(profile));
       setReady(true);
-      await syncLocation();
       router.push("/nearby");
+      startSessionLocation(profile);
     },
-    [router, syncLocation],
+    [router, startSessionLocation],
   );
 
   const logout = useCallback(async () => {
     await authApi.logout();
+    lastLocRef.current = null;
     setUser(null);
     setUsers([]);
     setMatches([]);

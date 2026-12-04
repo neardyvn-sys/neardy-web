@@ -14,7 +14,7 @@ export default function VisitorsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0c14] flex flex-col justify-center items-center p-4">
+    <div className="min-h-screen bg-[var(--neardy-bg)] flex flex-col justify-center items-center p-4">
       <VisitorsSheet isOpen={isOpen} onClose={handleClose} />
     </div>
   );

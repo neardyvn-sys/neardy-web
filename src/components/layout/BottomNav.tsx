@@ -94,7 +94,7 @@ export default function BottomNav() {
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-20 flex items-stretch"
-      style={{ backgroundColor: "#0d0f1a", borderTop: "1px solid #1e2240" }}
+      style={{ backgroundColor: "var(--neardy-bg-elevated)", borderTop: "1px solid var(--neardy-border)" }}
     >
       <div className="max-w-md mx-auto w-full flex">
         {NAV_ITEMS.map((item) => {
@@ -104,7 +104,7 @@ export default function BottomNav() {
               key={item.id}
               href={item.href}
               className="flex-1 flex flex-col items-center gap-1 py-3 transition-all relative"
-              style={{ color: active ? "#6c63ff" : "#3a4060" }}
+              style={{ color: active ? "var(--neardy-primary)" : "var(--neardy-muted-2)" }}
             >
               {item.icon(active)}
               <span className="font-semibold" style={{ fontSize: "10px" }}>
@@ -113,7 +113,7 @@ export default function BottomNav() {
               {item.id === "messages" && unreadTotal > 0 && (
                 <span
                   className="absolute top-2 right-1/4 min-w-4 h-4 px-1 rounded-full flex items-center justify-center text-white"
-                  style={{ backgroundColor: "#6c63ff", fontSize: "9px", fontWeight: 700 }}
+                  style={{ backgroundColor: "var(--neardy-primary)", fontSize: "9px", fontWeight: 700 }}
                 >
                   {unreadTotal > 9 ? "9+" : unreadTotal}
                 </span>
@@ -121,7 +121,7 @@ export default function BottomNav() {
               {active && (
                 <span
                   className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full"
-                  style={{ backgroundColor: "#6c63ff" }}
+                  style={{ backgroundColor: "var(--neardy-primary)" }}
                 />
               )}
             </Link>

@@ -207,9 +207,9 @@ function CallLogBubble({
       className={`px-3.5 py-2.5 rounded-2xl text-xs flex flex-col gap-1.5 ${isMe ? "ml-auto" : "mr-auto"
         }`}
       style={{
-        backgroundColor: isMissed ? "rgba(239, 68, 68, 0.12)" : "#161929",
-        border: isMissed ? "1px solid rgba(239, 68, 68, 0.35)" : "1px solid #1e2240",
-        color: "#e8eaf2",
+        backgroundColor: isMissed ? "rgba(239, 68, 68, 0.12)" : "var(--neardy-card-2)",
+        border: isMissed ? "1px solid rgba(239, 68, 68, 0.35)" : "1px solid var(--neardy-border)",
+        color: "var(--neardy-fg)",
         minWidth: "180px",
         maxWidth: "240px",
         borderBottomRightRadius: isMe ? "4px" : "16px",
@@ -219,10 +219,10 @@ function CallLogBubble({
       <div className="flex items-center gap-2">
         <span className="text-base">{icon}</span>
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-xs truncate" style={{ color: isMissed ? "#f87171" : "#e8eaf2" }}>
+          <p className="font-semibold text-xs truncate" style={{ color: isMissed ? "#f87171" : "var(--neardy-fg)" }}>
             {title}
           </p>
-          <p className="text-[11px]" style={{ color: "#a0a8c8" }}>
+          <p className="text-[11px]" style={{ color: "var(--neardy-fg-secondary)" }}>
             {statusText}
           </p>
         </div>
@@ -233,7 +233,7 @@ function CallLogBubble({
           onClick={() => onCallBack(callType)}
           className="w-full mt-1 py-1 px-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all card-hover cursor-pointer"
           style={{
-            background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+            background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
             color: "#ffffff",
           }}
         >
@@ -326,9 +326,9 @@ function MessageBubble({
             }}
             className="px-3.5 py-2 text-sm italic text-left flex items-baseline justify-between gap-3 cursor-pointer"
             style={{
-              backgroundColor: "#111320",
-              color: "#6b74a0",
-              border: "1px solid #1e2240",
+              backgroundColor: "var(--neardy-card)",
+              color: "var(--neardy-muted)",
+              border: "1px solid var(--neardy-border)",
               ...bubbleRadiusStyle,
             }}
           >
@@ -347,7 +347,7 @@ function MessageBubble({
               onToggleMenu();
             }}
             className="block overflow-hidden text-left relative group cursor-pointer"
-            style={{ border: "1px solid #1e2240", ...bubbleRadiusStyle }}
+            style={{ border: "1px solid var(--neardy-border)", ...bubbleRadiusStyle }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={msg.mediaUrl} alt="" className="max-h-64 w-full object-cover" />
@@ -364,7 +364,7 @@ function MessageBubble({
         ) : type === "video" && msg.mediaUrl ? (
           <div
             className="overflow-hidden relative"
-            style={{ border: "1px solid #1e2240", backgroundColor: "#111320", ...bubbleRadiusStyle }}
+            style={{ border: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-card)", ...bubbleRadiusStyle }}
           >
             <video src={msg.mediaUrl} controls playsInline className="max-h-64 w-full" onClick={(e) => e.stopPropagation()} />
             <div className="flex items-center justify-between px-3 py-1.5 text-xs" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.05)" }}>
@@ -375,7 +375,7 @@ function MessageBubble({
                   onToggleMenu();
                 }}
                 className="text-xs hover:underline cursor-pointer"
-                style={{ color: "#6b74a0" }}
+                style={{ color: "var(--neardy-muted)" }}
               >
                 Tuỳ chọn
               </button>
@@ -393,15 +393,15 @@ function MessageBubble({
             style={
               isMe
                 ? {
-                    background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                    background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                     color: "#fff",
                     minWidth: "220px",
                     ...bubbleRadiusStyle,
                   }
                 : {
-                    backgroundColor: "#161929",
-                    color: "#e8eaf2",
-                    border: "1px solid #1e2240",
+                    backgroundColor: "var(--neardy-card-2)",
+                    color: "var(--neardy-fg)",
+                    border: "1px solid var(--neardy-border)",
                     minWidth: "220px",
                     ...bubbleRadiusStyle,
                   }
@@ -428,16 +428,16 @@ function MessageBubble({
             style={
               isMe
                 ? {
-                    background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                    background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                     color: "#fff",
                     minWidth: "220px",
                     maxWidth: "280px",
                     ...bubbleRadiusStyle,
                   }
                 : {
-                    backgroundColor: "#161929",
-                    color: "#e8eaf2",
-                    border: "1px solid #1e2240",
+                    backgroundColor: "var(--neardy-card-2)",
+                    color: "var(--neardy-fg)",
+                    border: "1px solid var(--neardy-border)",
                     minWidth: "220px",
                     maxWidth: "280px",
                     ...bubbleRadiusStyle,
@@ -463,15 +463,15 @@ function MessageBubble({
             style={
               isMe
                 ? {
-                    background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                    background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                     color: "#fff",
                     minWidth: "200px",
                     ...bubbleRadiusStyle,
                   }
                 : {
-                    backgroundColor: "#161929",
-                    color: "#e8eaf2",
-                    border: "1px solid #1e2240",
+                    backgroundColor: "var(--neardy-card-2)",
+                    color: "var(--neardy-fg)",
+                    border: "1px solid var(--neardy-border)",
                     minWidth: "200px",
                     ...bubbleRadiusStyle,
                   }
@@ -523,14 +523,14 @@ function MessageBubble({
             style={
               isMe
                 ? {
-                  background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                  background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                   color: "#fff",
                   ...bubbleRadiusStyle,
                 }
                 : {
-                  backgroundColor: "#161929",
-                  color: "#e8eaf2",
-                  border: "1px solid #1e2240",
+                  backgroundColor: "var(--neardy-card-2)",
+                  color: "var(--neardy-fg)",
+                  border: "1px solid var(--neardy-border)",
                   ...bubbleRadiusStyle,
                 }
             }
@@ -552,7 +552,7 @@ function MessageBubble({
         {menuOpen && !msg.id.startsWith("local-") && (
           <div
             className={`absolute z-20 mt-1 flex flex-col overflow-hidden rounded-xl text-xs shadow-lg ${isMe ? "right-0" : "left-0"}`}
-            style={{ backgroundColor: "#161929", border: "1px solid #1e2240", minWidth: 140, top: "100%" }}
+            style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)", minWidth: 140, top: "100%" }}
             onClick={(e) => e.stopPropagation()}
           >
             {isMe && !msg.recalled && (
@@ -562,8 +562,8 @@ function MessageBubble({
                   e.stopPropagation();
                   onRecall();
                 }}
-                className="px-3 py-2 text-left hover:bg-[#1a1d2e] cursor-pointer"
-                style={{ color: "#e8eaf2" }}
+                className="px-3 py-2 text-left hover:bg-[var(--neardy-secondary)] cursor-pointer"
+                style={{ color: "var(--neardy-fg)" }}
               >
                 Thu hồi
               </button>
@@ -574,7 +574,7 @@ function MessageBubble({
                 e.stopPropagation();
                 onHide();
               }}
-              className="px-3 py-2 text-left hover:bg-[#1a1d2e] cursor-pointer"
+              className="px-3 py-2 text-left hover:bg-[var(--neardy-secondary)] cursor-pointer"
               style={{ color: "#f87171" }}
             >
               Xóa phía tôi
@@ -1293,15 +1293,15 @@ export default function ChatPanel({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col" style={{ backgroundColor: "#0a0c14" }}>
+    <div className="fixed inset-0 z-50 flex flex-col" style={{ backgroundColor: "var(--neardy-bg)" }}>
       <div
         className="flex items-center gap-3 px-4 py-3 flex-shrink-0 relative"
-        style={{ borderBottom: "1px solid #1e2240", backgroundColor: "#0d0f1a" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-bg-elevated)" }}
       >
         <button
           onClick={onClose}
           className="p-1.5 rounded-xl cursor-pointer"
-          style={{ color: "#6b74a0" }}
+          style={{ color: "var(--neardy-muted)" }}
         >
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
@@ -1322,13 +1322,13 @@ export default function ChatPanel({
             className="group-hover:scale-105 transition-transform"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold truncate group-hover:text-[#818cf8] transition-colors" style={{ color: "#e8eaf2" }}>
+            <p className="text-sm font-bold truncate group-hover:text-[#818cf8] transition-colors" style={{ color: "var(--neardy-fg)" }}>
               {peer.name}
             </p>
             {(() => {
               if (typing) {
                 return (
-                  <p className="text-xs font-medium" style={{ color: "#00e5ff" }}>
+                  <p className="text-xs font-medium" style={{ color: "var(--neardy-accent)" }}>
                     đang nhập…
                   </p>
                 );
@@ -1390,7 +1390,7 @@ export default function ChatPanel({
               });
             }}
             className="w-10 h-10 rounded-xl flex items-center justify-center transition-opacity disabled:opacity-40 cursor-pointer"
-            style={{ backgroundColor: "#1a1d2e", color: "#9b94ff" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-primary-soft)" }}
             title="Gọi thoại"
             aria-label="Gọi thoại"
           >
@@ -1428,7 +1428,7 @@ export default function ChatPanel({
               });
             }}
             className="w-10 h-10 rounded-xl flex items-center justify-center transition-opacity disabled:opacity-40 cursor-pointer"
-            style={{ backgroundColor: "#1a1d2e", color: "#00e5ff" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-accent)" }}
             title="Gọi video"
             aria-label="Gọi video"
           >
@@ -1443,7 +1443,7 @@ export default function ChatPanel({
             type="button"
             onClick={() => setShowInfoDrawer(true)}
             className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors hover:bg-white/10 cursor-pointer"
-            style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+            style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
             title="Thông tin hội thoại"
             aria-label="Thông tin hội thoại"
           >
@@ -1462,7 +1462,7 @@ export default function ChatPanel({
           }}
         >
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold flex items-center gap-1.5" style={{ color: "#9b94ff" }}>
+            <p className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--neardy-primary-soft)" }}>
               <span>👋</span> {peer.name} đã gửi lời mời kết bạn
             </p>
             {receivedRequest.message && (
@@ -1485,7 +1485,7 @@ export default function ChatPanel({
               disabled={handlingFriendRequest}
               onClick={handleAcceptFriendRequest}
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 active:scale-95 cursor-pointer flex items-center gap-1 shadow-md disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg, #6c63ff, #5b54e8)" }}
+              style={{ background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)" }}
             >
               {handlingFriendRequest ? "Đang xử lý..." : "Đồng ý"}
             </button>
@@ -1502,8 +1502,8 @@ export default function ChatPanel({
           className={`w-full py-2.5 px-4 flex items-center justify-center gap-2 text-xs font-semibold transition-colors ${friendRequested ? "cursor-default opacity-85" : "cursor-pointer hover:bg-[#22263d]"
             }`}
           style={{
-            backgroundColor: friendRequested ? "#141729" : "#1a1d2e",
-            color: friendRequested ? "#a0a8c8" : "#e8eaf2",
+            backgroundColor: friendRequested ? "#141729" : "var(--neardy-secondary)",
+            color: friendRequested ? "var(--neardy-fg-secondary)" : "var(--neardy-fg)",
             border: "none",
           }}
         >
@@ -1559,7 +1559,7 @@ export default function ChatPanel({
               }}
               className="flex-shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all hover:opacity-95 active:scale-95 cursor-pointer flex items-center gap-1 shadow-md"
               style={{
-                background: "linear-gradient(135deg, #ff4b72, #6c63ff)",
+                background: "linear-gradient(135deg, #ff4b72, var(--neardy-primary))",
                 color: "#fff",
               }}
             >
@@ -1578,7 +1578,7 @@ export default function ChatPanel({
         {/* Loading older messages indicator */}
         {loadingMore && (
           <div className="py-2.5 flex items-center justify-center gap-2">
-            <div className="w-4 h-4 rounded-full border-2 border-[#6c63ff] border-t-transparent animate-spin" />
+            <div className="w-4 h-4 rounded-full border-2 border-[var(--neardy-primary)] border-t-transparent animate-spin" />
             <span className="text-xs font-medium" style={{ color: "#8a94b8" }}>
               Đang tải tin nhắn cũ hơn...
             </span>
@@ -1591,7 +1591,7 @@ export default function ChatPanel({
               className="text-[11px] px-3 py-1 rounded-full inline-block font-medium"
               style={{
                 backgroundColor: "rgba(22, 25, 41, 0.7)",
-                color: "#6b74a0",
+                color: "var(--neardy-muted)",
                 border: "1px solid rgba(30, 34, 64, 0.6)",
               }}
             >
@@ -1603,7 +1603,7 @@ export default function ChatPanel({
         {messages.length === 0 && !initialLoading && (
           <div className="text-center py-12">
             <p className="text-3xl mb-3">👋</p>
-            <p className="text-sm font-semibold" style={{ color: "#e8eaf2" }}>
+            <p className="text-sm font-semibold" style={{ color: "var(--neardy-fg)" }}>
               Bắt đầu trò chuyện
             </p>
             <p className="text-xs mt-1" style={{ color: "#8a94b8" }}>
@@ -1714,13 +1714,13 @@ export default function ChatPanel({
             </div>
             <div
               className="px-4 py-3 rounded-2xl flex gap-1 items-center"
-              style={{ backgroundColor: "#161929", border: "1px solid #1e2240", borderBottomLeftRadius: "4px" }}
+              style={{ backgroundColor: "var(--neardy-card-2)", border: "1px solid var(--neardy-border)", borderBottomLeftRadius: "4px" }}
             >
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
                   className="w-1.5 h-1.5 rounded-full animate-bounce"
-                  style={{ backgroundColor: "#6b74a0", animationDelay: `${i * 150}ms` }}
+                  style={{ backgroundColor: "var(--neardy-muted)", animationDelay: `${i * 150}ms` }}
                 />
               ))}
             </div>
@@ -1730,8 +1730,8 @@ export default function ChatPanel({
           <div
             className="p-3.5 rounded-2xl flex items-center gap-3 slide-up my-2"
             style={{
-              backgroundColor: "#1a1d2e",
-              border: "1px solid #1e2240",
+              backgroundColor: "var(--neardy-secondary)",
+              border: "1px solid var(--neardy-border)",
             }}
           >
             <Avatar
@@ -1741,7 +1741,7 @@ export default function ChatPanel({
               photoUrl={peer.photoUrl}
             />
             <div className="flex-1 min-w-0">
-              <p className="text-xs leading-relaxed" style={{ color: "#e8eaf2" }}>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--neardy-fg)" }}>
                 <span className="font-bold text-white">{peer.name}</span> không nhận tin nhắn từ người lạ. Kết bạn ngay để gửi tin nhắn.
               </p>
             </div>
@@ -1762,14 +1762,14 @@ export default function ChatPanel({
       {showEmoji && (
         <div
           className="mx-4 mb-2 p-3 rounded-2xl grid grid-cols-8 gap-1 slide-up"
-          style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+          style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
         >
           {EMOJIS.map((e) => (
             <button
               key={e}
               type="button"
               onClick={() => sendEmoji(e)}
-              className="text-xl h-9 rounded-lg hover:bg-[#1a1d2e] transition-colors"
+              className="text-xl h-9 rounded-lg hover:bg-[var(--neardy-secondary)] transition-colors"
             >
               {e}
             </button>
@@ -1780,7 +1780,7 @@ export default function ChatPanel({
       {/* GIF Picker Overlay */}
       {showGifPicker && (
         <div
-          className="mx-4 mb-2 p-3 rounded-2xl bg-[#111320] border border-[#1e2240] shadow-2xl slide-up"
+          className="mx-4 mb-2 p-3 rounded-2xl bg-[var(--neardy-card)] border border-[var(--neardy-border)] shadow-2xl slide-up"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/5">
@@ -1831,7 +1831,7 @@ export default function ChatPanel({
             onClick={() => setShowAttachMenu(false)}
           />
           <div
-            className="fixed inset-x-0 bottom-0 z-50 bg-[#111320] border-t border-[#1e2240] rounded-t-3xl p-5 shadow-2xl animate-slide-up"
+            className="fixed inset-x-0 bottom-0 z-50 bg-[var(--neardy-card)] border-t border-[var(--neardy-border)] rounded-t-3xl p-5 shadow-2xl animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/5">
@@ -1856,7 +1856,7 @@ export default function ChatPanel({
                   setShowAttachMenu(false);
                   fileInputRef.current?.click();
                 }}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[#161929] hover:bg-[#1f233a] border border-[#1e2240] hover:border-indigo-500/50 transition-all group cursor-pointer"
+                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[var(--neardy-card-2)] hover:bg-[#1f233a] border border-[var(--neardy-border)] hover:border-indigo-500/50 transition-all group cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-md">
                   📁
@@ -1871,7 +1871,7 @@ export default function ChatPanel({
                   setShowAttachMenu(false);
                   handleSendLocation();
                 }}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[#161929] hover:bg-[#1f233a] border border-[#1e2240] hover:border-emerald-500/50 transition-all group cursor-pointer"
+                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[var(--neardy-card-2)] hover:bg-[#1f233a] border border-[var(--neardy-border)] hover:border-emerald-500/50 transition-all group cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-md">
                   📍
@@ -1886,7 +1886,7 @@ export default function ChatPanel({
                   setShowAttachMenu(false);
                   setShowGifPicker(true);
                 }}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[#161929] hover:bg-[#1f233a] border border-[#1e2240] hover:border-pink-500/50 transition-all group cursor-pointer"
+                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[var(--neardy-card-2)] hover:bg-[#1f233a] border border-[var(--neardy-border)] hover:border-pink-500/50 transition-all group cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-base font-black group-hover:scale-110 transition-transform shadow-md">
                   GIF
@@ -1901,7 +1901,7 @@ export default function ChatPanel({
                   setShowAttachMenu(false);
                   void startRecordingVoice();
                 }}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[#161929] hover:bg-[#1f233a] border border-[#1e2240] hover:border-rose-500/50 transition-all group cursor-pointer"
+                className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-[var(--neardy-card-2)] hover:bg-[#1f233a] border border-[var(--neardy-border)] hover:border-rose-500/50 transition-all group cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-md">
                   🎙️
@@ -1915,7 +1915,7 @@ export default function ChatPanel({
 
       {/* Bottom Chat Bar */}
       <div
-        className="w-full flex-shrink-0 px-4 py-3 flex items-center gap-2 relative border-t border-[#1e2240] bg-[#0d0f1a]"
+        className="w-full min-w-0 flex-shrink-0 px-2.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-1.5 sm:gap-2 relative border-t border-[var(--neardy-border)] bg-[var(--neardy-bg-elevated)]"
       >
         {/* Hidden inputs */}
         <input
@@ -1951,12 +1951,12 @@ export default function ChatPanel({
           type="button"
           onClick={() => mediaInputRef.current?.click()}
           disabled={!!uploading || recordingVoice}
-          className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-colors hover:bg-white/10 disabled:opacity-40"
-          style={{ backgroundColor: "#1a1d2e", color: "#a0a8c8" }}
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-colors hover:bg-white/10 disabled:opacity-40"
+          style={{ backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-fg-secondary)" }}
           title="Thư viện ảnh & video"
           aria-label="Thư viện ảnh & video"
         >
-          <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <circle cx="8.5" cy="8.5" r="1.5" />
             <path d="M21 15l-5-5L5 21" />
@@ -1972,10 +1972,10 @@ export default function ChatPanel({
             setShowGifPicker(false);
           }}
           disabled={recordingVoice}
-          className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 text-lg cursor-pointer transition-colors disabled:opacity-40"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center flex-shrink-0 text-base sm:text-lg cursor-pointer transition-colors disabled:opacity-40"
           style={{
-            backgroundColor: showEmoji ? "rgba(108,99,255,0.2)" : "#1a1d2e",
-            color: showEmoji ? "#9b94ff" : "#a0a8c8",
+            backgroundColor: showEmoji ? "rgba(108,99,255,0.2)" : "var(--neardy-secondary)",
+            color: showEmoji ? "var(--neardy-primary-soft)" : "var(--neardy-fg-secondary)",
           }}
           title="Biểu cảm Emoji"
           aria-label="Biểu cảm Emoji"
@@ -1992,17 +1992,17 @@ export default function ChatPanel({
             setShowGifPicker(false);
           }}
           disabled={recordingVoice}
-          className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-all hover:bg-white/10 disabled:opacity-40"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-all hover:bg-white/10 disabled:opacity-40"
           style={{
-            backgroundColor: showAttachMenu ? "rgba(108,99,255,0.25)" : "#1a1d2e",
-            color: showAttachMenu ? "#9b94ff" : "#a0a8c8",
+            backgroundColor: showAttachMenu ? "rgba(108,99,255,0.25)" : "var(--neardy-secondary)",
+            color: showAttachMenu ? "var(--neardy-primary-soft)" : "var(--neardy-fg-secondary)",
           }}
           title="Đính kèm & Mở rộng (+)"
           aria-label="Đính kèm & Mở rộng"
         >
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -2013,23 +2013,23 @@ export default function ChatPanel({
           </svg>
         </button>
 
-        {/* Input or Voice Recording Bar */}
+        {/* Input or Voice Recording Bar — send lives inside so it never clips off-screen */}
         {recordingVoice ? (
           <div
-            className="flex-1 flex items-center justify-between gap-3 px-4 py-2 rounded-2xl animate-fade-in"
+            className="flex-1 min-w-0 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-2xl animate-fade-in"
             style={{ backgroundColor: "rgba(239, 68, 68, 0.12)", border: "1px solid rgba(239, 68, 68, 0.3)" }}
           >
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-              <span className="text-xs font-bold text-red-400">Đang ghi âm</span>
-              <span className="text-xs font-mono text-gray-300">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
+              <span className="text-xs font-bold text-red-400 truncate">Đang ghi âm</span>
+              <span className="text-xs font-mono text-gray-300 flex-shrink-0">
                 {Math.floor(recordDuration / 60)
                   .toString()
                   .padStart(2, "0")}
                 :{(recordDuration % 60).toString().padStart(2, "0")}
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 type="button"
                 onClick={cancelVoiceRecording}
@@ -2049,8 +2049,8 @@ export default function ChatPanel({
           </div>
         ) : (
           <div
-            className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-2xl"
-            style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+            className="flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 pl-3 pr-1.5 sm:pl-4 sm:pr-2 py-1 sm:py-1.5 rounded-2xl"
+            style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
           >
             <input
               type="text"
@@ -2061,26 +2061,26 @@ export default function ChatPanel({
                 notifyTyping();
               }}
               onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-              className="flex-1 bg-transparent outline-none text-sm"
-              style={{ color: "#e8eaf2" }}
+              className="flex-1 min-w-0 bg-transparent outline-none text-sm py-1.5"
+              style={{ color: "var(--neardy-fg)" }}
             />
+            <button
+              type="button"
+              onClick={sendMessage}
+              disabled={!input.trim() || !!uploading}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-all disabled:opacity-50"
+              style={{
+                background: input.trim() ? "linear-gradient(135deg, var(--neardy-primary), #5b54e8)" : "var(--neardy-secondary)",
+                color: input.trim() ? "#fff" : "var(--neardy-muted)",
+              }}
+              aria-label="Gửi tin nhắn"
+              title="Gửi tin nhắn"
+            >
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path d="M22 2 11 13M22 2 15 22 11 13 2 9l20-7z" />
+              </svg>
+            </button>
           </div>
-        )}
-
-        {!recordingVoice && (
-          <button
-            onClick={sendMessage}
-            disabled={!input.trim() || !!uploading}
-            className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 cursor-pointer transition-all"
-            style={{
-              background: input.trim() ? "linear-gradient(135deg, #6c63ff, #5b54e8)" : "#1a1d2e",
-              color: input.trim() ? "#fff" : "#6b74a0",
-            }}
-          >
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path d="M22 2 11 13M22 2 15 22 11 13 2 9l20-7z" />
-            </svg>
-          </button>
         )}
       </div>
 
@@ -2136,7 +2136,7 @@ export default function ChatPanel({
       {showUnmatchModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
           <div
-            className="w-full max-w-sm rounded-3xl bg-[#111320] border border-[#1e2240] p-6 shadow-2xl space-y-4 text-center animate-slide-up"
+            className="w-full max-w-sm rounded-3xl bg-[var(--neardy-card)] border border-[var(--neardy-border)] p-6 shadow-2xl space-y-4 text-center animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-16 h-16 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center text-3xl mx-auto">
@@ -2177,7 +2177,7 @@ export default function ChatPanel({
       {showUnfriendModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
           <div
-            className="w-full max-w-sm rounded-3xl bg-[#111320] border border-[#1e2240] p-6 shadow-2xl space-y-4 text-center animate-slide-up"
+            className="w-full max-w-sm rounded-3xl bg-[var(--neardy-card)] border border-[var(--neardy-border)] p-6 shadow-2xl space-y-4 text-center animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto">

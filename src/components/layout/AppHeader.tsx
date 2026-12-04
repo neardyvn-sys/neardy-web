@@ -30,7 +30,7 @@ export default function AppHeader() {
   return (
     <header
       className="sticky top-0 z-20 px-4 pt-5 pb-3 flex-shrink-0"
-      style={{ background: "linear-gradient(to bottom, #0a0c14 85%, transparent)" }}
+      style={{ background: "var(--neardy-header-fade)" }}
     >
       <div className="max-w-md mx-auto flex items-center justify-between">
         <Logo size="md" />
@@ -39,8 +39,8 @@ export default function AppHeader() {
           className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all hover:opacity-80 active:scale-95"
           style={{
             backgroundColor: isProfileActive ? "rgba(108, 99, 255, 0.3)" : "rgba(108, 99, 255, 0.15)",
-            color: "#6c63ff",
-            border: `1px solid ${isProfileActive ? "#6c63ff" : "rgba(108, 99, 255, 0.3)"}`,
+            color: "var(--neardy-primary)",
+            border: `1px solid ${isProfileActive ? "var(--neardy-primary)" : "rgba(108, 99, 255, 0.3)"}`,
           }}
         >
           {user?.primaryPhoto ? (
@@ -66,7 +66,7 @@ export default function AppHeader() {
         </Link>
       </div>
       <div className="max-w-md mx-auto mt-2">
-        <h1 className="text-lg font-extrabold" style={{ color: "#e8eaf2" }}>
+        <h1 className="text-lg font-extrabold" style={{ color: "var(--neardy-fg)" }}>
           {title}
         </h1>
       </div>

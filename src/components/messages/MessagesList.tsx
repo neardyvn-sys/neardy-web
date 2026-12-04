@@ -67,8 +67,8 @@ export default function MessagesList() {
           className="mb-4 px-4 py-3 rounded-2xl flex items-center gap-2"
           style={{ backgroundColor: "rgba(108,99,255,0.1)", border: "1px solid rgba(108,99,255,0.2)" }}
         >
-          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: "#6c63ff" }} />
-          <span className="text-xs font-semibold" style={{ color: "#9b94ff" }}>
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: "var(--neardy-primary)" }} />
+          <span className="text-xs font-semibold" style={{ color: "var(--neardy-primary-soft)" }}>
             {totalUnread} tin nhắn chưa đọc
           </span>
         </div>
@@ -81,7 +81,7 @@ export default function MessagesList() {
               key={m.conversationId}
               onClick={() => router.push(`/messages/${m.userId}`)}
               className="w-full flex items-center gap-3 px-3 py-3.5 rounded-2xl transition-all card-hover"
-              style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}
+              style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}
             >
               <Avatar
                 initials={initialsFromName(m.displayName)}
@@ -92,18 +92,18 @@ export default function MessagesList() {
               />
               <div className="flex-1 min-w-0 text-left">
                 <div className="flex items-center justify-between mb-0.5 gap-2">
-                  <span className="font-bold text-sm truncate" style={{ color: "#e8eaf2" }}>
+                  <span className="font-bold text-sm truncate" style={{ color: "var(--neardy-fg)" }}>
                     {m.displayName}
                   </span>
                   {m.lastMessageAt && (
-                    <span className="text-xs flex-shrink-0" style={{ color: "#3a4060" }}>
+                    <span className="text-xs flex-shrink-0" style={{ color: "var(--neardy-muted-2)" }}>
                       {formatListTime(m.lastMessageAt)}
                     </span>
                   )}
                 </div>
                 <p
                   className="text-xs truncate"
-                  style={{ color: unread > 0 ? "#a0a8c8" : "#6b74a0" }}
+                  style={{ color: unread > 0 ? "var(--neardy-fg-secondary)" : "var(--neardy-muted)" }}
                 >
                   {m.lastMessage || "Đã kết nối · Nhắn tin ngay"}
                 </p>
@@ -111,7 +111,7 @@ export default function MessagesList() {
               {unread > 0 && (
                 <span
                   className="flex-shrink-0 min-w-5 h-5 px-1.5 rounded-full flex items-center justify-center text-xs font-bold"
-                  style={{ backgroundColor: "#6c63ff", color: "#fff" }}
+                  style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
                 >
                   {unread > 99 ? "99+" : unread}
                 </span>
@@ -123,10 +123,10 @@ export default function MessagesList() {
       {matches.length === 0 && (
         <div className="text-center py-20">
           <p className="text-4xl mb-3">💬</p>
-          <p className="text-sm font-semibold" style={{ color: "#6b74a0" }}>
+          <p className="text-sm font-semibold" style={{ color: "var(--neardy-muted)" }}>
             Chưa có cuộc trò chuyện nào
           </p>
-          <p className="text-xs mt-2" style={{ color: "#3a4060" }}>
+          <p className="text-xs mt-2" style={{ color: "var(--neardy-muted-2)" }}>
             Vào Quanh đây và nhấn Kết bạn để bắt đầu chat
           </p>
         </div>

@@ -71,11 +71,11 @@ export default function MatchesListSheet({ isOpen, onClose }: MatchesListSheetPr
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-lg max-h-[85vh] sm:max-h-[80vh] h-full flex flex-col bg-[#0d0f1a] border border-[#1e2240] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up"
+        className="w-full max-w-lg max-h-[85vh] sm:max-h-[80vh] h-full flex flex-col bg-[var(--neardy-bg-elevated)] border border-[var(--neardy-border)] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#1e2240] flex items-center justify-between bg-[#111320]">
+        <div className="px-5 py-4 border-b border-[var(--neardy-border)] flex items-center justify-between bg-[var(--neardy-card)]">
           <div className="flex items-center gap-2">
             <span className="text-xl">💖</span>
             <div>
@@ -97,7 +97,7 @@ export default function MatchesListSheet({ isOpen, onClose }: MatchesListSheetPr
 
         {/* Search Bar */}
         {matches.length > 3 && (
-          <div className="px-4 py-2.5 border-b border-[#1e2240]/50 bg-[#0d0f1a]">
+          <div className="px-4 py-2.5 border-b border-[var(--neardy-border)]/50 bg-[var(--neardy-bg-elevated)]">
             <input
               type="text"
               value={search}
@@ -131,7 +131,7 @@ export default function MatchesListSheet({ isOpen, onClose }: MatchesListSheetPr
             filteredMatches.map((item) => (
               <div
                 key={item.match_id}
-                className="p-3 rounded-2xl bg-[#131627] border border-[#1e2240] hover:border-[#2a2f52] transition-all flex items-center justify-between gap-3"
+                className="p-3 rounded-2xl bg-[#131627] border border-[var(--neardy-border)] hover:border-[#2a2f52] transition-all flex items-center justify-between gap-3"
               >
                 {/* User Info */}
                 <div
@@ -169,7 +169,7 @@ export default function MatchesListSheet({ isOpen, onClose }: MatchesListSheetPr
                         {item.display_name}
                       </h4>
                       {item.online && (
-                        <span className="text-[10px] text-[#00e5ff] font-semibold">● Online</span>
+                        <span className="text-[10px] text-[var(--neardy-accent)] font-semibold">● Online</span>
                       )}
                     </div>
 
@@ -186,7 +186,7 @@ export default function MatchesListSheet({ isOpen, onClose }: MatchesListSheetPr
                       onClose();
                       router.push(`/messages/${item.user_id}`);
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#ff4b72] to-[#6c63ff] text-white text-xs font-bold shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#ff4b72] to-[var(--neardy-primary)] text-white text-xs font-bold shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
                   >
                     <span>💬</span> Nhắn tin
                   </button>

@@ -117,27 +117,27 @@ export default function PersonalInfoPage() {
   const computedAge = calculateAgeFromBirthDate(birthDate);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#0a0c14", color: "#e8eaf2" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       {/* Top Header */}
       <div
         className="flex items-center gap-3 px-4 py-4 flex-shrink-0"
-        style={{ borderBottom: "1px solid #1e2240", backgroundColor: "#0d0f1a" }}
+        style={{ borderBottom: "1px solid var(--neardy-border)", backgroundColor: "var(--neardy-bg-elevated)" }}
       >
         <button
           type="button"
           onClick={() => router.push("/profile")}
           className="p-1 rounded-xl"
-          style={{ color: "#6b74a0" }}
+          style={{ color: "var(--neardy-muted)" }}
         >
           <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path d="M19 12H5M12 5l-7 7 7 7" />
           </svg>
         </button>
-        <span className="font-extrabold text-base" style={{ color: "#e8eaf2" }}>
+        <span className="font-extrabold text-base" style={{ color: "var(--neardy-fg)" }}>
           Thông tin cá nhân
         </span>
         {saving && (
-          <span className="ml-auto text-xs animate-pulse" style={{ color: "#9b94ff" }}>
+          <span className="ml-auto text-xs animate-pulse" style={{ color: "var(--neardy-primary-soft)" }}>
             Đang lưu…
           </span>
         )}
@@ -166,8 +166,8 @@ export default function PersonalInfoPage() {
         ) : (
           <form onSubmit={handleSave} className="space-y-5">
             {/* Tên hiển thị */}
-            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
-              <label className="block text-xs font-bold" style={{ color: "#a0a8c8" }}>
+            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
+              <label className="block text-xs font-bold" style={{ color: "var(--neardy-fg-secondary)" }}>
                 TÊN HIỂN THỊ
               </label>
               <input
@@ -176,22 +176,22 @@ export default function PersonalInfoPage() {
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="Nhập tên hiển thị..."
                 className="w-full bg-transparent border-b outline-none py-2 text-sm font-semibold transition-colors"
-                style={{ borderColor: "#1e2240", color: "#e8eaf2" }}
+                style={{ borderColor: "var(--neardy-border)", color: "var(--neardy-fg)" }}
                 required
               />
-              <p className="text-[11px]" style={{ color: "#6b74a0" }}>
+              <p className="text-[11px]" style={{ color: "var(--neardy-muted)" }}>
                 Tên này sẽ hiển thị với bạn bè và những người xung quanh trên Neardy.
               </p>
             </div>
 
             {/* Ngày sinh */}
-            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
+            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
               <div className="flex justify-between items-center">
-                <label className="block text-xs font-bold" style={{ color: "#a0a8c8" }}>
+                <label className="block text-xs font-bold" style={{ color: "var(--neardy-fg-secondary)" }}>
                   NGÀY SINH
                 </label>
                 {computedAge !== null && (
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-md" style={{ backgroundColor: "rgba(108,99,255,0.15)", color: "#9b94ff" }}>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-md" style={{ backgroundColor: "rgba(108,99,255,0.15)", color: "var(--neardy-primary-soft)" }}>
                     {computedAge} tuổi
                   </span>
                 )}
@@ -201,14 +201,14 @@ export default function PersonalInfoPage() {
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
                 className="w-full bg-transparent border-b outline-none py-2 text-sm font-semibold transition-colors"
-                style={{ borderColor: "#1e2240", color: "#e8eaf2" }}
+                style={{ borderColor: "var(--neardy-border)", color: "var(--neardy-fg)" }}
                 required
               />
             </div>
 
             {/* Giới tính */}
-            <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
-              <label className="block text-xs font-bold" style={{ color: "#a0a8c8" }}>
+            <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
+              <label className="block text-xs font-bold" style={{ color: "var(--neardy-fg-secondary)" }}>
                 GIỚI TÍNH CỦA BẠN
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -223,11 +223,11 @@ export default function PersonalInfoPage() {
                       style={
                         selected
                           ? {
-                              background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                              background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                               color: "#fff",
                               boxShadow: "0 4px 12px rgba(108,99,255,0.3)",
                             }
-                          : { backgroundColor: "#1a1d2e", color: "#6b74a0" }
+                          : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)" }
                       }
                     >
                       {opt.label}
@@ -238,8 +238,8 @@ export default function PersonalInfoPage() {
             </div>
 
             {/* Sở thích / Tìm kiếm */}
-            <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
-              <label className="block text-xs font-bold" style={{ color: "#a0a8c8" }}>
+            <div className="p-4 rounded-2xl space-y-3" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
+              <label className="block text-xs font-bold" style={{ color: "var(--neardy-fg-secondary)" }}>
                 SỞ THÍCH / ĐỐI TƯỢNG MUỐN KẾT BẠN
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -255,10 +255,10 @@ export default function PersonalInfoPage() {
                         selected
                           ? {
                               backgroundColor: "rgba(0,229,255,0.15)",
-                              color: "#00e5ff",
+                              color: "var(--neardy-accent)",
                               border: "1px solid rgba(0,229,255,0.3)",
                             }
-                          : { backgroundColor: "#1a1d2e", color: "#6b74a0", border: "1px solid transparent" }
+                          : { backgroundColor: "var(--neardy-secondary)", color: "var(--neardy-muted)", border: "1px solid transparent" }
                       }
                     >
                       {opt.label}
@@ -266,14 +266,14 @@ export default function PersonalInfoPage() {
                   );
                 })}
               </div>
-              <p className="text-[11px]" style={{ color: "#6b74a0" }}>
+              <p className="text-[11px]" style={{ color: "var(--neardy-muted)" }}>
                 Chọn một hoặc nhiều giới tính bạn muốn tìm kiếm trên bản đồ Gần đây.
               </p>
             </div>
 
             {/* Tiểu sử */}
-            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "#111320", border: "1px solid #1e2240" }}>
-              <label className="block text-xs font-bold" style={{ color: "#a0a8c8" }}>
+            <div className="p-4 rounded-2xl space-y-2" style={{ backgroundColor: "var(--neardy-card)", border: "1px solid var(--neardy-border)" }}>
+              <label className="block text-xs font-bold" style={{ color: "var(--neardy-fg-secondary)" }}>
                 TIỂU SỬ / GIỚI THIỆU
               </label>
               <textarea
@@ -282,7 +282,7 @@ export default function PersonalInfoPage() {
                 placeholder="Viết đôi dòng giới thiệu bản thân..."
                 rows={3}
                 className="w-full bg-transparent border rounded-xl p-3 text-sm outline-none resize-none transition-colors"
-                style={{ borderColor: "#1e2240", color: "#e8eaf2", backgroundColor: "#0d0f1a" }}
+                style={{ borderColor: "var(--neardy-border)", color: "var(--neardy-fg)", backgroundColor: "var(--neardy-bg-elevated)" }}
               />
             </div>
 
@@ -292,7 +292,7 @@ export default function PersonalInfoPage() {
               disabled={saving}
               className="w-full py-4 rounded-2xl text-sm font-bold transition-all"
               style={{
-                background: "linear-gradient(135deg, #6c63ff, #5b54e8)",
+                background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
                 color: "#fff",
                 boxShadow: "0 4px 20px rgba(108,99,255,0.4)",
                 opacity: saving ? 0.7 : 1,
