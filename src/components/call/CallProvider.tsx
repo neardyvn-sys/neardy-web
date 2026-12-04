@@ -50,7 +50,7 @@ interface ActiveCall {
   startedAt: number;
 }
 
-type ConnStatus = "idle" | "connecting" | "connected" | "failed";
+type ConnStatus = "idle" | "connecting" | "connected" | "reconnecting" | "failed";
 
 interface CallContextValue {
   phase: CallPhase;
@@ -74,6 +74,7 @@ interface CallContextValue {
   endCall: () => void;
   toggleMute: () => void;
   toggleCamera: () => void;
+  switchCamera: () => void;
   mediaError: MediaErrorKind | null;
   retryMedia: () => void;
 }
@@ -385,7 +386,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
               applyLocalEvent("ice_failure");
               setConnStatus("failed");
             } else if (state === "disconnected") {
-              setConnStatus("connecting");
+              setConnStatus("reconnecting");
               clearDisconnectTimer();
               disconnectTimerRef.current = setTimeout(() => {
                 if (!callRef.current) return;
@@ -490,11 +491,14 @@ export function CallProvider({ children }: { children: ReactNode }) {
       if (type === "call.invite") {
         const fromUserId = String(msg.from_user_id || "");
         if (!fromUserId || fromUserId === myId) return;
-        if (callRef.current) return;
-
         const callId = String(msg.call_id || "");
         const conversationId = String(msg.conversation_id || "");
         if (!callId || !conversationId) return;
+        // Prevent duplicate incoming UI (WS + push deep-link race).
+        if (callRef.current) {
+          if (callRef.current.callId === callId) return;
+          return;
+        }
 
         void (async () => {
           let peer: CallPeer;
@@ -633,33 +637,229 @@ export function CallProvider({ children }: { children: ReactNode }) {
     });
   }, [call?.callId, call?.phase, call?.role, call?.callType]);
 
-  // Browser close / tab hide while in a call
+  // Only hang up on true document unload — NOT when the PWA is backgrounded.
+  // Mobile pagehide often fires on app switch; ending the call there breaks PWA calls.
   useEffect(() => {
-    const onPageHide = () => {
+    const signalUnloadHangup = () => {
       const current = callRef.current;
       if (!current) return;
       applyLocalEvent("browser_close");
       sendSignaling({
-        type: current.fsmState === "ringing" ? (current.role === "caller" ? "call.cancel" : "call.reject") : "call.end",
+        type:
+          current.fsmState === "ringing"
+            ? current.role === "caller"
+              ? "call.cancel"
+              : "call.reject"
+            : "call.end",
         call_id: current.callId,
         conversation_id: current.conversationId,
         target_user_id: current.peer.id,
       });
     };
+
+    const onPageHide = (event: PageTransitionEvent) => {
+      // bfcache / background: keep call state; media may suspend until resume.
+      if (event.persisted) return;
+      // If the document is still the active browsing context being hidden briefly,
+      // prefer visibility handlers over hangup.
+      if (document.visibilityState === "hidden" && !event.persisted) {
+        // Heuristic: beforeunload + pagehide without a subsequent freeze often means leave.
+        // We only hang up from beforeunload to avoid killing backgrounded PWAs.
+        return;
+      }
+    };
+
+    const onBeforeUnload = () => {
+      signalUnloadHangup();
+    };
+
     window.addEventListener("pagehide", onPageHide);
-    return () => window.removeEventListener("pagehide", onPageHide);
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
   }, [applyLocalEvent, sendSignaling]);
 
-  // Signaling WS drop during an active call
+  // App lifecycle: foreground/background — refresh ICE UI and re-sync call from API.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== "visible") return;
+      const current = callRef.current;
+      if (!current) return;
+
+      const pcState = sessionRef.current?.getConnectionState?.() ?? "idle";
+      if (current.phase === "active") {
+        if (pcState === "connected") {
+          setConnStatus("connected");
+        } else if (pcState === "connecting" || pcState === "disconnected") {
+          setConnStatus("reconnecting");
+        } else if (pcState === "failed" || pcState === "closed") {
+          setConnStatus("failed");
+        }
+      }
+
+      void (async () => {
+        try {
+          const remote = await callsApi.get(current.callId);
+          const terminal = ["rejected", "cancelled", "missed", "failed", "ended"];
+          if (terminal.includes(remote.status)) {
+            endingRef.current = true;
+            resetCall(
+              remote.status === "ended" || remote.status === "failed"
+                ? "Cuộc gọi đã kết thúc"
+                : remote.status === "rejected"
+                  ? "Cuộc gọi đã bị từ chối"
+                  : "Cuộc gọi không còn hiệu lực",
+            );
+            return;
+          }
+          if (
+            current.role === "callee" &&
+            current.phase === "incoming" &&
+            (remote.status === "accepted" ||
+              remote.status === "connecting" ||
+              remote.status === "connected")
+          ) {
+            // Answered elsewhere — clear local ringing UI.
+            endingRef.current = true;
+            resetCall("Cuộc gọi đã được trả lời trên thiết bị khác");
+          }
+        } catch {
+          // Network blip on resume — keep local UI; WS will catch up.
+        }
+      })();
+    };
+
+    const onOnline = () => {
+      if (callRef.current?.phase === "active") {
+        setConnStatus((prev) => (prev === "connected" ? prev : "reconnecting"));
+      }
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("pageshow", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("pageshow", onVisibility);
+    };
+  }, [resetCall]);
+
+  // Deep-link / push open: /?incoming_call=<id> restores ringing UI from backend state.
+  useEffect(() => {
+    if (!user) return;
+    if (callRef.current || pendingRef.current) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const callId = params.get("incoming_call");
+    if (!callId) return;
+
+    // Clear query so refresh does not re-trigger.
+    params.delete("incoming_call");
+    const next = `${window.location.pathname}${params.toString() ? `?${params}` : ""}${window.location.hash}`;
+    window.history.replaceState({}, "", next);
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const remote = await callsApi.get(callId);
+        if (cancelled) return;
+        if (remote.callee_id !== user.id) return;
+        if (remote.status !== "ringing") {
+          setNotice(
+            remote.status === "ended" || remote.status === "cancelled" || remote.status === "missed"
+              ? "Cuộc gọi đã hết hạn"
+              : remote.status === "accepted" || remote.status === "connected" || remote.status === "connecting"
+                ? "Cuộc gọi đã được trả lời"
+                : "Cuộc gọi không khả dụng",
+          );
+          return;
+        }
+        if (callRef.current) return;
+
+        let peer: CallPeer;
+        try {
+          peer = await loadPeer(remote.caller_id);
+        } catch {
+          peer = { id: remote.caller_id, name: "Người gọi", avatar: "?" };
+        }
+        if (cancelled || callRef.current) return;
+
+        setCall({
+          phase: "incoming",
+          fsmState: "ringing",
+          callId: remote.id,
+          conversationId: remote.conversation_id || "",
+          callType: parseCallType(remote.type),
+          role: "callee",
+          peer,
+          startedAt: Date.now(),
+        });
+      } catch {
+        setNotice("Không tải được trạng thái cuộc gọi");
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user, loadPeer]);
+
+  // Service worker → client message when user taps an incoming-call notification.
+  useEffect(() => {
+    if (!user || !("serviceWorker" in navigator)) return;
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data || {};
+      if (data.type !== "neardy_incoming_call") return;
+      const payload = data.payload || {};
+      const callId = String(payload.call_id || "");
+      if (!callId) return;
+      if (callRef.current) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("incoming_call", callId);
+      window.history.replaceState({}, "", url.toString());
+      // Trigger restore via a soft reload of search handling:
+      void callsApi.get(callId).then(async (remote) => {
+        if (callRef.current) return;
+        if (remote.callee_id !== user.id || remote.status !== "ringing") return;
+        let peer: CallPeer;
+        try {
+          peer = await loadPeer(remote.caller_id);
+        } catch {
+          peer = { id: remote.caller_id, name: payload.caller_name || "Người gọi", avatar: "?" };
+        }
+        if (callRef.current) return;
+        setCall({
+          phase: "incoming",
+          fsmState: "ringing",
+          callId: remote.id,
+          conversationId: remote.conversation_id || String(payload.conversation_id || ""),
+          callType: parseCallType(remote.type || payload.call_type),
+          role: "callee",
+          peer,
+          startedAt: Date.now(),
+        });
+      }).catch(() => undefined);
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+    return () => navigator.serviceWorker.removeEventListener("message", onMessage);
+  }, [user, loadPeer]);
+
+  // Signaling WS drop during an active call — wait longer for PWA resume/reconnect.
   useEffect(() => {
     if (!call || !user) return;
     if (chatWsReady) return;
     if (call.fsmState === "ringing") return; // ring path has its own timeout
+    setConnStatus((prev) => (prev === "connected" || prev === "connecting" || prev === "reconnecting" ? "reconnecting" : prev));
     const t = setTimeout(() => {
-      if (!callRef.current || chatWsReady) return;
+      if (!callRef.current) return;
+      // AppProvider reconnects WS; only hang up if still down after grace.
+      if (chatWsReady) return;
       applyLocalEvent("ws_disconnect");
       hangupAndReset("Mất kết nối realtime", false);
-    }, 3000);
+    }, 12_000);
     return () => clearTimeout(t);
   }, [chatWsReady, call, user, applyLocalEvent, hangupAndReset]);
 
@@ -682,15 +882,14 @@ export function CallProvider({ children }: { children: ReactNode }) {
 
       const callType: CallType = params.callType === "video" ? "video" : "audio";
 
+      // Presence is advisory: invite + Web Push still fire so offline/background callees can open the PWA.
       try {
         const presence = await presenceApi.get(params.targetUserId);
         if (!presence.online) {
-          setNotice(`${params.peer.name} đang offline`);
-          return false;
+          setNotice(`${params.peer.name} có thể đang offline — vẫn gửi lời mời`);
         }
       } catch {
-        setNotice("Không kiểm tra được trạng thái online");
-        return false;
+        // Continue — push may still deliver.
       }
 
       setPendingOutgoing({ ...params, callType });
@@ -783,6 +982,14 @@ export function CallProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const switchCamera = useCallback(() => {
+    const current = callRef.current;
+    if (!current || current.phase !== "active" || current.callType !== "video") return;
+    void sessionRef.current?.switchCamera().catch(() => {
+      setNotice("Không đổi được camera trên thiết bị này");
+    });
+  }, []);
+
   const devices = devicesForCall(call?.callType ?? pendingOutgoing?.callType);
 
   const value = useMemo<CallContextValue>(
@@ -803,6 +1010,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       endCall,
       toggleMute,
       toggleCamera,
+      switchCamera,
       mediaError,
       retryMedia,
     }),
@@ -820,6 +1028,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       endCall,
       toggleMute,
       toggleCamera,
+      switchCamera,
       retryMedia,
     ],
   );
@@ -852,6 +1061,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
           onEnd={endCall}
           onToggleMute={toggleMute}
           onToggleCamera={toggleCamera}
+          onSwitchCamera={switchCamera}
           onRetryMedia={retryMedia}
         />
       )}

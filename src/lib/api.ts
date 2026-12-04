@@ -609,9 +609,38 @@ export const webrtcApi = {
   iceServers: () => api<IceServersResponse>("/api/webrtc/ice-servers"),
 };
 
+export type CallRecord = {
+  id: string;
+  caller_id: string;
+  callee_id: string;
+  type: string;
+  status: string;
+  conversation_id?: string | null;
+  started_at?: string | null;
+  answered_at?: string | null;
+  ended_at?: string | null;
+  duration_seconds?: number | null;
+  end_reason?: string | null;
+};
+
 /** @deprecated use webrtcApi.iceServers */
 export const callsApi = {
   iceConfig: () => webrtcApi.iceServers(),
+  get: (id: string) => api<CallRecord>(`/v1/calls/${id}`),
+};
+
+export const pushApi = {
+  vapidPublicKey: () => api<{ public_key: string }>("/v1/push/vapid-public-key"),
+  subscribe: (body: { endpoint: string; keys: { p256dh: string; auth: string } }) =>
+    api<{ ok: boolean }>("/v1/push/subscriptions", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  unsubscribe: (endpoint: string) =>
+    api<{ ok: boolean }>("/v1/push/subscriptions", {
+      method: "DELETE",
+      body: JSON.stringify({ endpoint }),
+    }),
 };
 
 export type PresenceStatus = {

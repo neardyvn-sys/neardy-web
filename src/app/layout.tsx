@@ -1,15 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CallProvider } from "@/components/call/CallProvider";
+import { PwaRegister } from "@/components/pwa/PwaRegister";
 import { AppProvider } from "@/components/providers/AppProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { buildMetadata, SITE_NAME } from "@/lib/seo";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...buildMetadata(),
   title: {
     default: buildMetadata().title as string,
     template: `%s | ${SITE_NAME}`,
+  },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: SITE_NAME,
+  },
+  applicationName: SITE_NAME,
+  metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -41,7 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <ThemeProvider>
           <AppProvider>
-            <CallProvider>{children}</CallProvider>
+            <CallProvider>
+              <PwaRegister />
+              {children}
+            </CallProvider>
           </AppProvider>
         </ThemeProvider>
       </body>

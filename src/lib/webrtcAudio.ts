@@ -205,6 +205,71 @@ export class MediaCallSession {
     }
   }
 
+  /**
+   * Switch between user/environment cameras on mobile. Preserves mute/cameraOff flags.
+   * No-op when the session has no video.
+   */
+  async switchCamera(): Promise<void> {
+    if (!this.pc || !this.localStream || !this.withVideo || this.closed) return;
+
+    const current = this.localStream.getVideoTracks()[0];
+    const currentFacing =
+      (current?.getSettings?.().facingMode as string | undefined) ||
+      (current?.getConstraints?.().facingMode as string | undefined) ||
+      "user";
+    const nextFacing = currentFacing === "environment" ? "user" : "environment";
+
+    let nextStream: MediaStream;
+    try {
+      nextStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: { exact: nextFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+      });
+    } catch {
+      nextStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: nextFacing,
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+      });
+    }
+
+    const nextTrack = nextStream.getVideoTracks()[0];
+    if (!nextTrack) {
+      nextStream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    nextTrack.enabled = !this.cameraOff;
+
+    const sender = this.pc.getSenders().find((s) => s.track?.kind === "video");
+    if (sender) {
+      await sender.replaceTrack(nextTrack);
+    }
+
+    if (current) {
+      this.localStream.removeTrack(current);
+      current.stop();
+    }
+    this.localStream.addTrack(nextTrack);
+    // Stop leftover audio-less stream container tracks except the one we keep.
+    for (const t of nextStream.getTracks()) {
+      if (t.id !== nextTrack.id) t.stop();
+    }
+    this.cbs.onLocalStream(this.localStream);
+  }
+
+  /** Best-effort ICE connection state for resume/lifecycle UI. */
+  getConnectionState(): RTCPeerConnectionState | "idle" {
+    if (!this.pc) return "idle";
+    return this.pc.connectionState;
+  }
+
   cleanup() {
     if (this.closed) return;
     this.closed = true;

@@ -317,6 +317,7 @@ export default function CallOverlay({
   onEnd,
   onToggleMute,
   onToggleCamera,
+  onSwitchCamera,
   onRetryMedia,
 }: {
   phase: CallPhase;
@@ -326,7 +327,7 @@ export default function CallOverlay({
   elapsedSec: number;
   muted?: boolean;
   cameraOff?: boolean;
-  connStatus?: "idle" | "connecting" | "connected" | "failed";
+  connStatus?: "idle" | "connecting" | "connected" | "reconnecting" | "failed";
   localStream?: MediaStream | null;
   remoteStream?: MediaStream | null;
   mediaError?: MediaErrorKind | null;
@@ -338,6 +339,7 @@ export default function CallOverlay({
   onEnd: () => void;
   onToggleMute?: () => void;
   onToggleCamera?: () => void;
+  onSwitchCamera?: () => void;
   onRetryMedia?: () => void;
 }) {
   const ringing = phase === "outgoing" || phase === "incoming";
@@ -357,9 +359,11 @@ export default function CallOverlay({
             ? formatDuration(elapsedSec)
             : connStatus === "failed"
               ? "Kết nối thất bại"
-              : isVideo
-                ? "Đang kết nối video…"
-                : "Đang kết nối âm thanh…";
+              : connStatus === "reconnecting"
+                ? "Đang kết nối lại…"
+                : isVideo
+                  ? "Đang kết nối video…"
+                  : "Đang kết nối âm thanh…";
 
   const subtitle =
     showMediaPanel
@@ -375,7 +379,9 @@ export default function CallOverlay({
                 ? isVideo
                   ? "Video đang hoạt động"
                   : "Âm thanh đang hoạt động"
-                : "Thiết lập WebRTC…"
+                : connStatus === "reconnecting"
+                  ? "Mạng hoặc ứng dụng vừa tạm dừng — đang khôi phục"
+                  : "Thiết lập WebRTC…"
         : phase === "incoming"
           ? isVideo
             ? "Khi chấp nhận, trình duyệt sẽ hỏi quyền camera và microphone"
@@ -403,7 +409,7 @@ export default function CallOverlay({
         <div className="flex flex-col items-center text-center w-full">
           {!showVideoStage && (
             <div className="relative mb-6">
-              {(ringing || (phase === "active" && connStatus === "connecting" && !showMediaPanel)) && (
+              {(ringing || (phase === "active" && (connStatus === "connecting" || connStatus === "reconnecting") && !showMediaPanel)) && (
                 <>
                   <span
                     className="absolute inset-0 rounded-full animate-ping opacity-20"
@@ -479,7 +485,11 @@ export default function CallOverlay({
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
               <p className="text-sm font-medium" style={{ color: "var(--neardy-fg-secondary)" }}>
-                {connStatus === "connected" ? "Đang nói chuyện" : "Kết nối peer…"}
+                {connStatus === "connected"
+                  ? "Đang nói chuyện"
+                  : connStatus === "reconnecting"
+                    ? "Đang kết nối lại…"
+                    : "Kết nối peer…"}
               </p>
             </div>
           )}
@@ -574,6 +584,21 @@ export default function CallOverlay({
                           <rect x="1" y="5" width="15" height="14" rx="2" />
                         </svg>
                       )
+                    }
+                  />
+                )}
+                {isVideo && (
+                  <ActionButton
+                    label="Đổi cam"
+                    variant="neutral"
+                    onClick={() => onSwitchCamera?.()}
+                    icon={
+                      <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path d="M17 2v4h4" />
+                        <path d="M3 12a9 9 0 0 1 15-6.7L21 6" />
+                        <path d="M7 22v-4H3" />
+                        <path d="M21 12a9 9 0 0 1-15 6.7L3 18" />
+                      </svg>
                     }
                   />
                 )}
