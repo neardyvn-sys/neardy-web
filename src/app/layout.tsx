@@ -1,12 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CallProvider } from "@/components/call/CallProvider";
 import { AppProvider } from "@/components/providers/AppProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { buildMetadata, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Neardy — Tìm quanh đây",
-  description: "Khám phá người xung quanh bạn với Neardy",
+  ...buildMetadata(),
+  title: {
+    default: buildMetadata().title as string,
+    template: `%s | ${SITE_NAME}`,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0a0c14" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f5fb" },
+  ],
+  width: "device-width",
+  initialScale: 1,
 };
 
 const themeBootScript = `

@@ -386,7 +386,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           <Field label="Email đã đăng ký" icon={<MailIcon />}>
             <input
               type="email"
-              placeholder="ban@email.com"
+              placeholder="tenban@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-transparent outline-none text-sm"
@@ -615,7 +615,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
         <Field label="Email" icon={<MailIcon />}>
           <input
             type="email"
-            placeholder="ban@email.com"
+            placeholder="tenban@gmail.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-transparent outline-none text-sm"

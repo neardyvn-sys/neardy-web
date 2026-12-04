@@ -78,6 +78,10 @@ function loadGoogleScript(): Promise<void> {
   });
 }
 
+function labelForMode(mode: "login" | "register") {
+  return mode === "register" ? "Đăng ký bằng Google" : "Đăng nhập bằng Google";
+}
+
 export default function GoogleSignInButton({
   onSuccess,
   onError,
@@ -91,6 +95,7 @@ export default function GoogleSignInButton({
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() ?? "";
+  const label = labelForMode(mode);
 
   onSuccessRef.current = onSuccess;
   onErrorRef.current = onError;
@@ -136,7 +141,7 @@ export default function GoogleSignInButton({
         });
 
         buttonRef.current.innerHTML = "";
-        const width = Math.min(Math.max(buttonRef.current.offsetWidth || 340, 260), 380);
+        const width = Math.min(Math.max(buttonRef.current.offsetWidth || 340, 260), 400);
         window.google.accounts.id.renderButton(buttonRef.current, {
           theme: theme === "light" ? "outline" : "filled_black",
           size: "large",
@@ -160,7 +165,6 @@ export default function GoogleSignInButton({
     };
   }, [clientId, disabled, mode, theme]);
 
-  // If clientId is not provided in env, display styled manual button with prompt instruction
   if (!clientId) {
     return (
       <button
@@ -174,23 +178,42 @@ export default function GoogleSignInButton({
         className="w-full py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2.5 transition-all hover:bg-opacity-80 active:scale-[0.99]"
         style={{
           backgroundColor: "var(--neardy-card)",
-          color: "#c0c7e2",
+          color: "var(--neardy-fg-secondary)",
           border: "1px solid var(--neardy-border)",
         }}
       >
         <GoogleIcon />
-        <span>{mode === "register" ? "Đăng ký với Google" : "Tiếp tục với Google"}</span>
+        <span>{label}</span>
       </button>
     );
   }
 
   return (
     <div className="space-y-2 w-full">
-      <div
-        ref={buttonRef}
-        className="flex min-h-[44px] w-full items-center justify-center overflow-hidden"
-        aria-busy={loading || !ready}
-      />
+      {/*
+        Visible Vietnamese label underneath; official Google button sits on top
+        (opacity 0) so clicks still hit Google's secure iframe.
+      */}
+      <div className="relative w-full min-h-[48px]">
+        <div
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center gap-2.5 rounded-full px-4"
+          style={{
+            backgroundColor: theme === "light" ? "var(--neardy-card)" : "#111",
+            color: "var(--neardy-fg)",
+            border: "1px solid var(--neardy-border)",
+          }}
+          aria-hidden
+        >
+          <GoogleIcon />
+          <span className="text-sm font-semibold">{label}</span>
+        </div>
+        <div
+          ref={buttonRef}
+          className="relative z-10 flex min-h-[48px] w-full items-center justify-center overflow-hidden opacity-0"
+          aria-label={label}
+          aria-busy={loading || !ready}
+        />
+      </div>
       {loading && (
         <p className="text-center text-xs" style={{ color: "var(--neardy-primary-soft)" }}>
           Đang xác thực tài khoản Google…
@@ -202,7 +225,7 @@ export default function GoogleSignInButton({
 
 function GoogleIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
       <path
         fill="#4285F4"
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"

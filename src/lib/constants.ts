@@ -14,18 +14,18 @@ export const AVATAR_COLORS = [
 export const FEATURES = [
   {
     icon: "📍",
-    title: "Khám phá xung quanh",
-    desc: "Tìm những người đang ở gần bạn theo thời gian thực",
+    title: "Tìm quanh đây theo GPS",
+    desc: "Tìm quanh đây những người đang ở gần bạn theo thời gian thực",
   },
   {
     icon: "💬",
-    title: "Kết nối ngay lập tức",
-    desc: "Nhắn tin và kết bạn chỉ trong vài giây",
+    title: "Tìm quanh đây giao lưu",
+    desc: "Nhắn tin, kết bạn và giao lưu với người quanh đây chỉ trong vài giây",
   },
   {
     icon: "🎯",
-    title: "Lọc theo sở thích",
-    desc: "Chỉ hiện người online hoặc tìm kiếm theo tên",
+    title: "Lọc khoảng cách & đối tượng",
+    desc: "Lọc theo khoảng cách, độ tuổi, giới tính; xem người online hoặc tìm theo tên",
   },
 ];
 

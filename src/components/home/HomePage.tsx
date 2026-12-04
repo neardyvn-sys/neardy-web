@@ -10,19 +10,22 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
       <AmbientBackground />
 
-      <nav className="relative z-10 flex items-center justify-between px-6 py-5 max-w-4xl mx-auto w-full">
-        <Logo size="md" />
-        <div className="flex items-center gap-3">
+      <nav className="relative z-10 flex items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 max-w-4xl mx-auto w-full min-w-0">
+        <div className="min-w-0 flex-shrink">
+          <Logo size="sm" className="sm:hidden" />
+          <Logo size="md" className="hidden sm:flex" />
+        </div>
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           <Link
             href="/login"
-            className="text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
+            className="text-xs sm:text-sm font-semibold px-2.5 sm:px-4 py-2 rounded-xl transition-colors whitespace-nowrap"
             style={{ color: "var(--neardy-fg-secondary)" }}
           >
             Đăng nhập
           </Link>
           <Link
             href="/register"
-            className="text-sm font-semibold px-5 py-2 rounded-xl transition-all"
+            className="text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2 rounded-xl transition-all whitespace-nowrap"
             style={{ backgroundColor: "var(--neardy-primary)", color: "#fff" }}
           >
             Thử ngay
@@ -71,7 +74,7 @@ export default function HomePage() {
         </div>
 
         <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-4 max-w-xl">
-          Khám phá người{" "}
+          Tìm quanh đây —{" "}
           <span
             style={{
               background: "linear-gradient(135deg, var(--neardy-primary), var(--neardy-accent))",
@@ -79,11 +82,13 @@ export default function HomePage() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            xung quanh bạn
+            giao lưu gần bạn
           </span>
         </h1>
-        <p className="text-base max-w-sm mb-10" style={{ color: "var(--neardy-fg-secondary)" }}>
-          Neardy dùng GPS để tìm những người đang ở gần bạn nhất — kết nối thật, gặp gỡ thật.
+        <p className="text-base max-w-md mb-10" style={{ color: "var(--neardy-fg-secondary)" }}>
+          Neardy giúp bạn <strong style={{ color: "var(--neardy-fg)" }}>tìm quanh đây</strong> và{" "}
+          <strong style={{ color: "var(--neardy-fg)" }}>tìm quanh đây giao lưu</strong> với người
+          đang ở gần — kết nối thật, gặp gỡ thật theo GPS.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -108,7 +113,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative z-10 px-6 pb-20 max-w-4xl mx-auto w-full">
+      <section className="relative z-10 px-6 pb-12 max-w-4xl mx-auto w-full">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {FEATURES.map((f) => (
             <div
@@ -128,8 +133,93 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="relative z-10 text-center pb-8 text-xs" style={{ color: "#2e3454" }}>
-        © 2026 Neardy · Tìm quanh đây
+      <section
+        className="relative z-10 px-6 pb-20 max-w-3xl mx-auto w-full"
+        aria-labelledby="seo-about-heading"
+      >
+        <div className="text-center mb-10">
+          <p
+            className="text-[11px] font-bold tracking-[0.2em] uppercase mb-3"
+            style={{ color: "var(--neardy-primary-soft)" }}
+          >
+            Neardy khác gì
+          </p>
+          <h2
+            id="seo-about-heading"
+            className="text-2xl sm:text-3xl font-extrabold leading-snug mb-3"
+            style={{ color: "var(--neardy-fg)" }}
+          >
+            Vì sao chọn Neardy
+            <br className="hidden sm:block" /> để tìm quanh đây?
+          </h2>
+          <p className="text-sm max-w-md mx-auto" style={{ color: "var(--neardy-muted)" }}>
+            Ba lý do ngắn — đủ để bắt đầu kết nối người thật quanh bạn.
+          </p>
+        </div>
+
+        <ol className="relative space-y-0">
+          {/* vertical guide line */}
+          <span
+            className="absolute left-[19px] top-3 bottom-3 w-px hidden sm:block"
+            style={{
+              background:
+                "linear-gradient(to bottom, var(--neardy-primary), var(--neardy-accent), transparent)",
+              opacity: 0.45,
+            }}
+            aria-hidden
+          />
+          {[
+            {
+              n: "01",
+              title: "Tìm quanh đây theo vị trí thật",
+              body: "Biết ai đang ở gần bạn ngay lúc này — làm quen nhanh trong khu phố, trường học hay chỗ làm.",
+            },
+            {
+              n: "02",
+              title: "Tìm quanh đây giao lưu",
+              body: "Nhắn tin, gọi audio/video và mở rộng vòng kết nối quanh nơi bạn sống — không chỉ lướt hồ sơ xa xôi.",
+            },
+            {
+              n: "03",
+              title: "Gần gũi & có kiểm soát",
+              body: "Lọc khoảng cách, hiện người online, ưu tiên kết nối thật với trải nghiệm an toàn hơn.",
+            },
+          ].map((item, i) => (
+            <li
+              key={item.n}
+              className="relative flex gap-4 sm:gap-5 py-5 sm:py-6 slide-up"
+              style={{
+                animationDelay: `${0.08 * i}s`,
+                borderBottom:
+                  i < 2 ? "1px solid color-mix(in srgb, var(--neardy-border) 80%, transparent)" : "none",
+              }}
+            >
+              <div
+                className="relative z-10 flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center text-[11px] font-extrabold tracking-wide"
+                style={{
+                  background:
+                    "linear-gradient(145deg, color-mix(in srgb, var(--neardy-primary) 28%, transparent), color-mix(in srgb, var(--neardy-accent) 12%, transparent))",
+                  color: "var(--neardy-primary-soft)",
+                  border: "1px solid color-mix(in srgb, var(--neardy-primary) 35%, transparent)",
+                }}
+              >
+                {item.n}
+              </div>
+              <div className="min-w-0 pt-0.5">
+                <h3 className="text-base font-extrabold mb-1.5" style={{ color: "var(--neardy-fg)" }}>
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--neardy-fg-secondary)" }}>
+                  {item.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <footer className="relative z-10 text-center pb-8 text-xs" style={{ color: "var(--neardy-muted-2)" }}>
+        © 2026 Neardy · Tìm quanh đây · Tìm quanh đây giao lưu · neardy.vn
       </footer>
     </div>
   );
