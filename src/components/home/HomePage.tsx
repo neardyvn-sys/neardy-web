@@ -34,40 +34,69 @@ export default function HomePage() {
       </nav>
 
       <section className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 py-16">
-        <div className="relative w-40 h-40 flex items-center justify-center mb-10">
-          {[1, 2, 3].map((i) => (
+        <div className="relative w-44 h-44 flex items-center justify-center mb-10">
+          {/* Expanding radar rings */}
+          {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="absolute rounded-full border"
+              className="radar-ring absolute rounded-full border"
               style={{
-                width: `${i * 44}px`,
-                height: `${i * 44}px`,
-                borderColor: `rgba(108,99,255,${0.35 - i * 0.08})`,
+                width: "132px",
+                height: "132px",
+                borderColor: "rgba(108,99,255,0.45)",
+                animationDelay: `${i * 1.05}s`,
               }}
             />
           ))}
+          {/* Soft static guides */}
+          {[1, 2, 3].map((i) => (
+            <div
+              key={`guide-${i}`}
+              className="absolute rounded-full border pointer-events-none"
+              style={{
+                width: `${i * 44}px`,
+                height: `${i * 44}px`,
+                borderColor: `rgba(108,99,255,${0.22 - i * 0.04})`,
+              }}
+            />
+          ))}
+          {/* Sweep beam */}
+          <div
+            className="radar-sweep absolute inset-0 rounded-full pointer-events-none"
+            style={{
+              background:
+                "conic-gradient(from 0deg, transparent 0deg, rgba(108,99,255,0.22) 40deg, transparent 75deg)",
+              maskImage: "radial-gradient(circle, transparent 18%, black 19%, black 68%, transparent 69%)",
+              WebkitMaskImage:
+                "radial-gradient(circle, transparent 18%, black 19%, black 68%, transparent 69%)",
+            }}
+            aria-hidden
+          />
+          {/* Nearby user dots */}
           {[
-            { top: "20%", left: "68%", color: "var(--neardy-primary)" },
-            { top: "58%", left: "75%", color: "var(--neardy-accent)" },
-            { top: "72%", left: "38%", color: "#a78bfa" },
-            { top: "30%", left: "22%", color: "var(--neardy-accent)" },
+            { top: "18%", left: "66%", color: "var(--neardy-primary)", delay: "0s" },
+            { top: "56%", left: "74%", color: "var(--neardy-accent)", delay: "0.45s" },
+            { top: "70%", left: "36%", color: "#a78bfa", delay: "0.9s" },
+            { top: "28%", left: "20%", color: "var(--neardy-accent)", delay: "1.3s" },
           ].map((dot, i) => (
             <div
               key={i}
-              className="absolute w-3 h-3 rounded-full"
+              className="float-dot absolute w-3 h-3 rounded-full"
               style={{
                 top: dot.top,
                 left: dot.left,
                 backgroundColor: dot.color,
-                boxShadow: `0 0 8px ${dot.color}`,
+                boxShadow: `0 0 10px ${dot.color}`,
+                animationDelay: dot.delay,
               }}
             />
           ))}
+          {/* Center pin */}
           <div
-            className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center"
+            className="pin-breathe relative z-10 w-9 h-9 rounded-full flex items-center justify-center"
             style={{ backgroundColor: "var(--neardy-primary)" }}
           >
-            <svg width="14" height="14" fill="white" viewBox="0 0 24 24">
+            <svg width="15" height="15" fill="white" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
             </svg>
           </div>
