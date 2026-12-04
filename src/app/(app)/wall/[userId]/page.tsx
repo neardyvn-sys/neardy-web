@@ -226,8 +226,8 @@ export default function UserWallPage() {
 
   return (
     <div className="min-h-screen pb-16" style={{ backgroundColor: "var(--neardy-bg)", color: "var(--neardy-fg)" }}>
-      {/* Cover Banner */}
-      <div className="relative h-48 w-full transition-all" style={coverBgStyle}>
+      {/* Cover Banner — keep below profile header so action buttons aren't clipped */}
+      <div className="relative z-0 h-48 w-full overflow-hidden transition-all" style={coverBgStyle}>
         <div
           className="absolute inset-0"
           style={{ background: "linear-gradient(to bottom, rgba(10,12,20,0.3) 0%, rgba(10,12,20,0.85) 100%)" }}
@@ -245,10 +245,10 @@ export default function UserWallPage() {
       </div>
 
       {/* Main Profile Info Header */}
-      <div className="max-w-md mx-auto px-4">
-        <div className="flex items-end justify-between -mt-12 mb-3">
+      <div className="relative z-20 max-w-md mx-auto px-4">
+        <div className="flex items-end justify-between gap-3 -mt-12 mb-3">
           <div
-            className="cursor-pointer"
+            className="cursor-pointer flex-shrink-0"
             onClick={() => {
               if (photo) {
                 setViewerMedia({
@@ -268,17 +268,17 @@ export default function UserWallPage() {
             />
           </div>
 
-          {/* Action buttons */}
-          <div className="flex items-center gap-2 pb-1">
+          {/* Action buttons — above cover, wrap on narrow screens */}
+          <div className="relative z-20 flex flex-wrap items-center justify-end gap-2 pb-1 min-w-0">
             {match && (
               <button
                 type="button"
                 onClick={() => router.push(`/messages/${userId}`)}
-                className="px-3.5 py-2 rounded-2xl text-xs font-bold transition-all hover:opacity-90 flex items-center gap-1.5"
+                className="px-3 py-2 rounded-2xl text-xs font-bold transition-all hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap shadow-md backdrop-blur-md"
                 style={{
-                  backgroundColor: "rgba(108,99,255,0.15)",
+                  backgroundColor: "rgba(108,99,255,0.22)",
                   color: "#a5b4fc",
-                  border: "1px solid rgba(108,99,255,0.3)",
+                  border: "1px solid rgba(108,99,255,0.35)",
                 }}
               >
                 💬 Nhắn tin
@@ -306,11 +306,11 @@ export default function UserWallPage() {
                     router.push(`/messages/${userId}`);
                   }
                 }}
-                className="w-9 h-9 rounded-2xl flex items-center justify-center text-xs font-bold transition-all hover:opacity-90"
+                className="w-9 h-9 rounded-2xl flex items-center justify-center text-xs font-bold transition-all hover:opacity-90 shadow-md backdrop-blur-md flex-shrink-0"
                 style={{
-                  backgroundColor: "rgba(34,197,94,0.15)",
+                  backgroundColor: "rgba(34,197,94,0.22)",
                   color: "#4ade80",
-                  border: "1px solid rgba(34,197,94,0.3)",
+                  border: "1px solid rgba(34,197,94,0.35)",
                 }}
                 title="Gọi điện"
               >
@@ -321,13 +321,13 @@ export default function UserWallPage() {
             <button
               type="button"
               onClick={() => void toggleFriend(userId)}
-              className="px-4 py-2 rounded-2xl text-xs font-bold transition-all shadow-md active:scale-95"
+              className="px-3.5 py-2 rounded-2xl text-xs font-bold transition-all shadow-md active:scale-95 whitespace-nowrap flex-shrink-0"
               style={
                 isFriend
                   ? {
-                      backgroundColor: "rgba(34,197,94,0.15)",
+                      backgroundColor: "rgba(34,197,94,0.22)",
                       color: "#4ade80",
-                      border: "1px solid rgba(34,197,94,0.3)",
+                      border: "1px solid rgba(34,197,94,0.35)",
                     }
                   : {
                       background: "linear-gradient(135deg, var(--neardy-primary), #5b54e8)",
