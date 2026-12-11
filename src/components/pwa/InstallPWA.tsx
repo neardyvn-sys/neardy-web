@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   IOS_INSTALL_DISMISS_KEY,
   detectInstallPlatform,
@@ -108,50 +109,62 @@ export default function InstallPWA({
     );
   }
 
-  const iosGuide = showIosGuide ? (
-    <div
-      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6"
-      style={{ backgroundColor: "rgba(5,7,14,0.72)" }}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Hướng dẫn cài trên iPhone"
-      onClick={() => setShowIosGuide(false)}
-    >
-      <div
-        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl px-6 pt-5 pb-8"
-        style={{ backgroundColor: "var(--neardy-bg-elevated)", border: "1px solid var(--neardy-border)" }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-extrabold" style={{ color: "var(--neardy-fg)" }}>
-            Thêm Neardy vào Màn hình chính
-          </h3>
-          <button type="button" onClick={() => setShowIosGuide(false)} className="text-xs font-semibold" style={{ color: "var(--neardy-muted)" }}>
-            Đóng
-          </button>
-        </div>
-        <ol className="space-y-3 text-sm" style={{ color: "var(--neardy-fg-secondary)" }}>
-          <li>
-            <strong style={{ color: "var(--neardy-fg)" }}>1.</strong> Mở Neardy bằng{" "}
-            <strong style={{ color: "var(--neardy-fg)" }}>Safari</strong>
-            {!iosSafari ? " (đang không phải Safari)" : ""}.
-          </li>
-          <li>
-            <strong style={{ color: "var(--neardy-fg)" }}>2.</strong> Chạm nút{" "}
-            <strong style={{ color: "var(--neardy-fg)" }}>Chia sẻ</strong> (ô có mũi tên lên).
-          </li>
-          <li>
-            <strong style={{ color: "var(--neardy-fg)" }}>3.</strong> Chọn{" "}
-            <strong style={{ color: "var(--neardy-fg)" }}>Thêm vào Màn hình chính</strong>.
-          </li>
-          <li>
-            <strong style={{ color: "var(--neardy-fg)" }}>4.</strong> Chạm{" "}
-            <strong style={{ color: "var(--neardy-fg)" }}>Thêm</strong>.
-          </li>
-        </ol>
-      </div>
-    </div>
-  ) : null;
+  const iosGuide =
+    showIosGuide && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6"
+            style={{ backgroundColor: "rgba(5, 7, 14, 0.65)" }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Hướng dẫn cài trên iPhone"
+            onClick={() => setShowIosGuide(false)}
+          >
+            <div
+              className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl px-6 pt-5 pb-8 shadow-2xl"
+              style={{
+                backgroundColor: "var(--neardy-card)",
+                border: "1px solid var(--neardy-border)",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-base font-extrabold" style={{ color: "var(--neardy-fg)" }}>
+                  Thêm Neardy vào Màn hình chính
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowIosGuide(false)}
+                  className="text-xs font-semibold"
+                  style={{ color: "var(--neardy-muted)" }}
+                >
+                  Đóng
+                </button>
+              </div>
+              <ol className="space-y-3 text-sm" style={{ color: "var(--neardy-fg-secondary)" }}>
+                <li>
+                  <strong style={{ color: "var(--neardy-fg)" }}>1.</strong> Mở Neardy bằng{" "}
+                  <strong style={{ color: "var(--neardy-fg)" }}>Safari</strong>
+                  {!iosSafari ? " (đang không phải Safari)" : ""}.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--neardy-fg)" }}>2.</strong> Chạm nút{" "}
+                  <strong style={{ color: "var(--neardy-fg)" }}>Chia sẻ</strong> (ô có mũi tên lên).
+                </li>
+                <li>
+                  <strong style={{ color: "var(--neardy-fg)" }}>3.</strong> Chọn{" "}
+                  <strong style={{ color: "var(--neardy-fg)" }}>Thêm vào Màn hình chính</strong>.
+                </li>
+                <li>
+                  <strong style={{ color: "var(--neardy-fg)" }}>4.</strong> Chạm{" "}
+                  <strong style={{ color: "var(--neardy-fg)" }}>Thêm</strong>.
+                </li>
+              </ol>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
 
   if (variant === "banner") {
     const showIosBanner = platform === "ios" && !bannerHidden;
