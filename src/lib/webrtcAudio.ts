@@ -5,6 +5,7 @@ import {
   isMediaSupported,
   mediaErrorToCode,
 } from "@/lib/microphone";
+import { LightVideoFilterProcessor, type VideoFilterId } from "@/lib/videoFilters";
 
 export type IceCandidatePayload = {
   candidate: string;
@@ -30,6 +31,7 @@ export type MediaCallStartOptions = {
 
 export class MediaCallSession {
   private pc: RTCPeerConnection | null = null;
+  /** Preview / local UI stream (audio + outbound video). */
   private localStream: MediaStream | null = null;
   private remoteStream: MediaStream | null = null;
   private pendingRemoteCandidates: RTCIceCandidateInit[] = [];
@@ -39,6 +41,13 @@ export class MediaCallSession {
   private cameraOff = false;
   private withVideo = false;
   private readonly cbs: MediaCallSessionCallbacks;
+
+  private audioTracks: MediaStreamTrack[] = [];
+  private cameraTrack: MediaStreamTrack | null = null;
+  private outboundVideoTrack: MediaStreamTrack | null = null;
+  private filterId: VideoFilterId = "none";
+  private filterProc: LightVideoFilterProcessor | null = null;
+  private facingMode: "user" | "environment" = "user";
 
   constructor(cbs: MediaCallSessionCallbacks) {
     this.cbs = cbs;
@@ -50,6 +59,10 @@ export class MediaCallSession {
 
   get isCameraOff() {
     return this.cameraOff;
+  }
+
+  getVideoFilter(): VideoFilterId {
+    return this.filterId;
   }
 
   getLocalStream() {
@@ -65,8 +78,9 @@ export class MediaCallSession {
       throw new Error(mediaErrorToCode("insecure_context", this.withVideo));
     }
 
+    let raw: MediaStream;
     try {
-      this.localStream = await navigator.mediaDevices.getUserMedia({
+      raw = await navigator.mediaDevices.getUserMedia({
         audio: true,
         video: this.withVideo
           ? {
@@ -81,24 +95,32 @@ export class MediaCallSession {
     }
 
     if (this.closed) {
-      this.stopLocalTracks();
+      raw.getTracks().forEach((t) => t.stop());
       this.cbs.onLocalStream(null);
       return;
     }
 
-    for (const track of this.localStream.getAudioTracks()) {
+    this.audioTracks = raw.getAudioTracks();
+    this.cameraTrack = raw.getVideoTracks()[0] ?? null;
+    this.facingMode = "user";
+
+    for (const track of this.audioTracks) {
       track.enabled = !this.muted;
     }
-    for (const track of this.localStream.getVideoTracks()) {
-      track.enabled = !this.cameraOff;
+    if (this.cameraTrack) {
+      this.cameraTrack.enabled = !this.cameraOff;
     }
-    this.cbs.onLocalStream(this.localStream);
+
+    await this.applyOutboundVideo(this.cameraTrack);
 
     const pc = new RTCPeerConnection({ iceServers });
     this.pc = pc;
 
-    for (const track of this.localStream.getTracks()) {
-      pc.addTrack(track, this.localStream);
+    for (const track of this.audioTracks) {
+      pc.addTrack(track, this.localStream || raw);
+    }
+    if (this.outboundVideoTrack) {
+      pc.addTrack(this.outboundVideoTrack, this.localStream || raw);
     }
 
     pc.onicecandidate = (ev) => {
@@ -191,33 +213,40 @@ export class MediaCallSession {
 
   setMuted(muted: boolean) {
     this.muted = muted;
-    if (!this.localStream) return;
-    for (const track of this.localStream.getAudioTracks()) {
+    for (const track of this.audioTracks) {
       track.enabled = !muted;
     }
   }
 
   setCameraEnabled(enabled: boolean) {
     this.cameraOff = !enabled;
-    if (!this.localStream) return;
-    for (const track of this.localStream.getVideoTracks()) {
-      track.enabled = enabled;
+    if (this.cameraTrack) this.cameraTrack.enabled = enabled;
+    if (this.outboundVideoTrack) this.outboundVideoTrack.enabled = enabled;
+  }
+
+  /** Apply a lightweight beauty / blur / color filter to the outbound local video. */
+  async setVideoFilter(filterId: VideoFilterId): Promise<void> {
+    if (!this.withVideo || this.closed) return;
+    if (this.filterId === filterId) return;
+    const wasFiltered = this.filterId !== "none";
+    const needsFilter = filterId !== "none";
+    this.filterId = filterId;
+
+    // Hot-swap inside the existing canvas pipeline when possible.
+    if (wasFiltered && needsFilter && this.filterProc) {
+      this.filterProc.setFilter(filterId);
+      return;
     }
+    await this.applyOutboundVideo(this.cameraTrack, true);
   }
 
   /**
-   * Switch between user/environment cameras on mobile. Preserves mute/cameraOff flags.
-   * No-op when the session has no video.
+   * Switch between user/environment cameras on mobile. Preserves mute/cameraOff/filter.
    */
   async switchCamera(): Promise<void> {
-    if (!this.pc || !this.localStream || !this.withVideo || this.closed) return;
+    if (!this.pc || !this.withVideo || this.closed) return;
 
-    const current = this.localStream.getVideoTracks()[0];
-    const currentFacing =
-      (current?.getSettings?.().facingMode as string | undefined) ||
-      (current?.getConstraints?.().facingMode as string | undefined) ||
-      "user";
-    const nextFacing = currentFacing === "environment" ? "user" : "environment";
+    const nextFacing = this.facingMode === "environment" ? "user" : "environment";
 
     let nextStream: MediaStream;
     try {
@@ -245,23 +274,24 @@ export class MediaCallSession {
       nextStream.getTracks().forEach((t) => t.stop());
       return;
     }
+
+    const prevCamera = this.cameraTrack;
+    this.cameraTrack = nextTrack;
+    this.facingMode = nextFacing;
     nextTrack.enabled = !this.cameraOff;
 
-    const sender = this.pc.getSenders().find((s) => s.track?.kind === "video");
-    if (sender) {
-      await sender.replaceTrack(nextTrack);
-    }
+    await this.applyOutboundVideo(nextTrack, true);
 
-    if (current) {
-      this.localStream.removeTrack(current);
-      current.stop();
+    if (prevCamera) {
+      try {
+        prevCamera.stop();
+      } catch {
+        // ignore
+      }
     }
-    this.localStream.addTrack(nextTrack);
-    // Stop leftover audio-less stream container tracks except the one we keep.
     for (const t of nextStream.getTracks()) {
       if (t.id !== nextTrack.id) t.stop();
     }
-    this.cbs.onLocalStream(this.localStream);
   }
 
   /** Best-effort ICE connection state for resume/lifecycle UI. */
@@ -296,6 +326,7 @@ export class MediaCallSession {
       this.pc = null;
     }
 
+    this.stopFilter();
     this.stopLocalTracks();
     this.localStream = null;
     this.cbs.onLocalStream(null);
@@ -309,11 +340,72 @@ export class MediaCallSession {
     this.cbs.onRemoteStream(null);
   }
 
-  private stopLocalTracks() {
-    if (!this.localStream) return;
-    for (const track of this.localStream.getTracks()) {
-      track.stop();
+  private async applyOutboundVideo(camera: MediaStreamTrack | null, replaceSender = false) {
+    const prevProc = this.filterProc;
+    this.filterProc = null;
+
+    let outbound: MediaStreamTrack | null = camera;
+    if (camera && this.filterId !== "none") {
+      try {
+        const next = new LightVideoFilterProcessor();
+        outbound = await next.start(camera, this.filterId);
+        outbound.enabled = !this.cameraOff;
+        this.filterProc = next;
+      } catch {
+        outbound = camera;
+        this.filterId = "none";
+      }
     }
+
+    this.outboundVideoTrack = outbound;
+    this.publishLocalPreview();
+
+    if (replaceSender && this.pc && outbound) {
+      const videoSender = this.pc.getSenders().find((s) => s.track?.kind === "video");
+      if (videoSender) {
+        await videoSender.replaceTrack(outbound);
+      } else {
+        this.pc.addTrack(outbound, this.localStream || new MediaStream([outbound]));
+      }
+    }
+
+    // Stop previous canvas pipeline after the sender has the new track.
+    if (prevProc) prevProc.stop();
+  }
+
+  private publishLocalPreview() {
+    const stream = new MediaStream();
+    for (const t of this.audioTracks) stream.addTrack(t);
+    if (this.outboundVideoTrack) stream.addTrack(this.outboundVideoTrack);
+    this.localStream = stream;
+    this.cbs.onLocalStream(stream);
+  }
+
+  private stopFilter() {
+    if (this.filterProc) {
+      this.filterProc.stop();
+      this.filterProc = null;
+    }
+  }
+
+  private stopLocalTracks() {
+    for (const track of this.audioTracks) {
+      try {
+        track.stop();
+      } catch {
+        // ignore
+      }
+    }
+    this.audioTracks = [];
+    if (this.cameraTrack) {
+      try {
+        this.cameraTrack.stop();
+      } catch {
+        // ignore
+      }
+      this.cameraTrack = null;
+    }
+    this.outboundVideoTrack = null;
   }
 
   private async flushPendingCandidates() {

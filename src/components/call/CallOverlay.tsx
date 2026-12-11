@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import Avatar from "@/components/ui/Avatar";
 import type { MediaErrorKind } from "@/lib/microphone";
 import type { CallPeer, CallPhase, CallRole, CallType } from "@/lib/types";
+import { VIDEO_FILTERS, type VideoFilterId } from "@/lib/videoFilters";
 
 const RING_SECONDS = 30;
 
@@ -318,6 +319,8 @@ export default function CallOverlay({
   onToggleMute,
   onToggleCamera,
   onSwitchCamera,
+  videoFilter = "none",
+  onVideoFilterChange,
   onRetryMedia,
 }: {
   phase: CallPhase;
@@ -340,6 +343,8 @@ export default function CallOverlay({
   onToggleMute?: () => void;
   onToggleCamera?: () => void;
   onSwitchCamera?: () => void;
+  videoFilter?: VideoFilterId;
+  onVideoFilterChange?: (id: VideoFilterId) => void;
   onRetryMedia?: () => void;
 }) {
   const ringing = phase === "outgoing" || phase === "incoming";
@@ -494,6 +499,34 @@ export default function CallOverlay({
             </div>
           )}
         </div>
+
+        {!showMediaPanel && phase === "active" && isVideo && !cameraOff && (
+          <div className="w-full mt-6 -mb-2">
+            <p className="text-[11px] mb-2 text-center" style={{ color: "var(--neardy-muted-2)" }}>
+              Filter
+            </p>
+            <div className="flex gap-2 overflow-x-auto pb-1 px-1 justify-start sm:justify-center scrollbar-none">
+              {VIDEO_FILTERS.map((f) => {
+                const active = videoFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => onVideoFilterChange?.(f.id)}
+                    className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-opacity"
+                    style={{
+                      backgroundColor: active ? "var(--neardy-primary)" : "var(--neardy-card)",
+                      color: active ? "#fff" : "var(--neardy-fg-secondary)",
+                      border: `1px solid ${active ? "var(--neardy-primary)" : "var(--neardy-border)"}`,
+                    }}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {!showMediaPanel && (
           <div className="flex items-center justify-center gap-6 sm:gap-10 mt-8 w-full pb-safe flex-wrap">

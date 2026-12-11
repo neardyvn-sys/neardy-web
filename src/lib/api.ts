@@ -643,6 +643,22 @@ export const pushApi = {
     }),
 };
 
+export const contactApi = {
+  submit: (body: {
+    name: string;
+    email: string;
+    topic: string;
+    body: string;
+    website?: string;
+    started_at?: number;
+  }) =>
+    api<{ ok: boolean; id?: string }>("/v1/contact", {
+      method: "POST",
+      auth: false,
+      body: JSON.stringify(body),
+    }),
+};
+
 export type PresenceStatus = {
   user_id: string;
   online: boolean;

@@ -111,13 +111,12 @@ export default function HomePage() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            giao lưu gần bạn
+            kết nối gần bạn
           </span>
         </h1>
         <p className="text-base max-w-md mb-10" style={{ color: "var(--neardy-fg-secondary)" }}>
-          Neardy giúp bạn <strong style={{ color: "var(--neardy-fg)" }}>tìm quanh đây</strong> và{" "}
-          <strong style={{ color: "var(--neardy-fg)" }}>tìm quanh đây giao lưu</strong> với người
-          đang ở gần — kết nối thật, gặp gỡ thật theo GPS.
+          Neardy giúp bạn <strong style={{ color: "var(--neardy-fg)" }}>tìm quanh đây</strong> những
+          người đang ở gần — nhắn tin, kết bạn và gặp gỡ theo khoảng cách gần bạn.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -200,12 +199,12 @@ export default function HomePage() {
           {[
             {
               n: "01",
-              title: "Tìm quanh đây theo vị trí thật",
-              body: "Biết ai đang ở gần bạn ngay lúc này — làm quen nhanh trong khu phố, trường học hay chỗ làm.",
+              title: "Theo khoảng cách gần bạn",
+              body: "Thấy người đang ở gần theo khoảng cách ước lượng — làm quen nhanh trong khu phố, trường học hay chỗ làm. Không hiện tọa độ chính xác.",
             },
             {
               n: "02",
-              title: "Tìm quanh đây giao lưu",
+              title: "Chat & gọi với người gần bạn",
               body: "Nhắn tin, gọi audio/video và mở rộng vòng kết nối quanh nơi bạn sống — không chỉ lướt hồ sơ xa xôi.",
             },
             {
@@ -247,8 +246,22 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <footer className="relative z-10 text-center pb-8 text-xs" style={{ color: "var(--neardy-muted-2)" }}>
-        © 2026 Neardy · Tìm quanh đây · Tìm quanh đây giao lưu · neardy.vn
+      <footer className="relative z-10 text-center pb-8 text-xs space-y-2" style={{ color: "var(--neardy-muted-2)" }}>
+        <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 px-4">
+          <Link href="/privacy" className="hover:underline" style={{ color: "var(--neardy-muted)" }}>
+            Bảo mật
+          </Link>
+          <Link href="/terms" className="hover:underline" style={{ color: "var(--neardy-muted)" }}>
+            Điều khoản
+          </Link>
+          <Link href="/community" className="hover:underline" style={{ color: "var(--neardy-muted)" }}>
+            Cộng đồng
+          </Link>
+          <Link href="/contact" className="hover:underline" style={{ color: "var(--neardy-muted)" }}>
+            Liên hệ
+          </Link>
+        </div>
+        <p>© 2026 Neardy · Tìm quanh đây · Kết nối gần bạn · neardy.vn</p>
       </footer>
     </div>
   );

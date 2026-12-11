@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/components/providers/AppProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
@@ -255,6 +256,13 @@ export default function ProfilePanel() {
             )}
           </button>
         ))}
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] px-2" style={{ color: "var(--neardy-muted-2)" }}>
+        <Link href="/privacy" className="hover:underline">Bảo mật</Link>
+        <Link href="/terms" className="hover:underline">Điều khoản</Link>
+        <Link href="/community" className="hover:underline">Cộng đồng</Link>
+        <Link href="/contact" className="hover:underline">Liên hệ</Link>
       </div>
 
       <button

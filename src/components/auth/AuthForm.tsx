@@ -713,6 +713,18 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           {isLogin ? "Đăng ký" : "Đăng nhập"}
         </button>
       </p>
+
+      <p className="text-center text-[11px] mt-4 px-2 leading-relaxed" style={{ color: "var(--neardy-muted-2)" }}>
+        {isLogin ? "Tiếp tục nghĩa là bạn đồng ý với " : "Bằng việc đăng ký, bạn đồng ý với "}
+        <a href="/terms" className="underline" style={{ color: "var(--neardy-muted)" }}>
+          Điều khoản
+        </a>
+        {" và "}
+        <a href="/privacy" className="underline" style={{ color: "var(--neardy-muted)" }}>
+          Chính sách bảo mật
+        </a>
+        .
+      </p>
     </AuthShell>
   );
 }

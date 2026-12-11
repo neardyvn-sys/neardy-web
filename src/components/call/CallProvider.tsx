@@ -29,6 +29,7 @@ import {
   type MediaErrorKind,
 } from "@/lib/microphone";
 import { MediaCallSession } from "@/lib/webrtcAudio";
+import type { VideoFilterId } from "@/lib/videoFilters";
 import type { CallPhase, CallRole, CallType, CallPeer } from "@/lib/types";
 import { initialsFromName } from "@/lib/types";
 
@@ -75,6 +76,8 @@ interface CallContextValue {
   toggleMute: () => void;
   toggleCamera: () => void;
   switchCamera: () => void;
+  videoFilter: VideoFilterId;
+  setVideoFilter: (id: VideoFilterId) => void;
   mediaError: MediaErrorKind | null;
   retryMedia: () => void;
 }
@@ -122,6 +125,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [muted, setMuted] = useState(false);
   const [cameraOff, setCameraOff] = useState(false);
+  const [videoFilter, setVideoFilterState] = useState<VideoFilterId>("none");
   const [connStatus, setConnStatus] = useState<ConnStatus>("idle");
   const [mediaError, setMediaError] = useState<MediaErrorKind | null>(null);
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
@@ -196,6 +200,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
     setRemoteStream(null);
     setMuted(false);
     setCameraOff(false);
+    setVideoFilterState("none");
     setConnStatus("idle");
     setMediaError(null);
     if (remoteAudioRef.current) {
@@ -990,6 +995,16 @@ export function CallProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const setVideoFilter = useCallback((id: VideoFilterId) => {
+    const current = callRef.current;
+    if (!current || current.phase !== "active" || current.callType !== "video") return;
+    setVideoFilterState(id);
+    void sessionRef.current?.setVideoFilter(id).catch(() => {
+      setVideoFilterState("none");
+      setNotice("Không áp dụng được filter trên thiết bị này");
+    });
+  }, []);
+
   const devices = devicesForCall(call?.callType ?? pendingOutgoing?.callType);
 
   const value = useMemo<CallContextValue>(
@@ -1011,6 +1026,8 @@ export function CallProvider({ children }: { children: ReactNode }) {
       toggleMute,
       toggleCamera,
       switchCamera,
+      videoFilter,
+      setVideoFilter,
       mediaError,
       retryMedia,
     }),
@@ -1018,6 +1035,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       call,
       muted,
       cameraOff,
+      videoFilter,
       connStatus,
       mediaError,
       notice,
@@ -1029,6 +1047,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       toggleMute,
       toggleCamera,
       switchCamera,
+      setVideoFilter,
       retryMedia,
     ],
   );
@@ -1062,6 +1081,8 @@ export function CallProvider({ children }: { children: ReactNode }) {
           onToggleMute={toggleMute}
           onToggleCamera={toggleCamera}
           onSwitchCamera={switchCamera}
+          videoFilter={videoFilter}
+          onVideoFilterChange={setVideoFilter}
           onRetryMedia={retryMedia}
         />
       )}
