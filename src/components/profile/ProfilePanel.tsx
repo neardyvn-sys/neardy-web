@@ -12,6 +12,7 @@ import {
 } from "@/lib/notificationPrefs";
 import { locationSharingSummary } from "@/lib/locationPrefs";
 import { privacySummary } from "@/lib/privacy";
+import InstallPWA from "@/components/pwa/InstallPWA";
 import VisitorsSheet from "./VisitorsSheet";
 
 const SETTINGS = [
@@ -256,6 +257,10 @@ export default function ProfilePanel() {
             )}
           </button>
         ))}
+      </div>
+
+      <div className="flex justify-center">
+        <InstallPWA variant="button" />
       </div>
 
       <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] px-2" style={{ color: "var(--neardy-muted-2)" }}>

@@ -1,14 +1,17 @@
 {
+  "id": "/",
   "name": "Neardy",
   "short_name": "Neardy",
-  "description": "Tìm quanh đây, gọi thoại và video realtime.",
+  "description": "Tìm quanh đây, kết nối gần bạn, nhắn tin và gọi thoại/video.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "browser"],
   "orientation": "any",
   "background_color": "#0a0c14",
   "theme_color": "#0a0c14",
   "lang": "vi",
+  "dir": "ltr",
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -27,8 +30,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "categories": ["social", "lifestyle"],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "auto"]
+  }
 }

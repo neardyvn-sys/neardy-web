@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Logo from "@/components/brand/Logo";
 import AmbientBackground from "@/components/layout/AmbientBackground";
+import InstallPWA from "@/components/pwa/InstallPWA";
 import { FEATURES } from "@/lib/constants";
 
 export default function HomePage() {
@@ -140,6 +141,10 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      <div className="relative z-10 px-6 pb-12 max-w-4xl mx-auto w-full">
+        <InstallPWA variant="section" />
+      </div>
 
       <section className="relative z-10 px-6 pb-12 max-w-4xl mx-auto w-full">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

@@ -2,59 +2,9 @@
 
 import { useEffect } from "react";
 import { useApp } from "@/components/providers/AppProvider";
-import { pushApi } from "@/lib/api";
-
-function urlBase64ToUint8Array(base64String: string): BufferSource {
-  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = atob(base64);
-  const out = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength);
-}
-
-async function ensurePushSubscription(): Promise<void> {
-  if (typeof window === "undefined") return;
-  if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
-  if (!window.isSecureContext) return;
-
-  let registration = await navigator.serviceWorker.getRegistration();
-  if (!registration) {
-    registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-  }
-  await navigator.serviceWorker.ready;
-
-  const permission =
-    Notification.permission === "granted"
-      ? "granted"
-      : Notification.permission === "denied"
-        ? "denied"
-        : await Notification.requestPermission();
-  if (permission !== "granted") return;
-
-  let vapid: { public_key: string };
-  try {
-    vapid = await pushApi.vapidPublicKey();
-  } catch {
-    return;
-  }
-
-  const existing = await registration.pushManager.getSubscription();
-  const sub =
-    existing ||
-    (await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(vapid.public_key),
-    }));
-
-  const json = sub.toJSON();
-  if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) return;
-
-  await pushApi.subscribe({
-    endpoint: json.endpoint,
-    keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
-  });
-}
+import { syncPushSubscriptionIfGranted } from "@/lib/pwa";
+import InstallPWA from "@/components/pwa/InstallPWA";
+import SwUpdateBanner from "@/components/pwa/SwUpdateBanner";
 
 export function PwaRegister() {
   const { user } = useApp();
@@ -66,33 +16,32 @@ export function PwaRegister() {
     let cancelled = false;
     void (async () => {
       try {
-        const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+        await navigator.serviceWorker.register("/sw.js", { scope: "/" });
         if (cancelled) return;
-        reg.addEventListener("updatefound", () => {
-          const worker = reg.installing;
-          if (!worker) return;
-          worker.addEventListener("statechange", () => {
-            if (worker.state === "installed" && navigator.serviceWorker.controller) {
-              worker.postMessage({ type: "neardy_skip_waiting" });
-            }
-          });
-        });
       } catch {
-        // SW registration can fail on insecure origins / unsupported browsers.
+        // Insecure origin / unsupported browser.
       }
     })();
 
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data || {};
+      if (data.type === "neardy_navigate" && typeof data.url === "string") {
+        window.location.href = data.url;
+      }
+    };
+    navigator.serviceWorker.addEventListener("message", onMessage);
+
     return () => {
       cancelled = true;
+      navigator.serviceWorker.removeEventListener("message", onMessage);
     };
   }, []);
 
+  // Only sync push when OS permission already granted — never auto-prompt.
   useEffect(() => {
     if (!user) return;
-    // Subscribe after login; permission prompt requires a prior user gesture on some browsers —
-    // we also retry on first visibility after login.
     const run = () => {
-      void ensurePushSubscription().catch(() => undefined);
+      void syncPushSubscriptionIfGranted().catch(() => undefined);
     };
     run();
     const onVisible = () => {
@@ -102,5 +51,10 @@ export function PwaRegister() {
     return () => document.removeEventListener("visibilitychange", onVisible);
   }, [user?.id]);
 
-  return null;
+  return (
+    <>
+      <SwUpdateBanner />
+      {user ? <InstallPWA variant="banner" /> : null}
+    </>
+  );
 }

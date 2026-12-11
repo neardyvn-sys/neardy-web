@@ -9,6 +9,7 @@ import {
   saveNotificationPrefs,
   type NotificationPrefs,
 } from "@/lib/notificationPrefs";
+import { enableWebPushFromUserGesture, syncPushSubscriptionIfGranted } from "@/lib/pwa";
 
 const GROUPS: {
   key: keyof Omit<NotificationPrefs, "all">;
@@ -99,24 +100,27 @@ export default function NotificationsPage() {
   };
 
   const requestBrowserPermission = async () => {
-    if (typeof Notification === "undefined") {
+    const result = await enableWebPushFromUserGesture();
+    if (result === "unsupported") {
       setPermission("unsupported");
-      setHint("Trình duyệt này không hỗ trợ thông báo hệ thống.");
+      setHint(
+        "Thiết bị / trình duyệt này chưa hỗ trợ thông báo đẩy. Trên iPhone cần iOS 16.4+ và mở Neardy từ Màn hình chính.",
+      );
       return false;
     }
-    try {
-      const result = await Notification.requestPermission();
-      setPermission(result);
-      if (result !== "granted") {
-        setHint("Bạn đã tắt quyền thông báo trên trình duyệt. Bật lại trong cài đặt trình duyệt.");
-        return false;
-      }
-      setHint("");
-      return true;
-    } catch {
+    if (result === "denied") {
+      setPermission("denied");
+      setHint("Bạn đã tắt quyền thông báo. Bật lại trong Cài đặt hệ thống / trình duyệt.");
+      return false;
+    }
+    if (result === "error") {
       setHint("Không xin được quyền thông báo.");
       return false;
     }
+    setPermission("granted");
+    setHint("Đã bật thông báo đẩy cho tài khoản này trên thiết bị.");
+    void syncPushSubscriptionIfGranted().catch(() => undefined);
+    return true;
   };
 
   const setAll = async (on: boolean) => {
