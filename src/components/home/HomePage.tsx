@@ -142,10 +142,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="relative z-10 px-6 pb-12 max-w-4xl mx-auto w-full">
-        <InstallPWA variant="section" />
-      </div>
-
       <section className="relative z-10 px-6 pb-12 max-w-4xl mx-auto w-full">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {FEATURES.map((f) => (
@@ -167,7 +163,7 @@ export default function HomePage() {
       </section>
 
       <section
-        className="relative z-10 px-6 pb-20 max-w-3xl mx-auto w-full"
+        className="relative z-10 px-6 pb-16 max-w-3xl mx-auto w-full"
         aria-labelledby="seo-about-heading"
       >
         <div className="text-center mb-10">
@@ -250,6 +246,10 @@ export default function HomePage() {
           ))}
         </ol>
       </section>
+
+      <div className="relative z-10 px-6 pb-16 max-w-4xl mx-auto w-full">
+        <InstallPWA variant="section" />
+      </div>
 
       <footer className="relative z-10 text-center pb-8 text-xs space-y-2" style={{ color: "var(--neardy-muted-2)" }}>
         <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 px-4">

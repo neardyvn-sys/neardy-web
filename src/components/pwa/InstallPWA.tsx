@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   IOS_INSTALL_DISMISS_KEY,
   detectInstallPlatform,
@@ -66,11 +66,9 @@ export default function InstallPWA({
   const installNative = useCallback(async () => {
     setNotice("");
     if (!deferred) {
-      setNotice(
-        platform === "android"
-          ? "Mở menu Chrome (⋮) → Cài đặt ứng dụng / Thêm vào màn hình chính."
-          : "Dùng menu trình duyệt → Cài đặt Neardy / Install app.",
-      );
+      if (platform === "android") {
+        setNotice("Mở menu Chrome (⋮) → Cài đặt ứng dụng.");
+      }
       return;
     }
     setBusy(true);
@@ -151,9 +149,6 @@ export default function InstallPWA({
             <strong style={{ color: "var(--neardy-fg)" }}>Thêm</strong>.
           </li>
         </ol>
-        <p className="text-xs mt-4" style={{ color: "var(--neardy-muted)" }}>
-          iOS không hỗ trợ cài tự động bằng một nút — đây là cách chính thức của Apple.
-        </p>
       </div>
     </div>
   ) : null;
@@ -218,81 +213,140 @@ export default function InstallPWA({
     );
   }
 
-  // section (homepage)
+  // section (homepage) — panel nổi, 2 CTA rõ
   return (
     <section className={`relative z-10 ${className}`} aria-labelledby="install-heading">
       <div
-        className="rounded-3xl px-5 sm:px-8 py-8"
+        className="relative overflow-hidden rounded-3xl px-5 py-8 sm:px-8 sm:py-10"
         style={{
           background:
-            "linear-gradient(160deg, color-mix(in srgb, var(--neardy-primary) 16%, transparent), var(--neardy-card))",
-          border: "1px solid var(--neardy-border)",
+            "linear-gradient(160deg, color-mix(in srgb, var(--neardy-primary) 18%, var(--neardy-card)), color-mix(in srgb, var(--neardy-accent) 8%, var(--neardy-bg-elevated, var(--neardy-card))))",
+          border: "1px solid color-mix(in srgb, var(--neardy-primary) 40%, var(--neardy-border))",
+          boxShadow:
+            "0 0 0 1px color-mix(in srgb, var(--neardy-primary) 12%, transparent), 0 18px 48px rgba(108,99,255,0.18)",
         }}
       >
-        <div className="text-center mb-6">
-          <p className="text-[11px] font-bold tracking-[0.18em] uppercase mb-2" style={{ color: "var(--neardy-primary-soft)" }}>
-            Cài đặt nhanh
+        <div
+          className="pointer-events-none absolute -top-16 right-0 w-56 h-56 rounded-full opacity-50"
+          style={{
+            background: "radial-gradient(circle, color-mix(in srgb, var(--neardy-primary) 35%, transparent), transparent 70%)",
+          }}
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -bottom-20 -left-10 w-48 h-48 rounded-full opacity-40"
+          style={{
+            background: "radial-gradient(circle, color-mix(in srgb, var(--neardy-accent) 28%, transparent), transparent 70%)",
+          }}
+          aria-hidden
+        />
+
+        <div className="relative text-center mb-6 sm:mb-7">
+          <p
+            className="text-[11px] font-bold tracking-[0.18em] uppercase mb-2"
+            style={{ color: "var(--neardy-primary-soft)" }}
+          >
+            Ứng dụng trên máy
           </p>
-          <h2 id="install-heading" className="text-xl sm:text-2xl font-extrabold mb-2" style={{ color: "var(--neardy-fg)" }}>
-            Thêm Neardy vào màn hình chính
+          <h2
+            id="install-heading"
+            className="text-2xl sm:text-3xl font-extrabold leading-snug mb-2"
+            style={{ color: "var(--neardy-fg)" }}
+          >
+            Cài Neardy vào máy
           </h2>
-          <p className="text-sm max-w-md mx-auto" style={{ color: "var(--neardy-muted)" }}>
-            Dùng như app: mở nhanh hơn, nhận thông báo khi được hỗ trợ — không cần App Store / CH Play.
+          <p className="text-sm max-w-sm mx-auto" style={{ color: "var(--neardy-fg-secondary)" }}>
+            Mở nhanh như app — không cần App Store hay CH Play.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-          <button
-            type="button"
+        <div className="relative flex flex-col sm:flex-row items-stretch justify-center gap-3 max-w-xl mx-auto">
+          <InstallBadge
+            label="Cài trên"
+            title="iPhone / iPad"
             onClick={() => setShowIosGuide(true)}
-            className="rounded-2xl px-4 py-4 text-left"
-            style={{ backgroundColor: "var(--neardy-bg-elevated)", border: "1px solid var(--neardy-border)" }}
-          >
-            <p className="text-sm font-bold" style={{ color: "var(--neardy-fg)" }}>
-              iPhone / iPad
-            </p>
-            <p className="text-xs mt-0.5" style={{ color: "var(--neardy-muted)" }}>
-              Thêm vào Màn hình chính (Safari)
-            </p>
-          </button>
-          <button
-            type="button"
-            onClick={() => void installNative()}
+            icon={
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.1-.8-2.1-3.6zM14.5 6.3c.6-.7 1-1.7.9-2.7-0.9.1-1.9.6-2.5 1.3-.6.6-1.1 1.6-1 2.6 1 .1 1.9-.5 2.6-1.2z" />
+              </svg>
+            }
+          />
+          <InstallBadge
+            label="Cài trên"
+            title={busy ? "Đang mở…" : "Android"}
             disabled={busy}
-            className="rounded-2xl px-4 py-4 text-left disabled:opacity-60"
-            style={{ backgroundColor: "var(--neardy-bg-elevated)", border: "1px solid var(--neardy-border)" }}
-          >
-            <p className="text-sm font-bold" style={{ color: "var(--neardy-fg)" }}>
-              Android / Chrome
-            </p>
-            <p className="text-xs mt-0.5" style={{ color: "var(--neardy-muted)" }}>
-              {busy ? "Đang mở hộp thoại…" : deferred ? "Cài đặt Neardy" : "Cài qua menu Chrome khi sẵn sàng"}
-            </p>
-          </button>
+            onClick={() => void installNative()}
+            icon={
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M17.6 9.5 20 5.3l-1.7-1-2.5 4.3A9.4 9.4 0 0 0 8.2 8.6L5.7 4.3 4 5.3l2.4 4.2A8.9 8.9 0 0 0 3 16.5h18a8.9 8.9 0 0 0-3.4-7z"
+                  fill="currentColor"
+                />
+                <circle cx="8.2" cy="13.8" r="1.1" fill="var(--neardy-bg)" />
+                <circle cx="15.8" cy="13.8" r="1.1" fill="var(--neardy-bg)" />
+              </svg>
+            }
+          />
         </div>
 
         {notice ? (
-          <p className="text-xs text-center mt-4" style={{ color: "var(--neardy-primary-soft)" }} role="status">
+          <p className="relative text-xs text-center mt-4" style={{ color: "var(--neardy-primary-soft)" }} role="status">
             {notice}
           </p>
-        ) : (
-          <p className="text-[11px] text-center mt-4" style={{ color: "var(--neardy-muted-2)" }}>
-            iOS không cho cài một chạm — cần vài bước trong Safari. Android Chrome có thể hiện hộp thoại cài ngay.
-          </p>
-        )}
-
-        {platform === "ios" && bannerHidden ? (
-          <button
-            type="button"
-            onClick={() => setShowIosGuide(true)}
-            className="block mx-auto mt-3 text-xs font-semibold underline"
-            style={{ color: "var(--neardy-muted)" }}
-          >
-            Xem lại hướng dẫn cài trên iOS
-          </button>
         ) : null}
       </div>
+
       {iosGuide}
     </section>
+  );
+}
+
+function InstallBadge({
+  label,
+  title,
+  icon,
+  onClick,
+  disabled,
+}: {
+  label: string;
+  title: string;
+  icon: ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="group flex-1 flex items-center gap-3.5 rounded-2xl px-4 py-4 text-left transition-all hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-55 disabled:hover:translate-y-0"
+      style={{
+        backgroundColor: "var(--neardy-bg)",
+        border: "1px solid color-mix(in srgb, var(--neardy-primary) 45%, var(--neardy-border))",
+        boxShadow: "0 8px 28px rgba(108,99,255,0.16)",
+      }}
+    >
+      <span
+        className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105"
+        style={{
+          background: "linear-gradient(145deg, var(--neardy-primary), color-mix(in srgb, var(--neardy-accent) 70%, var(--neardy-primary)))",
+          color: "#fff",
+          boxShadow: "0 6px 18px rgba(108,99,255,0.4)",
+        }}
+      >
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-medium" style={{ color: "var(--neardy-muted)" }}>
+          {label}
+        </span>
+        <span className="block text-base font-extrabold tracking-tight" style={{ color: "var(--neardy-fg)" }}>
+          {title}
+        </span>
+      </span>
+      <span className="text-lg font-bold flex-shrink-0" style={{ color: "var(--neardy-primary-soft)" }} aria-hidden>
+        →
+      </span>
+    </button>
   );
 }
