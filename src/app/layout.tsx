@@ -4,7 +4,9 @@ import { CallProvider } from "@/components/call/CallProvider";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
 import { AppProvider } from "@/components/providers/AppProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import ChristmasEffects from "@/components/seasonal/ChristmasEffects";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { XMAS_ENABLED } from "@/lib/seasonal";
 
 export const metadata: Metadata = {
   ...buildMetadata(),
@@ -54,7 +56,7 @@ const themeBootScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning data-xmas={XMAS_ENABLED ? "1" : undefined}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
@@ -63,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AppProvider>
             <CallProvider>
               <PwaRegister />
+              <ChristmasEffects />
               {children}
             </CallProvider>
           </AppProvider>

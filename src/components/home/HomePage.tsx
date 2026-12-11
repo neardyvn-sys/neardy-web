@@ -5,6 +5,7 @@ import Logo from "@/components/brand/Logo";
 import AmbientBackground from "@/components/layout/AmbientBackground";
 import InstallPWA from "@/components/pwa/InstallPWA";
 import { FEATURES } from "@/lib/constants";
+import { XMAS_ENABLED } from "@/lib/seasonal";
 
 export default function HomePage() {
   return (
@@ -73,29 +74,50 @@ export default function HomePage() {
             }}
             aria-hidden
           />
-          {/* Nearby user dots */}
-          {[
-            { top: "18%", left: "66%", color: "var(--neardy-primary)", delay: "0s" },
-            { top: "56%", left: "74%", color: "var(--neardy-accent)", delay: "0.45s" },
-            { top: "70%", left: "36%", color: "#a78bfa", delay: "0.9s" },
-            { top: "28%", left: "20%", color: "var(--neardy-accent)", delay: "1.3s" },
-          ].map((dot, i) => (
-            <div
-              key={i}
-              className="float-dot absolute w-3 h-3 rounded-full"
-              style={{
-                top: dot.top,
-                left: dot.left,
-                backgroundColor: dot.color,
-                boxShadow: `0 0 10px ${dot.color}`,
-                animationDelay: dot.delay,
-              }}
-            />
-          ))}
+          {/* Nearby dots — Noel icons khi XMAS_ENABLED */}
+          {XMAS_ENABLED
+            ? (
+                [
+                  { top: "16%", left: "64%", delay: "0s", icon: "🎅", label: "Ông già Noel" },
+                  { top: "54%", left: "72%", delay: "0.45s", icon: "🦌", label: "Tuần lộc" },
+                  { top: "68%", left: "34%", delay: "0.9s", icon: "🎄", label: "Cây thông" },
+                  { top: "26%", left: "18%", delay: "1.3s", icon: "🎁", label: "Quà" },
+                ] as const
+              ).map((dot, i) => (
+                <span
+                  key={i}
+                  className="float-dot absolute text-[15px] leading-none select-none drop-shadow-sm"
+                  style={{ top: dot.top, left: dot.left, animationDelay: dot.delay }}
+                  role="img"
+                  aria-label={dot.label}
+                >
+                  {dot.icon}
+                </span>
+              ))
+            : (
+                [
+                  { top: "18%", left: "66%", color: "var(--neardy-primary)", delay: "0s" },
+                  { top: "56%", left: "74%", color: "var(--neardy-accent)", delay: "0.45s" },
+                  { top: "70%", left: "36%", color: "#a78bfa", delay: "0.9s" },
+                  { top: "28%", left: "20%", color: "var(--neardy-accent)", delay: "1.3s" },
+                ] as const
+              ).map((dot, i) => (
+                <div
+                  key={i}
+                  className="float-dot absolute w-3 h-3 rounded-full"
+                  style={{
+                    top: dot.top,
+                    left: dot.left,
+                    backgroundColor: dot.color,
+                    boxShadow: `0 0 10px ${dot.color}`,
+                    animationDelay: dot.delay,
+                  }}
+                />
+              ))}
           {/* Center pin */}
           <div
             className="pin-breathe relative z-10 w-9 h-9 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: "var(--neardy-primary)" }}
+            style={{ backgroundColor: XMAS_ENABLED ? "#e11d48" : "var(--neardy-primary)" }}
           >
             <svg width="15" height="15" fill="white" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
