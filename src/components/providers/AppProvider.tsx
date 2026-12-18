@@ -31,7 +31,9 @@ import {
   refreshAccess,
   setTokens,
   wsUrl,
+  type ForgotPasswordResult,
   type MeProfile,
+  type RegisterPendingResult,
 } from "@/lib/api";
 
 /** Only re-query nearby when GPS moves enough — avoids list flicker on tiny fixes. */
@@ -60,10 +62,14 @@ interface AppContextValue {
   refreshMatches: () => Promise<void>;
   refreshUser: () => Promise<void>;
   loginWithPassword: (email: string, password: string) => Promise<void>;
-  registerWithPassword: (email: string, password: string, displayName: string) => Promise<{ requires_email_verification: boolean; email: string; message: string }>;
+  registerWithPassword: (
+    email: string,
+    password: string,
+    displayName: string,
+  ) => Promise<RegisterPendingResult>;
   verifyEmail: (email: string, code: string) => Promise<void>;
   resendOtp: (email: string) => Promise<{ ok: boolean; message: string }>;
-  forgotPassword: (email: string) => Promise<{ ok: boolean; message: string }>;
+  forgotPassword: (email: string) => Promise<ForgotPasswordResult>;
   resetPassword: (email: string, code: string, newPassword: string) => Promise<{ ok: boolean; message: string }>;
   loginWithGoogle: (idToken: string) => Promise<void>;
   logout: () => Promise<void>;

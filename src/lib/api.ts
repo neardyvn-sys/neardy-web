@@ -87,8 +87,15 @@ export interface AuthTokens {
 }
 
 export interface RegisterPendingResult {
-  requires_email_verification: boolean;
+  requires_email_verification?: boolean;
+  requires_set_password?: boolean;
   email: string;
+  message: string;
+}
+
+export interface ForgotPasswordResult {
+  ok: boolean;
+  set_password?: boolean;
   message: string;
 }
 
@@ -114,7 +121,7 @@ export const authApi = {
       { method: "POST", body: JSON.stringify(body), auth: false },
     ),
   forgotPassword: (body: { email: string }) =>
-    api<{ ok: boolean; message: string }>(
+    api<ForgotPasswordResult>(
       "/v1/auth/forgot-password",
       { method: "POST", body: JSON.stringify(body), auth: false },
     ),

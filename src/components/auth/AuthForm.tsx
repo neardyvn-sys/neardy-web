@@ -34,6 +34,8 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  /** true when Google-only account is setting a password for the first time */
+  const [setPasswordMode, setSetPasswordMode] = useState(false);
 
   // Sync mode with view if mode changes externally
   useEffect(() => {
@@ -98,7 +100,21 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     setLoading(true);
     try {
       const res = await registerWithPassword(cleanEmail, password, cleanName);
+      if (res.requires_set_password) {
+        setSetPasswordMode(true);
+        setNewPassword(password);
+        setConfirmPassword(password);
+        setOtpCode("");
+        setInfo(
+          res.message ||
+            "Email này đang đăng nhập bằng Google. Nhập mã OTP để đặt mật khẩu.",
+        );
+        setView("reset");
+        setCooldown(60);
+        return;
+      }
       if (res.requires_email_verification) {
+        setSetPasswordMode(false);
         setView("verify");
         setOtpCode("");
         setInfo(res.message || "Chúng tôi đã gửi mã OTP tới email của bạn.");
@@ -170,11 +186,19 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     setLoading(true);
     try {
       const res = await forgotPassword(cleanEmail);
-      setInfo(res.message || "Mã đặt lại mật khẩu đã được gửi đến email của bạn.");
+      setSetPasswordMode(Boolean(res.set_password));
+      setInfo(
+        res.message ||
+          (res.set_password
+            ? "Email này đang đăng nhập bằng Google. Nhập mã OTP để đặt mật khẩu."
+            : "Mã đặt lại mật khẩu đã được gửi đến email của bạn."),
+      );
       setView("reset");
       setOtpCode("");
-      setNewPassword("");
-      setConfirmPassword("");
+      if (!res.set_password) {
+        setNewPassword("");
+        setConfirmPassword("");
+      }
       setCooldown(60);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Yêu cầu thất bại");
@@ -214,7 +238,13 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       setOtpCode("");
       setNewPassword("");
       setConfirmPassword("");
-      setInfo(res.message || "Đặt lại mật khẩu thành công. Vui lòng đăng nhập.");
+      setSetPasswordMode(false);
+      setInfo(
+        res.message ||
+          (setPasswordMode
+            ? "Đặt mật khẩu thành công. Vui lòng đăng nhập."
+            : "Đặt lại mật khẩu thành công. Vui lòng đăng nhập."),
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Đặt lại mật khẩu thất bại");
     } finally {
@@ -416,32 +446,36 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     );
   }
 
-  // 3. VIEW: RESET PASSWORD WITH OTP
+  // 3. VIEW: RESET / SET PASSWORD WITH OTP
   if (view === "reset") {
     return (
       <AuthShell>
         <button
           type="button"
           onClick={() => {
-            setView("forgot");
+            setView(setPasswordMode && mode === "register" ? "register" : "forgot");
             setError("");
             setInfo("");
+            setSetPasswordMode(false);
           }}
           className="flex items-center gap-1.5 mb-6 text-sm hover:text-white transition-colors"
           style={{ color: "var(--neardy-muted)" }}
         >
           <BackIcon />
-          Quay lại đổi email
+          {setPasswordMode && mode === "register" ? "Quay lại đăng ký" : "Quay lại đổi email"}
         </button>
 
         <Logo size="md" />
 
         <div className="mt-6 mb-6">
           <h2 className="text-2xl font-extrabold" style={{ color: "var(--neardy-fg)" }}>
-            Đặt lại mật khẩu
+            {setPasswordMode ? "Đặt mật khẩu" : "Đặt lại mật khẩu"}
           </h2>
           <p className="text-sm mt-1" style={{ color: "var(--neardy-fg-secondary)" }}>
-            Nhập mã OTP 6 số đã gửi tới <span className="font-bold text-white">{email}</span>
+            {setPasswordMode
+              ? "Tài khoản Google của bạn — nhập mã OTP đã gửi tới "
+              : "Nhập mã OTP 6 số đã gửi tới "}
+            <span className="font-bold text-white">{email}</span>
           </p>
         </div>
 
@@ -483,7 +517,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           </Field>
 
           <Field
-            label="Mật khẩu mới"
+            label={setPasswordMode ? "Mật khẩu" : "Mật khẩu mới"}
             icon={<LockIcon />}
             action={
               <button
@@ -505,7 +539,10 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             />
           </Field>
 
-          <Field label="Xác nhận mật khẩu mới" icon={<LockIcon />}>
+          <Field
+            label={setPasswordMode ? "Xác nhận mật khẩu" : "Xác nhận mật khẩu mới"}
+            icon={<LockIcon />}
+          >
             <input
               type={showNewPass ? "text" : "password"}
               placeholder="••••••••"
@@ -532,7 +569,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
                   : "0 8px 24px rgba(108,99,255,0.3)",
             }}
           >
-            {loading ? "Đang xử lý…" : "Cập nhật mật khẩu"}
+            {loading ? "Đang xử lý…" : setPasswordMode ? "Đặt mật khẩu" : "Cập nhật mật khẩu"}
           </button>
         </form>
 
